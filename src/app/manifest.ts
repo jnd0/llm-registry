@@ -6,16 +6,16 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "LLM Registry",
     short_name: "LLM Registry",
-    description: "Source-of-truth registry for LLM benchmark performance and provenance.",
+    description: "Compare API costs and explore language model benchmarks.",
     start_url: "/",
     display: "standalone",
     background_color: "#0a0f14",
-    theme_color: "#22d3ee",
+    theme_color: "#007758",
     icons: [
       {
-        src: "/favicon.ico",
+        src: "/registry.svg",
         sizes: "any",
-        type: "image/x-icon",
+        type: "image/svg+xml",
       },
     ],
   };

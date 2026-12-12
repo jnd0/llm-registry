@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { models, benchmarks } from "@/lib/registry-data";
+import { flattenedModels, benchmarks } from "@/lib/registry-data";
 import { benchmarkCategories, categoryToSlug } from "@/lib/categories";
 import { domainDefinitions, domainToSlug } from "@/lib/domains";
 import { siteUrl } from "@/lib/site";
@@ -69,8 +69,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const modelRoutes: MetadataRoute.Sitemap = models
-    .filter(model => model.releaseDate !== 'Unknown')
+  const modelRoutes: MetadataRoute.Sitemap = flattenedModels
+    .filter(model => model.tier !== "discovered" && model.releaseDate !== 'Unknown')
     .map((model) => ({
       url: `${siteUrl}/model/${model.id}`,
       lastModified: new Date(model.releaseDate),
@@ -78,5 +78,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
+  staticRoutes.push({url: siteUrl + "/leaderboard"}, {url: siteUrl + "/partners"});
   return [...staticRoutes, ...categoryRoutes, ...domainRoutes, ...benchmarkRoutes, ...modelRoutes];
 }

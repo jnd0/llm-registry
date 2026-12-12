@@ -1,4 +1,5 @@
-import { benchmarks, findModel, findParentModel, models, sources } from "@/lib/registry-data";
+import { creditLink } from "@/lib/pricing";
+import { flattenedModels, benchmarks, findModel, findParentModel, models, sources } from "@/lib/registry-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -39,7 +40,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return models.filter((model) => model.tier !== "discovered").map((model) => ({
+  return flattenedModels.filter((model) => model.tier !== "discovered").map((model) => ({
     id: model.id,
   }));
 }
@@ -119,6 +120,7 @@ export default async function ModelPage({ params }: PageProps) {
     .sort()
     .at(-1);
 
+  const credits = creditLink(model.provider,"model");
   const providerTheme = getProviderTheme(model.provider);
 
   const moduleSpecs = [
@@ -150,7 +152,7 @@ export default async function ModelPage({ params }: PageProps) {
       : []),
     {
       id: "input",
-      label: "Input Cost",
+      label: "Snapshot input cost",
       value: formatCurrency(model.specs.pricing.input),
       footnote: "per 1M tokens",
       icon: Zap,
@@ -158,7 +160,7 @@ export default async function ModelPage({ params }: PageProps) {
     },
     {
       id: "output",
-      label: "Output Cost",
+      label: "Snapshot output cost",
       value: formatCurrency(model.specs.pricing.output),
       footnote: "per 1M tokens",
       icon: Zap,
@@ -311,18 +313,22 @@ export default async function ModelPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(modelEntityJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(modelDatasetJsonLd) }} />
       <nav className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground">
-        <Link href="/" className="hover:text-foreground transition-colors">
+        <Link href="/leaderboard" className="hover:text-foreground transition-colors">
           Leaderboard
         </Link>
         <ChevronRight className="h-3 w-3" />
         <span className="text-foreground font-medium">{model.name}</span>
       </nav>
 
-      <div className="flex items-center justify-between gap-4">
-        <Link href="/" className="group inline-flex items-center gap-2 text-sm font-mono tracking-[0.1em] text-muted-foreground transition-colors hover:text-primary sm:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link href="/leaderboard" className="group inline-flex items-center gap-2 text-sm font-mono tracking-[0.1em] text-muted-foreground transition-colors hover:text-primary sm:hidden">
           <ArrowLeft className="h-3 w-3 transition-transform group-hover:-translate-x-1" />
           Back
         </Link>
+        <div className="flex flex-wrap gap-4 items-center text-sm text-primary font-medium">
+          <Link href="/">Estimate API costs →</Link>
+          {credits && <a href={credits}>Startup credits ↗</a>}
+        </div>
         <ShareButton />
       </div>
 
@@ -366,7 +372,7 @@ export default async function ModelPage({ params }: PageProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
                 {model.name}
               </h1>
               {model.apiSupport && (

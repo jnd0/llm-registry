@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { Model } from "@/types";
 import { cn } from "@/lib/utils";
 import { X, SlidersHorizontal, Sparkles, Brain, Eye, Wand2, Mic, FileText, Video, Code } from "lucide-react";
@@ -22,7 +22,7 @@ interface FilterPanelProps {
   onToggle: () => void;
 }
 
-const capabilityIcons: Record<string, any> = {
+const capabilityIcons: Record<string, typeof Brain> = {
   reasoning: Brain,
   vision: Eye,
   tools: Wand2,
@@ -165,7 +165,7 @@ export function FilterPanel({ models, filter, onFilterChange, isOpen, onToggle }
                 ].map((option) => (
                   <button
                     key={option.value}
-                    onClick={() => onFilterChange({ ...filter, openSource: option.value as any })}
+                    onClick={() => onFilterChange({ ...filter, openSource: option.value as ModelFilter["openSource"] })}
                     className={cn(
                       "px-3 py-1.5 text-xs font-medium rounded-md border transition-colors",
                       filter.openSource === option.value
@@ -260,7 +260,7 @@ export function FilterPanel({ models, filter, onFilterChange, isOpen, onToggle }
               <div className="flex items-center gap-2">
                 <select
                   value={filter.sortBy}
-                  onChange={(e) => onFilterChange({ ...filter, sortBy: e.target.value as any })}
+                  onChange={(e) => onFilterChange({ ...filter, sortBy: e.target.value as ModelFilter["sortBy"] })}
                   className="flex-1 px-2 py-1.5 text-xs rounded-md border border-border bg-background"
                 >
                   <option value="releaseDate">Release Date</option>

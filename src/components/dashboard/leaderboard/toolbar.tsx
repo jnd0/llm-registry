@@ -122,9 +122,9 @@ export function LeaderboardToolbar({
   const hasActiveFilters = sourcesFilter.length > 0 || verificationFilter.length > 0;
 
   return (
-    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between px-1">
-      <div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:gap-2 lg:w-auto">
-        <div className="group/search relative min-w-0 flex-1 md:w-[280px] lg:w-[320px]">
+    <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+      <div className="flex flex-wrap items-center gap-2 min-w-0 flex-auto">
+        <div className="group/search relative grow basis-full sm:basis-64 sm:min-w-52">
           <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60 transition-colors group-focus-within/search:text-primary" aria-hidden="true" />
           <Input
             placeholder="Search registry…"
@@ -138,7 +138,7 @@ export function LeaderboardToolbar({
           />
         </div>
 
-        <div className="flex items-center gap-1.5 bg-muted/30 p-1 rounded-full border border-border/40">
+        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
           <Button
             variant="ghost"
             size="sm"
@@ -163,7 +163,7 @@ export function LeaderboardToolbar({
           </Button>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-muted/30 p-1 rounded-full border border-border/40">
+        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
           <Button
             variant="ghost"
             size="sm"
@@ -188,7 +188,7 @@ export function LeaderboardToolbar({
           </Button>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-muted/30 p-1 rounded-full border border-border/40">
+        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
           <Button
             variant="ghost"
             size="sm"

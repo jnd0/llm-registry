@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { benchmarkCategories, categoryToSlug, slugToCategory } from "@/lib/categories";
 import { siteName, siteUrl } from "@/lib/site";
 import { Suspense } from "react";
-import { RefactoredCategoryLeaderboard } from "@/components/dashboard/refactored-leaderboard";
+import { ClientCategoryLeaderboard } from "@/components/dashboard/client-category-leaderboard";
 import { models, benchmarks } from "@/lib/registry-data";
 import { toSafeJsonLd } from "@/lib/security";
 import { normalizeScore } from "@/lib/stats";
@@ -162,7 +162,7 @@ export default async function CategoryLeaderboardPage({ params }: CategoryPagePr
               Normalized rankings for {activeCategory}. Use Compare to inspect benchmark-level deltas and shared coverage.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link href="/" className="chip-pill px-3 py-1.5 text-[11px] font-mono tracking-wide text-muted-foreground hover:text-foreground">
+              <Link href="/leaderboard" className="chip-pill px-3 py-1.5 text-[11px] font-mono tracking-wide text-muted-foreground hover:text-foreground">
                 Global View
               </Link>
               {benchmarkCategories.map((category) => {
@@ -188,7 +188,12 @@ export default async function CategoryLeaderboardPage({ params }: CategoryPagePr
       </section>
 
       <Suspense fallback={<LoadingShell />}>
-        <RefactoredCategoryLeaderboard />
+        <ClientCategoryLeaderboard
+          models={models.filter(m=>m.tier!=="discovered")}
+          benchmarks={benchmarks}
+          activeCategory={activeCategory}
+          activeCategorySlug={categorySlug}
+        />
       </Suspense>
     </div>
   );

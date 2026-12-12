@@ -32,8 +32,8 @@ const domainIcons: Record<CapabilityDomain, React.ElementType> = {
 interface CommandPaletteProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  models: Model[];
-  benchmarks: Benchmark[];
+  models: Pick<Model,"id"|"name"|"provider"|"isOpenSource">[];
+  benchmarks: Pick<Benchmark,"id"|"name"|"category">[];
 }
 
 export function CommandPalette({ open, onOpenChange, models, benchmarks }: CommandPaletteProps) {
@@ -54,7 +54,7 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
     const query = search.toLowerCase();
     return models
       .filter(
-        (m: Model) =>
+        (m) =>
           m.name.toLowerCase().includes(query) ||
           m.provider.toLowerCase().includes(query) ||
           m.id.toLowerCase().includes(query)
@@ -67,7 +67,7 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
     const query = search.toLowerCase();
     return benchmarks
       .filter(
-        (b: Benchmark) =>
+        (b) =>
           b.name.toLowerCase().includes(query) ||
           b.category.toLowerCase().includes(query) ||
           b.id.toLowerCase().includes(query)
@@ -76,7 +76,7 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
   }, [search, benchmarks]);
 
   const providers = React.useMemo(() => {
-    const uniqueProviders = new Set(models.map((m: Model) => m.provider));
+    const uniqueProviders = new Set(models.map((m) => m.provider));
     return Array.from(uniqueProviders).sort();
   }, [models]);
 
@@ -112,7 +112,7 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
             <>
               <Command.Group heading="Quick Navigation" className="p-1">
                 <Command.Item
-                  onSelect={() => runCommand(() => router.push("/"))}
+                  onSelect={() => runCommand(() => router.push("/leaderboard"))}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground cursor-pointer data-[selected=true]:bg-muted"
                 >
                   <Search className="h-4 w-4 text-muted-foreground" />
@@ -214,7 +214,7 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
                     <Command.Item
                       key={provider}
                       value={provider}
-                      onSelect={() => runCommand(() => router.push(`/?q=${encodeURIComponent(provider)}`))}
+                      onSelect={() => runCommand(() => router.push(`/leaderboard?q=${encodeURIComponent(provider)}`))}
                       className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground cursor-pointer data-[selected=true]:bg-muted"
                     >
                       <span className="font-medium">{provider}</span>

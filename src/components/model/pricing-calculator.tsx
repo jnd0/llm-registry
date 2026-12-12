@@ -42,7 +42,7 @@ export function PricingCalculator({ models }: PricingCalculatorProps) {
   const [useAudio, setUseAudio] = useState(false);
 
   const modelOptions = useMemo(() => {
-    return models
+    return [...models]
       .sort((a, b) => a.name.localeCompare(b.name))
       .slice(0, 50);
   }, [models]);
@@ -112,17 +112,14 @@ export function PricingCalculator({ models }: PricingCalculatorProps) {
     return models.filter((m) => selectedModels.includes(m.id));
   }, [selectedModels, models]);
 
-  const modelCosts = useMemo(() => {
-    return selectedModelData.map((model) => ({
+  const modelCosts = selectedModelData.map((model) => ({
       model,
       ...calculateCost(model),
     }));
-  }, [selectedModelData, tokens, useCache, useReasoning, useAudio]);
 
-  const cheapestModel = useMemo(() => {
-    if (modelCosts.length === 0) return null;
-    return modelCosts.reduce((min, curr) => (curr.total < min.total ? curr : min));
-  }, [modelCosts]);
+
+  const cheapestModel = modelCosts.length === 0 ? null : modelCosts.reduce((min, curr) => (curr.total < min.total ? curr : min));
+
 
   const formatTokenCount = (count: number): string => {
     if (count >= 1_000_000) {

@@ -4,20 +4,18 @@ import { benchmarkCategories } from "@/lib/categories";
 import { siteName, siteUrl } from "@/lib/site";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Zap, Check, Shield, Clock, Book, Code, Key, Globe, Terminal, Copy } from "lucide-react";
+import { Zap, Check, Code } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "API Documentation",
-  description: "Static REST API documentation for LLM Registry. Pre-generated endpoints served from Cloudflare edge for <20ms response times globally.",
+  description: "Static REST API documentation for LLM Registry. Static snapshots served from Cloudflare.",
   keywords: ["llm registry api", "llm benchmark api", "model scores api", "leaderboard api", "static api"],
   alternates: {
     canonical: "/api-docs",
   },
   openGraph: {
     title: `LLM Registry API Documentation | ${siteName}`,
-    description: "Static REST API documentation for LLM Registry. Pre-generated endpoints served from Cloudflare edge for <20ms response times.",
+    description: "Static REST API documentation for LLM Registry. Static snapshots served from Cloudflare.",
     url: `${siteUrl}/api-docs`,
     type: "website",
     images: [
@@ -32,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `LLM Registry API Documentation | ${siteName}`,
-    description: "Static REST API documentation for LLM Registry. Pre-generated endpoints served from Cloudflare edge for <20ms response times.",
+    description: "Static REST API documentation for LLM Registry. Static snapshots served from Cloudflare.",
     images: [`${siteUrl}/opengraph-image.png`],
   },
 };
@@ -82,16 +80,12 @@ const endpoints: Endpoint[] = [
   },
   {
     method: "GET",
-    path: "/api/v1/models",
-    description: "List all models (static pre-generated response)",
-    params: [
-      { name: "limit", type: "number", desc: "Results per page (1-500, default: 100) - Client-side only" },
-      { name: "offset", type: "number", desc: "Pagination offset (default: 0) - Client-side only" },
-    ],
+    path: "/api/v1/models.json",
+    description: "List the benchmark catalog (historical prices, separate from the calculator)",
     response: `{
   "total": 150,
   "offset": 0,
-  "limit": 100,
+  "limit": 150,
   "models": [
     {
       "id": "claude-3-5-sonnet-20241022",
@@ -120,7 +114,7 @@ const endpoints: Endpoint[] = [
         "structuredOutput": true,
         "attachment": true
       },
-      "coverage": 85.2
+      "tier": "verified"
     }
   ]
 }`,
@@ -145,9 +139,6 @@ const endpoints: Endpoint[] = [
     method: "GET",
     path: "/api/v1/benchmarks",
     description: "List all benchmarks with optional category filter",
-    params: [
-      { name: "category", type: "string", desc: "Filter by category (e.g., 'Coding', 'Reasoning')" },
-    ],
     response: `{
   "total": <dynamic>,
   "categories": ["Coding", "Math", "Reasoning", ...],
@@ -165,15 +156,7 @@ const endpoints: Endpoint[] = [
   {
     method: "GET",
     path: "/api/v1/scores",
-    description: "Query scores with flexible filtering",
-    params: [
-      { name: "modelId", type: "string", desc: "Filter by model ID" },
-      { name: "benchmarkId", type: "string", desc: "Filter by benchmark ID" },
-      { name: "category", type: "string", desc: "Filter by benchmark category" },
-      { name: "sourceId", type: "string", desc: "Filter by data source" },
-      { name: "limit", type: "number", desc: "Results per page (1-5000, default: 500)" },
-      { name: "offset", type: "number", desc: "Pagination offset (default: 0)" },
-    ],
+    description: "Download the score snapshot and filter it locally",
     response: `{
   "total": <dynamic>,
   "scores": [
@@ -197,9 +180,6 @@ const endpoints: Endpoint[] = [
     method: "GET",
     path: "/api/v1/leaderboards/[category]",
     description: "Get ranked leaderboard for a category (use 'all' for global)",
-    params: [
-      { name: "limit", type: "number", desc: "Max results (1-500, default: 100)" },
-    ],
     response: `{
   "category": "Coding",
   "categorySlug": "coding",
@@ -220,18 +200,10 @@ const endpoints: Endpoint[] = [
   {
     method: "GET",
     path: "/api/v1/export",
-    description: "Export all scores in JSON or CSV format for research workflows",
-    params: [
-      { name: "format", type: "string", desc: "Output format: 'json' (default) or 'csv'" },
-      { name: "modelId", type: "string", desc: "Filter by model ID" },
-      { name: "benchmarkId", type: "string", desc: "Filter by benchmark ID" },
-      { name: "category", type: "string", desc: "Filter by benchmark category" },
-      { name: "sourceId", type: "string", desc: "Filter by data source" },
-    ],
+    description: "Download the complete score snapshot as JSON",
     response: `{
   "total": <dynamic>,
   "exportedAt": "2026-02-19T...",
-  "filters": { ... },
   "scores": [ ... ],
   "attribution": { ... }
 }`,
@@ -299,19 +271,11 @@ export default function ApiDocsPage() {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-4 w-4 text-green-500 mt-0.5" />
-                <span>Served from Cloudflare's edge network globally</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-green-500 mt-0.5" />
-                <span>Response time: {"<"}20ms worldwide</span>
+                <span>Served from Cloudflare&apos;s edge network globally</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-4 w-4 text-green-500 mt-0.5" />
                 <span>No server-side processing or cold starts</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-4 w-4 text-green-500 mt-0.5" />
-                <span>100% uptime SLA</span>
               </li>
             </ul>
             <div className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-4">
@@ -343,7 +307,7 @@ export default function ApiDocsPage() {
               <TabsContent value="filter" className="mt-4">
                 <pre className="overflow-x-auto rounded-lg border border-border bg-muted/30 p-4 text-xs font-mono">
 {`// Fetch all models
-const response = await fetch('/api/v1/models');
+const response = await fetch('/api/v1/models.json');
 const data = await response.json();
 
 // Filter by provider
@@ -471,10 +435,10 @@ const totalPages = Math.ceil(data.models.length / PAGE_SIZE);`}
               <TabsContent value="curl" className="mt-4">
                 <pre className="overflow-x-auto rounded-lg border border-border bg-muted/30 p-4 text-xs font-mono">
 {`# Get metadata for a specific model
-curl https://llm-registry.dev/api/v1/models/claude-3-5-sonnet.json
+curl https://llm-registry.com/api/v1/models/claude-3-5-sonnet.json
 
 # Get metadata for GPT-4o
-curl https://llm-registry.dev/api/v1/models/openai-gpt-4o.json`}
+curl https://llm-registry.com/api/v1/models/openai-gpt-4o.json`}
                 </pre>
               </TabsContent>
               <TabsContent value="javascript" className="mt-4">
@@ -499,75 +463,6 @@ console.log(\`API Support: \`, metadata.apiSupport);`}
             </div>
           </CardContent>
         </Card>
-      </section>
-
-      {/* Cloudflare WAF Rate Limiting */}
-      <section className="space-y-6">
-        <div className="flex items-center gap-2">
-          <Shield className="h-6 w-6 text-primary" />
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
-            Rate Limiting (Cloudflare WAF)
-          </h2>
-        </div>
-        
-        <Card>
-          <CardContent className="pt-6 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              Rate limiting is handled by <strong>Cloudflare WAF</strong> at the edge:
-            </p>
-            
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="space-y-1">
-                <p className="font-mono text-xs font-bold text-foreground">Limit</p>
-                <p className="text-sm text-muted-foreground">100 requests/min per IP</p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-mono text-xs font-bold text-foreground">Enforcement</p>
-                <p className="text-sm text-muted-foreground">Cloudflare WAF (edge)</p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-mono text-xs font-bold text-foreground">Response</p>
-                <p className="text-sm text-muted-foreground">HTTP 429 Too Many Requests</p>
-              </div>
-            </div>
-
-            <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-4">
-              <p className="text-xs text-amber-700 dark:text-amber-300">
-                <strong>Note:</strong> Cloudflare returns HTTP 429 directly. No rate limit headers are sent by the application.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
-                Cloudflare Dashboard Configuration
-              </p>
-              <ol className="list-decimal list-inside space-y-1 text-xs text-muted-foreground">
-                <li>Go to Security → WAF → Rate limiting rules</li>
-                <li>Create rule: "API Rate Limiting"</li>
-                <li>Expression: <code className="bg-muted px-1">(http.request.uri.path contains "/api/v1/")</code></li>
-                <li>Characteristics: <code className="bg-muted px-1">ip.src</code></li>
-                <li>Request limit: <code className="bg-muted px-1">100 per minute</code></li>
-                <li>Mitigation: <code className="bg-muted px-1">Block for 1 minute</code></li>
-              </ol>
-            </div>
-          </CardContent>
-        </Card>
-      </section>
-
-      <section className="space-y-6">
-        <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">Response Headers</h2>
-        <div className="rounded-2xl border border-border bg-card/50 p-6 space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <p className="font-mono text-xs font-bold text-foreground">Cache-Control</p>
-              <p className="mt-1 text-sm text-muted-foreground">Responses are cached for 5 minutes (public, max-age=300)</p>
-            </div>
-            <div>
-              <p className="font-mono text-xs font-bold text-foreground">Last-Modified</p>
-              <p className="mt-1 text-sm text-muted-foreground">Date of the most recent score update</p>
-            </div>
-          </div>
-        </div>
       </section>
 
       <section className="space-y-6">

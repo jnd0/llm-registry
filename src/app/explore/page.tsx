@@ -41,7 +41,7 @@ export default function ExplorePage() {
 
   return (
     <ExploreClient 
-      models={flattenedModels}
+      models={flattenedModels.filter(m=>m.tier!=="discovered")}
       benchmarkOptions={benchmarkOptions}
     />
   );

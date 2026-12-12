@@ -146,7 +146,7 @@ export default async function DomainPage({ params }: DomainPageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(domainBreadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(domainCollectionJsonLd) }} />
       <nav className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground">
-        <Link href="/" className="hover:text-foreground transition-colors">
+        <Link href="/leaderboard" className="hover:text-foreground transition-colors">
           Leaderboard
         </Link>
         <ChevronRight className="h-3 w-3" />

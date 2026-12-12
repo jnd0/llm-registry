@@ -1,19 +1,14 @@
 # LLM Registry
 
-The source of truth for LLM benchmarks. Compare frontier models across trusted evaluation sets with normalized scoring, provenance tracking, and side-by-side analysis.
+Compare monthly language model API costs and explore a separate collection of dated benchmark results at **[llm-registry.com](https://llm-registry.com)**.
 
-**[llm-registry.com](https://llm-registry.com)**
+## Calculator and sponsorship
 
-## Features
-
-- **Global Leaderboard** — Sortable, filterable index with tier filtering (Verified vs Discovered)
-- **Interactive Comparison** — Side-by-side model analysis with radar charts and delta tables
-- **Deep Specs** — Context window, pricing (input/output/cache/reasoning), max output tokens
-- **Verified Scores** — Third-party, provider, community, and estimated results with provenance
-- **Capability Filtering** — Filter by reasoning, vision, tools, audio, code specialization
-- **Family System** — Model family grouping (Llama, GPT, Claude, Gemini, etc.)
-- **REST API** — Programmatic access with rate limiting and OpenAPI 3.0 spec
-- **Scalable Architecture** — Supports 50,000+ models with on-demand data loading
+- The homepage uses a reviewed snapshot in `src/data/prices.json`. Run `npm run sync:prices` to fetch standard text rates. See the [models.dev license](public/models-dev-license.txt).
+- Monthly USD estimates multiply input and output millions by their separate base rates. No cached rates, tier adjustments, media, tools or taxes. Positive rates only. Model keys include the provider to avoid mixing deployments. Provider marks are from Iconify Logos and belong to their owners.
+- The Monday and manual workflow opens or refreshes a single rate review PR. Enable scheduled Actions and permission to open PRs in repository settings. Publication requires review, merge and deployment. The legacy metadata import stays manual to avoid silently changing the historical dataset.
+- Set `CALCULATOR_SPONSOR_NAME` and `CALCULATOR_SPONSOR_URL` (HTTPS) at build time for one labelled placement with campaign tags. Remove both and rebuild to restore the /partners enquiry link. Neither sponsorship nor the related StartupPerks links affect directory ordering. No payment or click tracking service is required.
+- The benchmark leaderboard lives at `/leaderboard`. Existing benchmark, comparison and model URLs remain available. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
 
 ## Stack
 
@@ -24,7 +19,7 @@ The source of truth for LLM benchmarks. Compare frontier models across trusted e
 | Data | Hybrid architecture (manifest + full data) |
 | State | SWR for on-demand fetching |
 | Charts | Recharts |
-| Deployment | Cloudflare Workers via OpenNext |
+| Deployment | Cloudflare Pages |
 
 ### Data Loading
 
@@ -37,8 +32,7 @@ See [`docs/SCALABLE_ARCHITECTURE.md`](docs/SCALABLE_ARCHITECTURE.md) for complet
 ## Getting Started
 
 ```bash
-bun install
-bun run import:models-dev
+bun install --frozen-lockfile
 bun run generate:manifest
 bun dev
 ```
@@ -56,17 +50,9 @@ Open [http://localhost:3000](http://localhost:3000).
 | `bun run report:coverage` | Category and benchmark coverage report |
 | `bun run test` | Run test suite |
 
-## Deploy
+## Build
 
-This project deploys with OpenNext to **Cloudflare Workers**.
-
-```bash
-bunx wrangler login    # One-time auth
-bun run preview        # Local preview in Workers runtime
-bun run deploy         # Deploy to production
-```
-
-For automated deploys, connect the repo via **Workers Builds** with deploy command `bun run deploy`.
+Run `npm run build:cf` with Bun installed. Serve the static export from `dist` on Cloudflare Pages. The Pages redirect file maps the legacy catalog URL to the JSON endpoint.
 
 ## API
 
@@ -74,14 +60,14 @@ REST API available at `/api/v1/`:
 
 | Endpoint | Description |
 |----------|-------------|
-| `GET /api/v1/models` | List all models |
+| `GET /api/v1/models.json` | List all models |
 | `GET /api/v1/models/[id]` | Model details |
 | `GET /api/v1/benchmarks` | List benchmarks |
 | `GET /api/v1/scores` | Query scores |
 | `GET /api/v1/leaderboards/[category]` | Category rankings |
-| `GET /api/v1/export?format=json\|csv` | Export data |
+| `GET /api/v1/export` | Export data |
 
-Rate limiting: 100 requests/minute per IP (Cloudflare WAF). Full docs at [`/api-docs`](/api-docs).
+Responses are static. Filter JSON locally. [API docs](https://llm-registry.com/api-docs).
 
 ## Methodology
 

@@ -37,7 +37,7 @@ interface CapabilityIconProps {
 
 const capabilityConfig: Record<
   CapabilityType,
-  { icon: any; label: string; description: string; color: string; bgColor: string }
+  { icon: typeof Brain; label: string; description: string; color: string; bgColor: string }
 > = {
   reasoning: {
     icon: Brain,

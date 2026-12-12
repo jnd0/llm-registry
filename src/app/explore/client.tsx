@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Search, ChevronDown } from "lucide-react";
 import { FilterPanel, applyModelFilters } from "@/components/model/filter-panel";
 import type { ModelFilter } from "@/components/model/filter-panel";
-import { useRegistry } from "@/hooks/use-registry";
+
 
 interface BenchmarkOption {
   id: string;
@@ -47,7 +47,7 @@ export function ExploreClient({
   // The scatter plot requires scores which aren't in the registry manifest
   // Using SSG avoids multiple client-side fetches and provides instant rendering
   const models = passedModels;
-  const [selectedLicense, setSelectedLicense] = useState<"all" | "open" | "proprietary">("all");
+
   const [xAxis, setXAxis] = useState<XAxisOption>("price");
   const [yAxis, setYAxis] = useState<YAxisOption>(benchmarkOptions[0]?.id ?? "mmlu");
   const [hoveredPoint, setHoveredPoint] = useState<ChartDataPoint | null>(null);
@@ -211,11 +211,11 @@ export function ExploreClient({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
+        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground">
           Explore
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Interactive visualization for exploring model relationships.
+          Compare benchmark results with historical model prices and context windows.
         </p>
       </div>
 
@@ -299,7 +299,7 @@ export function ExploreClient({
 
         <div className="flex items-center gap-2">
           <FilterPanel
-            models={models as any}
+            models={models ?? []}
             filter={filter}
             onFilterChange={setFilter}
             isOpen={showFilters}

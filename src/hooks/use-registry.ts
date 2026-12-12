@@ -1,10 +1,11 @@
 "use client";
 
+import type { Model } from "@/types";
 import useSWR from 'swr';
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
-export interface RegistryModel {
+export interface RegistryModel extends Partial<Pick<Model, "specs" | "apiSupport" | "modalities" | "trainingCutoff">> {
   id: string;
   name: string;
   provider: string;
@@ -13,7 +14,7 @@ export interface RegistryModel {
   hasScores: boolean;
   scoreCount: number;
   family?: string | null;
-  [key: string]: any;
+
 }
 
 export interface RegistryManifest {
