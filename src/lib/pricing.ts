@@ -8,6 +8,7 @@ export type Rate = {
   open: boolean;
   vision: boolean;
   tools: boolean;
+  benchmarkId?: string;
 };
 
 export const rateKey = (r: Rate) => r.provider + "/" + r.id;
@@ -54,3 +55,85 @@ export const providers: Record<string, { name: string; url: string; logo: string
   mistral: { name: "Mistral", url: "https://mistral.ai/pricing", logo: "mistral-ai-icon" },
   xai: { name: "xAI", url: "https://docs.x.ai/docs/models", logo: "grok-icon" },
 };
+
+export const maxModels = 6;
+export const validVolume = (value: string) =>
+  /^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value) &&
+  Number.isFinite(+value) &&
+  +value >= 0 &&
+  +value <= 1_000_000;
+
+export function estimateFromRequests(requests: string, prompt: string, response: string) {
+  if (![requests, prompt, response].every((n) => n.trim() && Number.isSafeInteger(+n) && +n >= 0))
+    return null;
+  const input = String((+requests * +prompt) / 1e6);
+  const output = String((+requests * +response) / 1e6);
+  return validVolume(input) && validVolume(output) ? { input, output } : null;
+}
+
+export function comparisonParams(input: string, output: string, selected: string[]) {
+  const params = new URLSearchParams({ input, output });
+  for (const key of selected) params.append("model", key);
+  return params;
+}
+
+export function readComparison(params: URLSearchParams, rates: Rate[]) {
+  const input = params.get("input") ?? "";
+  const output = params.get("output") ?? "";
+  if (!validVolume(input) || !validVolume(output)) return null;
+  const keys = new Set(rates.map(rateKey));
+  const requested = [...new Set(params.getAll("model"))];
+  const selected = requested.filter((key) => keys.has(key)).slice(0, maxModels);
+  return { input, output, selected, missing: requested.length !== selected.length };
+}
+
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+export const money = (n: number) => (n > 0 && n < 0.01 ? "<$0.01" : usd.format(n));
+export type CostRow = Rate & { key: string; cost: ReturnType<typeof monthlyCost> };
+
+export function pricingCsv(rows: CostRow[], input: string, output: string, checked: string) {
+  // Model identifiers and names come from the upstream snapshot.
+  function quote(value: string | number) {
+    const text = String(value).replace(/^[\s]*[=+@-]/, "'$&");
+    return '"' + text.replaceAll('"', '""') + '"';
+  }
+  return [
+    [
+      "Provider",
+      "Model ID",
+      "Model",
+      "Context",
+      "Input USD / 1M",
+      "Output USD / 1M",
+      "Monthly input (M)",
+      "Monthly output (M)",
+      "Monthly USD",
+      "Rates checked",
+      "Provider URL",
+    ],
+    ...rows.map((r) => [
+      providers[r.provider].name,
+      r.id,
+      r.name,
+      r.context,
+      r.input,
+      r.output,
+      +input,
+      +output,
+      +r.cost.total.toPrecision(14),
+      checked,
+      providers[r.provider].url,
+    ]),
+  ]
+    .map((line) => line.map(quote).join(","))
+    .join("\r\n");
+}
+
+// Only bridge the two snapshots when the deployment, display name and catalog ID agree.
+export function matchesBenchmark(rate: Rate, model: { id: string; name: string; provider: string }) {
+  return (
+    providers[rate.provider].name === model.provider &&
+    rate.name === model.name &&
+    rate.id.replaceAll(".", "-") === model.id
+  );
+}

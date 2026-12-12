@@ -5,9 +5,11 @@ Compare monthly language model API costs and explore a separate collection of da
 ## Calculator and sponsorship
 
 - The homepage uses a reviewed snapshot in `src/data/prices.json`. Run `npm run sync:prices` to fetch standard text rates. See the [models.dev license](public/models-dev-license.txt).
+- The calculator accepts token totals or monthly request counts with average tokens per request. Share a comparison to preserve the volumes and provider-scoped model IDs. Links recalculate against the latest reviewed snapshot. A CSV export captures the rates and dates for every matching row, including rows beyond the visible page. Choose **Selected only** to export a shortlist.
+- Each provider has a static page at `/pricing/{provider}` with the full set of its rates. Carry a shortlist to the main calculator for a cross-provider comparison. Historical benchmark links require matching provider, name and normalized model ID.
 - Monthly USD estimates multiply input and output millions by their separate base rates. No cached rates, tier adjustments, media, tools or taxes. Positive rates only. Model keys include the provider to avoid mixing deployments. Provider marks are from Iconify Logos and belong to their owners.
 - The Monday and manual workflow opens or refreshes a single rate review PR. Enable scheduled Actions and permission to open PRs in repository settings. Publication requires review, merge and deployment. The legacy metadata import stays manual to avoid silently changing the historical dataset.
-- Set `CALCULATOR_SPONSOR_NAME` and `CALCULATOR_SPONSOR_URL` (HTTPS) at build time for one labelled placement with campaign tags. Remove both and rebuild to restore the /partners enquiry link. Neither sponsorship nor the related StartupPerks links affect directory ordering. No payment or click tracking service is required.
+- Set `CALCULATOR_SPONSOR_NAME` and `CALCULATOR_SPONSOR_URL` (HTTPS) at build time for one labelled placement with campaign tags. Remove both and rebuild when a campaign ends. The /partners enquiry link stays available in the navigation. The campaign covers the homepage and all provider calculators. Neither sponsorship nor the related StartupPerks links affect directory ordering. No payment or click tracking service is required.
 - The benchmark leaderboard lives at `/leaderboard`. Existing benchmark, comparison and model URLs remain available. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
 
 ## Stack

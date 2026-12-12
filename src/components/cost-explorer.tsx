@@ -1,127 +1,250 @@
 "use client";
-import { useEffect, useState } from "react";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ChartNoAxesColumn, Check, CircleHelp, Link2, Plus, Search, X } from "lucide-react";
+import { Popover } from "radix-ui";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
-  ArrowUpRight,
-  ArrowDownUp,
-  Check,
-  ChevronDown,
-  CircleHelp,
-  Gift,
-  Plus,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  X,
-} from "lucide-react";
-import prices from "@/data/prices.json";
-import { monthlyCost, rateKey, providers, creditLink } from "@/lib/pricing";
+  type CostRow,
+  money,
+  comparisonParams,
+  maxModels,
+  monthlyCost,
+  providers,
+  rateKey,
+  readComparison,
+  validVolume,
+  type Rate,
+} from "@/lib/pricing";
+import { UsageControls } from "./usage-controls";
+import { RateDirectory } from "./rate-directory";
 import styles from "./cost-explorer.module.css";
 
-const presets = [
-  ["Prototype", 1, 0.25],
-  ["Startup", 10, 2],
-  ["Scale", 100, 25],
-] as const;
-const defaults = [
-  "openai/gpt-6.1-sol",
+const examples = [
+  "openai/gpt-5.5",
   "anthropic/claude-opus-5-5",
-  "google/gemini-4-hydrogen",
+  "google/gemini-4-neon",
+  "xai/grok-4.7",
   "deepseek/deepseek-v4-pro",
   "mistral/mistral-large-4",
+  "groq/openai/gpt-oss-120b",
 ];
-const keys = prices.rates.map(rateKey);
-const initial = defaults.filter((id) => keys.includes(id));
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const perMillion = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 6,
-});
-const tokens = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
-const money = (n: number) => (n > 0 && n < 0.01 ? "<$0.01" : usd.format(n));
-const maxModels = 6;
+
+function initialModels(rates: Rate[]) {
+  const keys = rates.map(rateKey);
+  const selected = examples.filter((key) => keys.includes(key));
+  // Prefer distinct tiers on provider pages instead of filling the chart with aliases.
+  const tiers = new Map<string, string>();
+  for (const rate of rates) {
+    const tier = rate.input + "/" + rate.output;
+    if (!tiers.has(tier) || selected.includes(rateKey(rate))) tiers.set(tier, rateKey(rate));
+  }
+  return [...new Set([...selected, ...tiers.values(), ...keys])].slice(0, 5);
+}
+
+function ModelPicker({
+  rows,
+  selected,
+  toggle,
+  logo,
+  ready,
+}: {
+  rows: CostRow[];
+  selected: string[];
+  toggle: (key: string) => void;
+  logo: (id: string) => React.ReactNode;
+  ready: boolean;
+}) {
+  const [search, setSearch] = useState("");
+  const [open, setOpen] = useState(false);
+  const filtered = rows.filter((r) =>
+    [r.name, r.key, providers[r.provider].name].join(" ").toLowerCase().includes(search.toLowerCase().trim()),
+  );
+  const full = selected.length === Math.min(rows.length, maxModels);
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(value) => {
+        setSearch("");
+        setOpen(value);
+      }}
+    >
+      <DialogTrigger className={styles.add}>
+        <Plus size={17} />
+        {full ? "Edit models" : "Add model"}
+      </DialogTrigger>
+      <DialogContent className="bg-card rounded-2xl gap-3 max-h-[92dvh] overflow-y-auto">
+        <DialogTitle>Compare models</DialogTitle>
+        <DialogDescription>
+          {selected.length} / {Math.min(rows.length, maxModels)} selected.{" "}
+          {full && rows.length > maxModels
+            ? "Remove a model to add another."
+            : "Choose models to see their monthly costs."}
+        </DialogDescription>
+        <label className="flex gap-2 border items-center px-3 rounded-lg text-muted-foreground">
+          <Search size={17} />
+          <input
+            type="search"
+            className="py-2 w-full text-sm text-foreground"
+            aria-label="Find models"
+            placeholder="Search by model or provider"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
+        <div className="h-[40dvh] overflow-auto">
+          {filtered
+            .sort((a, b) => Number(selected.includes(b.key)) - Number(selected.includes(a.key)))
+            .map((row) => {
+              const picked = selected.includes(row.key);
+              return (
+                <button
+                  key={row.key}
+                  className="flex items-center w-full text-left gap-3 px-2 py-2 rounded-lg hover:bg-muted text-sm disabled:opacity-50"
+                  aria-pressed={picked}
+                  disabled={!picked && full}
+                  onClick={() => toggle(row.key)}
+                >
+                  {logo(row.provider)}
+                  <span className="flex-1">
+                    {row.name}
+                    <small className="block text-muted-foreground">{providers[row.provider].name}</small>
+                  </span>
+                  {ready && <span className="font-mono text-xs">{money(row.cost.total)}</span>}
+                  {picked ? <Check size={16} className="text-primary" /> : <Plus size={16} />}
+                </button>
+              );
+            })}
+          {!filtered.length && (
+            <p className="p-4 text-sm text-muted-foreground">No models match this search.</p>
+          )}
+        </div>
+        <button
+          onClick={() => setOpen(false)}
+          className="bg-primary text-primary-foreground font-semibold text-sm rounded-lg py-3"
+        >
+          Done
+        </button>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Share({ input, output, selected }: { input: string; output: string; selected: string[] }) {
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    if (status !== "copied") return;
+    const timer = setTimeout(() => setStatus(""), 2200);
+    return () => clearTimeout(timer);
+  }, [status]);
+  async function copy() {
+    const url = new URL(location.pathname, location.origin);
+    url.search = comparisonParams(input, output, selected).toString();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setStatus("copied");
+    } catch {
+      setStatus(url.href);
+    }
+  }
+  return (
+    <>
+      <button
+        className={styles.share}
+        onClick={copy}
+        disabled={!validVolume(input) || !validVolume(output) || !selected.length}
+        aria-live="polite"
+      >
+        {status === "copied" ? (
+          <>
+            <Check size={16} />
+            Link copied
+          </>
+        ) : (
+          <>
+            <Link2 size={17} />
+            Share comparison
+          </>
+        )}
+      </button>
+      <Dialog open={!!status && status !== "copied"} onOpenChange={() => setStatus("")}>
+        <DialogContent>
+          <DialogTitle>Share comparison</DialogTitle>
+          <DialogDescription>
+            Copy this link to share the models and monthly token volumes at the latest registry rates.
+          </DialogDescription>
+          <input
+            readOnly
+            value={status}
+            onFocus={(e) => e.target.select()}
+            aria-label="Comparison link"
+            className="border rounded p-2 w-full"
+          />
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
 
 export function CostExplorer({
+  rates,
   logos,
   sponsor,
+  checked,
 }: {
+  rates: Rate[];
   logos: Record<string, string>;
   sponsor: { url: string; name: string } | null;
+  checked: string;
 }) {
+  const singleProvider = rates.every((rate) => rate.provider === rates[0].provider);
+  const initial = initialModels(rates);
+  const [usage, setUsage] = useState({ input: "10", output: "2" });
+  const { input, output } = usage;
+  const [selected, setSelected] = useState(initial);
+  const [notice, setNotice] = useState("");
   useEffect(() => {
-    // Keep bookmarks to the former global leaderboard working.
     const params = new URLSearchParams(location.search);
+    // Preserve bookmarks to the original leaderboard.
     if (
+      location.pathname === "/" &&
       ["q", "sort", "dir", "license", "domain", "source", "verification", "page", "compare", "coverage"].some(
         (key) => params.has(key),
       )
     ) {
       location.replace("/leaderboard" + location.search);
+      return;
     }
-  }, []);
-  const [input, setInput] = useState("10"),
-    [output, setOutput] = useState("2");
-  const [selected, setSelected] = useState(initial.length ? initial : keys.slice(0, 5));
-  const [query, setQuery] = useState("");
-  const [provider, setProvider] = useState("");
-  const [feature, setFeature] = useState<"" | "tools" | "vision" | "open">("");
-  const [sort, setSort] = useState("selection");
-  const [limit, setLimit] = useState(12);
-  const [notice, setNotice] = useState("");
-  const [budget, setBudget] = useState("");
-  const valid = (s: string) =>
-    s.trim() !== "" && Number.isFinite(Number(s)) && Number(s) >= 0 && Number(s) <= 1000000;
-  const ready = valid(input) && valid(output);
-  const rows = prices.rates.map((r) => ({
+    const shared = readComparison(params, rates);
+    if (!shared) return;
+    const frame = requestAnimationFrame(() => {
+      setUsage({ input: shared.input, output: shared.output });
+      setSelected(shared.selected);
+      if (shared.missing) setNotice("Some shared models are unavailable in this pricing snapshot.");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [rates]);
+  const ready = validVolume(input) && validVolume(output);
+  const rows = rates.map((r) => ({
     ...r,
     key: rateKey(r),
     cost: monthlyCost(r, ready ? +input : 0, ready ? +output : 0),
   }));
-  const chart = rows
-    .filter((r) => selected.includes(r.key))
-    .sort((a, b) => a.cost.total - b.cost.total || a.key.localeCompare(b.key, "en"));
-  const max = chart.at(-1)?.cost.total || 1;
-  const visible = rows
-    .filter(
-      (r) =>
-        (!provider || r.provider === provider) &&
-        (!feature || r[feature]) &&
-        (budget === "" || !ready || r.cost.total <= Number(budget) + 1e-9) &&
-        [r.name, r.key, providers[r.provider].name]
-          .join(" ")
-          .toLowerCase()
-          .includes(query.trim().toLowerCase()),
-    )
-    .sort((a, b) => {
-      if (sort === "name") return a.name.localeCompare(b.name, "en");
-      if (sort === "context") return b.context - a.context;
-      if (sort === "selection") {
-        const order = Number(selected.includes(b.key)) - Number(selected.includes(a.key));
-        if (order) return order;
-      }
-      return a.cost.total - b.cost.total;
-    });
+  const chart = rows.filter((r) => selected.includes(r.key)).sort((a, b) => b.cost.total - a.cost.total);
+  const max = chart[0]?.cost.total || 1;
+
   function toggle(key: string) {
     setNotice("");
     if (selected.includes(key)) setSelected(selected.filter((k) => k !== key));
     else if (selected.length < maxModels) setSelected([...selected, key]);
-    else setNotice("Remove a model from the chart before adding another. You can compare six at a time.");
-  }
-  function reset() {
-    setProvider("");
-    setQuery("");
-    setBudget("");
-    setFeature("");
-    setLimit(12);
-    setSort("selection");
-    setNotice("");
   }
   function logo(id: string) {
     return (
       <span
-        aria-hidden="true"
+        aria-hidden
         className={styles.mark}
+        data-provider={id}
         style={{ backgroundImage: logos[id] ? "url(" + JSON.stringify(logos[id]) + ")" : undefined }}
       >
         {!logos[id] && providers[id].name[0]}
@@ -130,80 +253,35 @@ export function CostExplorer({
   }
   return (
     <div className={styles.explorer}>
-      <div className={styles.workbench}>
-        <section className={styles.inputs}>
-          <div className={styles.between}>
-            <h2>
-              <SlidersHorizontal size={17} /> Monthly usage
-            </h2>
-            <button
-              aria-label="Reset calculator and model selection"
-              title="Reset calculator"
-              onClick={() => {
-                setInput("10");
-                setOutput("2");
-                setSelected(initial.length ? initial : keys.slice(0, 5));
-                reset();
-              }}
-            >
-              <RotateCcw size={16} />
-            </button>
-          </div>
-          <div className={styles.presets}>
-            {presets.map(([name, i, o]) => (
-              <button
-                key={name}
-                aria-pressed={+input === i && +output === o}
-                onClick={() => {
-                  setInput(String(i));
-                  setOutput(String(o));
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <div className={styles.fields}>
-            {(
-              [
-                ["Input tokens", input, setInput],
-                ["Output tokens", output, setOutput],
-              ] as const
-            ).map(([label, value, change]) => (
-              <label key={label}>
-                {label}
-                <span>
-                  <input
-                    aria-label={label + " in millions"}
-                    type="number"
-                    min="0"
-                    max="1000000"
-                    step="any"
-                    inputMode="decimal"
-                    value={value}
-                    aria-invalid={!valid(value)}
-                    onChange={(e) => change(e.target.value)}
-                  />
-                  million
-                </span>
-              </label>
-            ))}
-          </div>
-          {!ready ? (
-            <p role="alert">Enter a non-negative volume of up to one trillion tokens per field.</p>
-          ) : (
-            <details>
-              <summary>
-                <CircleHelp size={14} /> How estimates work
-              </summary>
-              Monthly input and output in millions × their respective USD rates. Standard text only. Excludes
-              cache, tools, long-context tiers, discounts and taxes. Presets are examples.
-            </details>
-          )}
-        </section>
+      <div className={styles.workbench} id="calculator">
+        <UsageControls
+          input={input}
+          output={output}
+          apply={(input, output) => setUsage({ input, output })}
+          reset={() => {
+            setUsage({ input: "10", output: "2" });
+            setSelected(initial);
+            setNotice("");
+          }}
+        />
         <section className={styles.chart}>
           <div className={styles.between}>
-            <h2>Estimated monthly cost</h2>
+            <h2>
+              <ChartNoAxesColumn size={21} strokeWidth={2.5} />
+              Estimated monthly cost
+              <Popover.Root>
+                <Popover.Trigger aria-label="How estimates work">
+                  <CircleHelp size={15} />
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Content className={styles.popover} sideOffset={8} collisionPadding={16}>
+                    We multiply input and output tokens by their separate USD rates, then add the two costs.
+                    Presets are examples. Standard text only. Excludes caching, media, tools, long-context
+                    tiers, discounts and taxes. Shared links use the latest registry rates.
+                  </Popover.Content>
+                </Popover.Portal>
+              </Popover.Root>
+            </h2>
             <div className={styles.legend}>
               <span>Input</span>
               <span>Output</span>
@@ -211,7 +289,7 @@ export function CostExplorer({
           </div>
           <div className={styles.bars} aria-live="polite">
             {!chart.length ? (
-              <p>Choose a model in the directory below.</p>
+              <p>Choose a model to estimate its cost.</p>
             ) : (
               chart.map((row) => (
                 <div className={styles.barRow} key={row.key}>
@@ -219,17 +297,36 @@ export function CostExplorer({
                     {logo(row.provider)}
                     <span title={row.key}>{row.name}</span>
                   </span>
-                  <div
-                    className={styles.track}
-                    title={
-                      ready
-                        ? "Input " + money(row.cost.input) + " · Output " + money(row.cost.output)
-                        : undefined
-                    }
-                  >
-                    <i style={{ width: (row.cost.input / max) * 100 + "%" }} />
-                    <i style={{ width: (row.cost.output / max) * 100 + "%" }} />
-                  </div>
+                  <Popover.Root>
+                    <Popover.Trigger
+                      title={
+                        ready
+                          ? "Input " + money(row.cost.input) + " · Output " + money(row.cost.output)
+                          : undefined
+                      }
+                      className={styles.track}
+                      disabled={!ready}
+                      aria-label={row.name + " cost breakdown"}
+                    >
+                      <span style={{ width: (row.cost.total / max) * 100 + "%" }}>
+                        <i style={{ width: (row.cost.input / (row.cost.total || 1)) * 100 + "%" }} />
+                        <i />
+                      </span>
+                    </Popover.Trigger>
+                    <Popover.Portal>
+                      <Popover.Content className={styles.popover} sideOffset={8} collisionPadding={12}>
+                        <b>
+                          {row.name} · {providers[row.provider].name}
+                        </b>
+                        <p>
+                          Input {input}M × ${row.input} = {money(row.cost.input)}
+                        </p>
+                        <p>
+                          Output {output}M × ${row.output} = {money(row.cost.output)}
+                        </p>
+                      </Popover.Content>
+                    </Popover.Portal>
+                  </Popover.Root>
                   <strong>{ready ? money(row.cost.total) : "—"}</strong>
                   <button onClick={() => toggle(row.key)} aria-label={"Remove " + row.name + " from chart"}>
                     <X size={15} />
@@ -238,168 +335,43 @@ export function CostExplorer({
               ))
             )}
           </div>
+          {notice && <p role="status">{notice}</p>}
           <div className={styles.chartBottom}>
-            <a href="#rates">
-              <Plus size={15} /> Choose models
-            </a>
+            <ModelPicker rows={rows} selected={selected} toggle={toggle} logo={logo} ready={ready} />
             <span>
-              {selected.length} / {maxModels} selected
+              {selected.length} / {Math.min(rows.length, maxModels)} selected
             </span>
+            <Share input={input} output={output} selected={selected} />
           </div>
         </section>
       </div>
-      <div className={styles.credit}>
-        <Gift size={17} />
-        <span>Building a startup?</span>
-        <a href="https://startup-perks.com/?category=ai&utm_source=llm-registry&utm_medium=referral&utm_campaign=pricing">
-          Explore AI credits on StartupPerks <ArrowUpRight size={14} />
-        </a>
-        {sponsor ? (
+      {sponsor && (
+        <div className={styles.sponsor}>
           <a href={sponsor.url} rel="sponsored noopener" target="_blank">
-            Sponsored by {sponsor.name} <ArrowUpRight size={14} />
+            Sponsored by {sponsor.name}
+            <ArrowUpRight size={15} />
           </a>
-        ) : (
-          <Link href="/partners">
-            Sponsor this tool <ArrowUpRight size={14} />
-          </Link>
-        )}
-      </div>
-      <section id="rates" className={styles.rates}>
-        <div className={styles.between}>
-          <h2>
-            Model directory <span>{visible.length}</span>
-          </h2>
-          <label className={styles.sort}>
-            <ArrowDownUp size={14} />
-            <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="selection">Selected first</option>
-              <option value="cost">Lowest cost</option>
-              <option value="context">Largest context</option>
-              <option value="name">Model A–Z</option>
-            </select>
-            <ChevronDown size={14} />
-          </label>
         </div>
-        <div className={styles.filters}>
-          <label>
-            <Search size={17} />
-            <input
-              type="search"
-              placeholder="Search models…"
-              aria-label="Search pricing"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <label>
-            <select aria-label="Provider" value={provider} onChange={(e) => setProvider(e.target.value)}>
-              <option value="">All providers</option>
-              {Object.entries(providers).map(([key, p]) => (
-                <option key={key} value={key}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={15} />
-          </label>
-          <label>
-            <select
-              aria-label="Capability"
-              value={feature}
-              onChange={(e) => setFeature(e.target.value as typeof feature)}
-            >
-              <option value="">All features</option>
-              <option value="vision">Vision input</option>
-              <option value="tools">Tool calling</option>
-              <option value="open">Open weights</option>
-            </select>
-            <ChevronDown size={15} />
-          </label>
-          <label>
-            ${" "}
-            <input
-              type="number"
-              min="0"
-              step="any"
-              aria-label="Monthly budget in USD"
-              placeholder="Max / month"
-              value={budget}
-              onChange={(e) => setBudget(e.target.value)}
-            />
-          </label>
-        </div>
-        {notice && (
-          <p className={styles.notice} role="alert">
-            {notice} <a href="#main-content">View chart ↑</a>
-          </p>
-        )}
-        {budget !== "" && Number(budget) < 0 && <p role="alert">Budget must be positive or zero.</p>}
-        <div className={styles.table}>
-          <div className={styles.head}>
-            <span>Model</span>
-            <span>Context</span>
-            <span>Input / 1M</span>
-            <span>Output / 1M</span>
-            <span>Monthly cost</span>
-            <span>Links</span>
-          </div>
-          {visible.slice(0, limit).map((row) => {
-            const link = creditLink(row.provider, "calculator"),
-              picked = selected.includes(row.key);
-            return (
-              <div key={row.key} className={styles.row} data-picked={picked}>
-                <button
-                  aria-pressed={picked}
-                  onClick={() => toggle(row.key)}
-                  title={row.key}
-                  aria-label={"Compare " + row.name + " on " + providers[row.provider].name}
-                >
-                  <span className={styles.tick}>{picked ? <Check size={13} /> : <Plus size={13} />}</span>
-                  {logo(row.provider)}
-                  <span>
-                    {row.name}
-                    <small>{providers[row.provider].name}</small>
-                  </span>
-                </button>
-                <span data-label="Context">{tokens.format(row.context)}</span>
-                <span data-label="Input / 1M">{perMillion.format(row.input)}</span>
-                <span data-label="Output / 1M">{perMillion.format(row.output)}</span>
-                <strong>{ready ? money(row.cost.total) : "—"}</strong>
-                <div>
-                  {link && (
-                    <a
-                      href={link}
-                      aria-label={providers[row.provider].name + " startup credits"}
-                      title="Startup credits"
-                    >
-                      <Gift size={16} />
-                    </a>
-                  )}
-                  <a
-                    href={providers[row.provider].url}
-                    aria-label={providers[row.provider].name + " pricing"}
-                    title="Provider pricing"
-                  >
-                    <ArrowUpRight size={17} />
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-          {!visible.length && (
-            <div className={styles.more}>
-              No matches. <button onClick={reset}>Clear filters</button>
-            </div>
-          )}
-        </div>
-        {visible.length > limit && (
-          <div className={styles.more}>
-            <button onClick={() => setLimit(limit + 20)}>
-              Show more models <ChevronDown size={16} />
-            </button>
-          </div>
-        )}
-      </section>
+      )}
+      {singleProvider && ready && selected.length > 0 && (
+        <Link
+          prefetch={false}
+          className="inline-flex mt-5 items-center gap-2 text-primary font-medium"
+          href={"/?" + comparisonParams(input, output, selected)}
+        >
+          Compare these costs with other providers →
+        </Link>
+      )}
+      <RateDirectory
+        rows={rows}
+        ready={ready}
+        selected={selected}
+        toggle={toggle}
+        logo={logo}
+        checked={checked}
+        input={input}
+        output={output}
+      />
     </div>
   );
 }

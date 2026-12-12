@@ -37,14 +37,16 @@ export async function generateMetadata({ params }: BenchmarkPageProps): Promise<
     };
   }
 
+  const hasScores = flattenedModels.some((model) => model.scores[id]?.score != null);
+  const title = hasScores ? `${benchmark.name} Leaderboard` : `${benchmark.name} benchmark`;
   return {
-    title: `${benchmark.name} Leaderboard`,
+    title,
     description: benchmark.description,
     alternates: {
       canonical: `/benchmark/${benchmark.id}`,
     },
     openGraph: {
-      title: `${benchmark.name} Benchmark Leaderboard`,
+      title,
       description: benchmark.description,
       url: `${siteUrl}/benchmark/${benchmark.id}`,
       type: "article",
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }: BenchmarkPageProps): Promise<
     },
     twitter: {
       card: "summary_large_image",
-      title: `${benchmark.name} Benchmark Leaderboard`,
+      title,
       description: benchmark.description,
       images: [`${siteUrl}/opengraph-image.png`],
     },
@@ -92,7 +94,10 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
 
   const scores = modelsWithScores.map((m) => m.scores[benchmark.id]?.score ?? 0);
   const sotaScore = scores[0] ?? 0;
-  const medianScore = scores.length > 0 ? scores[Math.floor(scores.length / 2)] : 0;
+  const middle = Math.floor(scores.length / 2);
+  const medianScore = scores.length % 2
+    ? scores[middle]
+    : scores.length ? (scores[middle - 1] + scores[middle]) / 2 : 0;
   const bestOpen = modelsWithScores.find((m) => m.isOpenSource);
   const bestOpenScore = bestOpen?.scores[benchmark.id]?.score ?? null;
 
@@ -113,7 +118,7 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Leaderboard",
-        item: `${siteUrl}/`,
+        item: `${siteUrl}/leaderboard`,
       },
       {
         "@type": "ListItem",
@@ -160,7 +165,7 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
   const benchmarkArticleJsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline: `${benchmark.name} benchmark leaderboard`,
+    headline: scores.length ? `${benchmark.name} benchmark leaderboard` : `${benchmark.name} benchmark`,
     description: benchmark.description,
     url: benchmarkPageUrl,
     author: {
@@ -178,7 +183,9 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
   return (
     <div className="space-y-4">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(benchmarkBreadcrumbJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(benchmarkDatasetJsonLd) }} />
+      {scores.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(benchmarkDatasetJsonLd) }} />
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(benchmarkArticleJsonLd) }} />
       <nav className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground">
         <Link href="/benchmarks" className="hover:text-foreground transition-colors">
@@ -248,12 +255,22 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <div className="md:col-span-1 lg:col-span-2">
-          <BenchmarkClientComponents
-            benchmark={benchmark}
-            models={modelsWithScores}
-            variantIds={variantIds}
-            sotaScore={sotaScore}
-          />
+          {scores.length ? (
+            <BenchmarkClientComponents
+              benchmark={benchmark}
+              models={modelsWithScores}
+              variantIds={variantIds}
+              sotaScore={sotaScore}
+            />
+          ) : (
+            <section className="surface-card rounded-xl p-6 space-y-2">
+              <h2 className="text-xl font-semibold tracking-tight">No results recorded yet</h2>
+              <p className="text-muted-foreground">The registry has no model scores for {benchmark.name}.</p>
+              <Link className="inline-block text-primary" href={`/leaderboard/${categorySlug}`}>
+                Browse {benchmark.category} rankings →
+              </Link>
+            </section>
+          )}
         </div>
 
         <div className="space-y-3">
@@ -296,14 +313,16 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
             </dl>
           </div>
 
-          <BenchmarkInsights
-            models={modelsWithScores}
-            benchmark={benchmark}
-            sotaScore={sotaScore}
-            medianScore={medianScore}
-            bestOpen={bestOpen}
-            bestOpenScore={bestOpenScore}
-          />
+          {scores.length > 0 && (
+            <BenchmarkInsights
+              models={modelsWithScores}
+              benchmark={benchmark}
+              sotaScore={sotaScore}
+              medianScore={medianScore}
+              bestOpen={bestOpen}
+              bestOpenScore={bestOpenScore}
+            />
+          )}
         </div>
       </div>
 

@@ -42,6 +42,8 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   keywords: [
+    "LLM API pricing",
+    "token cost calculator",
     "llm benchmark leaderboard",
     "ai model comparison",
     "llm registry",
@@ -70,7 +72,7 @@ export const metadata: Metadata = {
         url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: `${siteName} leaderboard and model comparison dashboard`,
+        alt: `${siteName} API cost calculator and benchmark directory`,
       },
     ],
   },
@@ -99,7 +101,7 @@ const themeColorScript = `
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const dark = stored === "dark" || (stored === "system" && prefersDark);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#0a1417' : '#f7f9f9');
+    if (meta) meta.setAttribute('content', dark ? '#0e1017' : '#f8f9fc');
   } catch {}
 `;
 
@@ -126,7 +128,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0a1417" />
+        <meta name="theme-color" content="#0e1017" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(organizationJsonLd) }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

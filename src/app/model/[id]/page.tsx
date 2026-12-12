@@ -1,4 +1,5 @@
-import { creditLink } from "@/lib/pricing";
+import { creditLink, comparisonParams, matchesBenchmark, rateKey } from "@/lib/pricing";
+import prices from "@/data/prices.json";
 import { flattenedModels, benchmarks, findModel, findParentModel, models, sources } from "@/lib/registry-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -120,6 +121,8 @@ export default async function ModelPage({ params }: PageProps) {
     .sort()
     .at(-1);
 
+  const rate = prices.rates.find((rate) => matchesBenchmark(rate, model));
+  const calculator = rate ? "/?" + comparisonParams("10", "2", [rateKey(rate)]) : "/";
   const credits = creditLink(model.provider,"model");
   const providerTheme = getProviderTheme(model.provider);
 
@@ -222,14 +225,14 @@ export default async function ModelPage({ params }: PageProps) {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Leaderboard",
-        item: `${siteUrl}/`,
+        name: siteName,
+        item: siteUrl,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Models",
-        item: `${siteUrl}/`,
+        name: "Leaderboard",
+        item: `${siteUrl}/leaderboard`,
       },
       {
         "@type": "ListItem",
@@ -253,22 +256,6 @@ export default async function ModelPage({ params }: PageProps) {
       name: model.provider,
     },
     featureList: modalityTags,
-    offers: [
-      {
-        "@type": "Offer",
-        name: "Input pricing",
-        price: model.specs.pricing.input,
-        priceCurrency: "USD",
-        description: "USD per 1M input tokens",
-      },
-      {
-        "@type": "Offer",
-        name: "Output pricing",
-        price: model.specs.pricing.output,
-        priceCurrency: "USD",
-        description: "USD per 1M output tokens",
-      },
-    ],
     additionalProperty: [
       {
         "@type": "PropertyValue",
@@ -326,7 +313,7 @@ export default async function ModelPage({ params }: PageProps) {
           Back
         </Link>
         <div className="flex flex-wrap gap-4 items-center text-sm text-primary font-medium">
-          <Link href="/">Estimate API costs →</Link>
+          <Link href={calculator}>Estimate API costs →</Link>
           {credits && <a href={credits}>Startup credits ↗</a>}
         </div>
         <ShareButton />
@@ -703,11 +690,11 @@ export default async function ModelPage({ params }: PageProps) {
                 <p className="mt-1 font-medium text-foreground">{model.specs.contextWindow.toLocaleString()} tokens</p>
               </div>
               <div>
-                <p className="label-eyebrow">Input Pricing</p>
+                <p className="label-eyebrow">Snapshot input cost</p>
                 <p className="mt-1 font-medium text-foreground">{formatCurrency(model.specs.pricing.input)} / 1M tokens</p>
               </div>
               <div>
-                <p className="label-eyebrow">Output Pricing</p>
+                <p className="label-eyebrow">Snapshot output cost</p>
                 <p className="mt-1 font-medium text-foreground">{formatCurrency(model.specs.pricing.output)} / 1M tokens</p>
               </div>
               <div>

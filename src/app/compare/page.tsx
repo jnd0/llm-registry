@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CompareView } from "@/components/dashboard/compare-view";
 import { benchmarks, flattenedModels } from "@/lib/registry-data";
 import type { Metadata } from "next";
@@ -87,8 +88,8 @@ export default function ComparePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(structuredData) }} />
 
       <header>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.055em]">Compare models</h1>
-        <p className="mt-2 text-muted-foreground">Choose up to three models to compare their benchmark results and specs. For current rates, use the pricing calculator.</p>
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.055em]">Compare models<span className="text-primary">.</span></h1>
+        <p className="mt-2 text-muted-foreground">Choose up to three models to compare their benchmark results and specs. For current rates, use the <Link className="text-primary hover:underline" href="/">cost calculator</Link>.</p>
       </header>
       <div className="py-2 sm:py-4">
         <Suspense fallback={<LoadingShell />}>

@@ -1,4 +1,4 @@
-import { benchmarks, models } from "@/lib/registry-data";
+import { benchmarks, flattenedModels } from "@/lib/registry-data";
 import { domainDefinitions, getDomainForBenchmark } from "@/lib/domains";
 import type { Metadata } from "next";
 import { BenchmarkDirectory } from "@/components/benchmark-directory";
@@ -42,13 +42,13 @@ export default function BenchmarksPage() {
       category: b.category,
       description: b.description,
       domain: getDomainForBenchmark(b) ?? "Other",
-      count: models.filter((m) => m.scores[b.id]?.score != null).length,
+      count: flattenedModels.filter((m) => m.scores[b.id]?.score != null).length,
     }))
     .sort((a, b) => b.count - a.count);
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.055em]">Benchmarks</h1>
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.055em]">Benchmarks<span className="text-primary">.</span></h1>
         <p className="mt-2 text-muted-foreground">
           Search {items.length} evaluations across {domainDefinitions.length} domains, ordered by model
           coverage.

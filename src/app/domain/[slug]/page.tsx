@@ -111,7 +111,7 @@ export default async function DomainPage({ params }: DomainPageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Leaderboard",
-        item: `${siteUrl}/`,
+        item: `${siteUrl}/leaderboard`,
       },
       {
         "@type": "ListItem",

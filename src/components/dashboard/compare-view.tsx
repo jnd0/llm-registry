@@ -424,13 +424,13 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
     <div className="animate-in fade-in duration-700 ease-out space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4 px-1">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <div className="flex items-center gap-1.5 bg-muted/30 p-1 rounded-full border border-border/40">
+          <div className="flex items-center gap-1.5 bg-muted/30 p-1 rounded-xl border border-border/40">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setShowSummary(true)}
               className={cn(
-                "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+                "h-8 rounded-lg px-3 text-xs font-medium transition-all",
                 showSummary ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -441,7 +441,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
               size="sm"
               onClick={() => setShowSummary(false)}
               className={cn(
-                "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+                "h-8 rounded-lg px-3 text-xs font-medium transition-all",
                 !showSummary ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -456,7 +456,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
               value={categorySlug}
               onChange={(event) => setCategorySlug(event.target.value)}
               aria-label="Filter by category"
-              className="h-9 rounded-full border border-border/60 bg-muted/20 px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground focus:bg-background transition-all outline-none"
+              className="h-9 rounded-lg border border-border/60 bg-muted/20 px-4 text-xs font-medium text-muted-foreground focus:bg-background transition-all outline-none"
             >
               <option value={ALL_CATEGORY_SLUG}>All Categories</option>
               {categories.map((category) => (
@@ -470,7 +470,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
               size="sm"
               onClick={() => setComparisonMode(onlySharedBenchmarks ? "explore" : "strict")}
               className={cn(
-                "h-9 rounded-full border-border/60 px-4 text-[11px] font-bold uppercase tracking-wider transition-all",
+                "h-9 rounded-lg border-border/60 px-4 text-xs font-medium transition-all",
                 onlySharedBenchmarks ? "bg-primary/5 text-primary border-primary/20" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -484,7 +484,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
             variant="outline"
             size="sm"
             onClick={handleShareView}
-            className="h-9 rounded-full border-border/60 px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-all"
+            className="h-9 rounded-lg border-border/60 px-4 text-xs font-medium text-muted-foreground hover:text-foreground transition-all"
           >
             <Share2 className="mr-2 h-3.5 w-3.5" />
             {copied ? "Copied" : "Share"}
@@ -494,7 +494,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
             <Button
               size="sm"
               onClick={() => setSearchOpen(!searchOpen)}
-              className="h-9 rounded-full px-5 text-[11px] font-bold uppercase tracking-wider shadow-lg shadow-primary/20"
+              className="h-9 rounded-lg px-5 text-xs font-medium shadow-sm"
             >
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Add Model
@@ -559,7 +559,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground/70">
                 Comparison Quality
               </p>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
                 <span
                   className={cn(
                     "rounded-full border px-2.5 py-1",
@@ -863,7 +863,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowSummary((prev) => !prev)}
-                className="h-7 rounded-full px-3 text-[10px] font-bold uppercase tracking-wider"
+                className="h-8 rounded-lg px-3 text-[10px] font-bold uppercase tracking-wider"
               >
                 {showSummary ? "Detailed" : "Summary"}
               </Button>
@@ -871,7 +871,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
                 variant="ghost"
                 size="sm"
                 onClick={clearModels}
-                className="h-7 rounded-full px-3 text-[10px] font-bold uppercase tracking-wider text-destructive"
+                className="h-8 rounded-lg px-3 text-[10px] font-bold uppercase tracking-wider text-destructive"
               >
                 Clear
               </Button>

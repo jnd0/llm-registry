@@ -3,7 +3,7 @@ import { fileURLToPath } from "url";
 import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
-const { loadExportedArray, loadExportedValue } = require("./load-ts-data.cjs");
+const { loadExportedArray } = require("./load-ts-data.cjs");
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,19 +11,11 @@ const root = path.resolve(__dirname, "..");
 
 const benchmarks = loadExportedArray(path.join(root, "src/data/benchmarks.ts"), "benchmarks");
 const baseModels = loadExportedArray(path.join(root, "src/data/models.ts"), "models");
-const aaScoreOverrides = loadExportedValue(path.join(root, "src/data/aa-overrides.ts"), "aaScoreOverrides");
-
-const models = baseModels.map((model) => {
-  const patch = aaScoreOverrides[model.id];
-  if (!patch) return model;
-  return {
-    ...model,
-    scores: {
-      ...(model.scores ?? {}),
-      ...patch,
-    },
-  };
-});
+// The catalog export already includes score overrides. Match the benchmark detail pages.
+function includeVariants(model) {
+  return [model, ...(model.variants ?? []).flatMap(includeVariants)];
+}
+const models = baseModels.flatMap(includeVariants);
 
 const categories = Array.from(new Set(benchmarks.map((benchmark) => benchmark.category)));
 
@@ -58,12 +50,12 @@ const categoryCoverage = categories.map((category) => {
   };
 });
 
-console.log("Category coverage:\n");
+console.log("Category coverage including model variants\n");
 for (const row of categoryCoverage) {
   console.log(`- ${row.category}: ${row.modelsWithAnyScore}/${models.length} models, ${row.benchmarks} benchmarks`);
 }
 
 console.log("\nLowest benchmark coverage:\n");
 for (const row of benchmarkCoverage.slice(0, 20)) {
-  console.log(`- ${row.id} (${row.category}): ${row.models} models`);
+  console.log(`- ${row.id} (${row.category}): ${row.models} ${row.models === 1 ? "model" : "models"}`);
 }

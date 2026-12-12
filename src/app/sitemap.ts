@@ -1,3 +1,5 @@
+import prices from "@/data/prices.json";
+import { providers } from "@/lib/pricing";
 import type { MetadataRoute } from "next";
 import { flattenedModels, benchmarks } from "@/lib/registry-data";
 import { benchmarkCategories, categoryToSlug } from "@/lib/categories";
@@ -70,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const modelRoutes: MetadataRoute.Sitemap = flattenedModels
-    .filter(model => model.tier !== "discovered" && model.releaseDate !== 'Unknown')
+    .filter((model) => model.tier !== "discovered" && model.releaseDate !== "Unknown")
     .map((model) => ({
       url: `${siteUrl}/model/${model.id}`,
       lastModified: new Date(model.releaseDate),
@@ -78,6 +80,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  staticRoutes.push({url: siteUrl + "/leaderboard"}, {url: siteUrl + "/partners"});
-  return [...staticRoutes, ...categoryRoutes, ...domainRoutes, ...benchmarkRoutes, ...modelRoutes];
+  staticRoutes.push({ url: siteUrl + "/leaderboard" }, { url: siteUrl + "/partners" });
+  const pricingRoutes = Object.keys(providers).map((provider) => ({
+    url: siteUrl + "/pricing/" + provider,
+    lastModified: prices.checked,
+  }));
+  return [
+    ...pricingRoutes,
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...domainRoutes,
+    ...benchmarkRoutes,
+    ...modelRoutes,
+  ];
 }

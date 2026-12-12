@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import prices from "@/data/prices.json";
+import { rateKey, comparisonParams, providers as priceProviders } from "@/lib/pricing";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import {
@@ -75,6 +77,10 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
       .slice(0, 5);
   }, [search, benchmarks]);
 
+  const pricing = search.trim() ? prices.rates.filter(rate =>
+    [rate.name,rateKey(rate),priceProviders[rate.provider].name].join(" ").toLowerCase().includes(search.toLowerCase().trim())
+  ).slice(0,5) : [];
+
   const providers = React.useMemo(() => {
     const uniqueProviders = new Set(models.map((m) => m.provider));
     return Array.from(uniqueProviders).sort();
@@ -111,6 +117,11 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
           {!search && (
             <>
               <Command.Group heading="Quick Navigation" className="p-1">
+                <Command.Item
+                  onSelect={() => runCommand(() => router.push("/"))}
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm cursor-pointer data-[selected=true]:bg-muted">
+                  <Calculator className="h-4 w-4 text-muted-foreground" /> Cost calculator
+                </Command.Item>
                 <Command.Item
                   onSelect={() => runCommand(() => router.push("/leaderboard"))}
                   className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-foreground cursor-pointer data-[selected=true]:bg-muted"
@@ -155,6 +166,19 @@ export function CommandPalette({ open, onOpenChange, models, benchmarks }: Comma
             </>
           )}
 
+          {pricing.length > 0 && (
+            <Command.Group heading="API pricing" className="p-1">
+              {pricing.map(rate => (
+                <Command.Item key={rateKey(rate)}
+                  value={`Price ${rate.name} ${priceProviders[rate.provider].name} ${rateKey(rate)}`}
+                  onSelect={() => runCommand(() => window.location.assign("/?" + comparisonParams("10","2",[rateKey(rate)])))}
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm cursor-pointer data-[selected=true]:bg-muted">
+                  <Calculator className="size-4 text-primary"/>{rate.name}
+                  <span className="ml-auto text-xs text-muted-foreground">{priceProviders[rate.provider].name}</span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+          )}
           {filteredModels.length > 0 && (
             <>
               <Command.Group heading="Models" className="p-1">
