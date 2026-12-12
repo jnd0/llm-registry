@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import "@fontsource-variable/dm-sans/index.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -8,7 +10,7 @@ import { siteName, siteUrl } from "@/lib/site";
 import { toSafeJsonLd } from "@/lib/security";
 import "./globals.css";
 
-const defaultDescription = "Source-of-truth registry for LLM benchmark performance with provenance, category rankings, and comparison workflows.";
+const defaultDescription = "Compare language model API costs and benchmark results. Check sources and dates before choosing a model.";
 const defaultOgImage = `${siteUrl}/opengraph-image.png`;
 
 const websiteJsonLd = {
@@ -19,7 +21,7 @@ const websiteJsonLd = {
   description: defaultDescription,
   potentialAction: {
     "@type": "SearchAction",
-    target: `${siteUrl}/?q={search_term_string}`,
+    target: `${siteUrl}/leaderboard?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 };
@@ -31,28 +33,11 @@ const organizationJsonLd = {
   url: siteUrl,
 };
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "optional",
-});
-
 export const metadata: Metadata = {
+  icons: {icon:"/registry.svg"},
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | The Global Benchmark Index`,
+    default: `${siteName} | Pricing and benchmarks`,
     template: `%s | ${siteName}`,
   },
   description: defaultDescription,
@@ -75,7 +60,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${siteName} | The Global Benchmark Index`,
+    title: `${siteName} | Pricing and benchmarks`,
     description: defaultDescription,
     url: siteUrl,
     siteName,
@@ -91,7 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} | The Global Benchmark Index`,
+    title: `${siteName} | Pricing and benchmarks`,
     description: defaultDescription,
     images: [defaultOgImage],
   },
@@ -114,7 +99,7 @@ const themeColorScript = `
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const dark = stored === "dark" || (stored === "system" && prefersDark);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#0a0a12' : '#fafafa');
+    if (meta) meta.setAttribute('content', dark ? '#0a1417' : '#f7f9f9');
   } catch {}
 `;
 
@@ -141,14 +126,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0a0a12" />
+        <meta name="theme-color" content="#0a1417" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(organizationJsonLd) }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeColorScript }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary`}
+        className={`min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary`}
       >
         <TooltipProvider>
           <NuqsAdapter>
@@ -160,14 +145,8 @@ export default function RootLayout({
                 Skip to content
               </a>
 
-              <div className="pointer-events-none absolute inset-0 -z-10 bg-grid-pattern opacity-55 dark:opacity-0" />
-
               <Navbar />
-              <main id="main-content" className="container relative z-10 flex-1 mx-auto px-4 py-8 sm:px-8 md:py-12">
-                <div className="mb-5 flex items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/12 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
-                  <span className="flex h-2 w-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
-                  <p><strong>Beta version:</strong> *Information might not be fully accurate. Please report any discrepancies.</p>
-                </div>
+              <main id="main-content" className="w-full max-w-[1240px] relative z-10 flex-1 mx-auto px-4 py-7 sm:px-8 md:py-10">
                 {children}
               </main>
               <Footer />

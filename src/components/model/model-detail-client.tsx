@@ -18,7 +18,7 @@ interface ModelDetailProps {
 
 export function ModelDetail({ modelId }: ModelDetailProps) {
   const { models, isLoading: isLoadingRegistry } = useRegistry({ includeUnscored: true });
-  const { scores, isLoading: isLoadingScores } = useModelScores(modelId);
+  const { scores } = useModelScores(modelId);
 
   const model = models.find((m) => m.id === modelId);
 
@@ -32,7 +32,7 @@ export function ModelDetail({ modelId }: ModelDetailProps) {
         <div className="text-center">
           <Shield className="mx-auto h-12 w-12 text-muted-foreground/40" />
           <h3 className="mt-4 text-lg font-semibold">Model Not Found</h3>
-          <p className="text-muted-foreground">The model "{modelId}" doesn't exist in the registry.</p>
+          <p className="text-muted-foreground">No registry entry found for {modelId}.</p>
         </div>
       </div>
     );
@@ -208,7 +208,7 @@ function SpecCard({
   footnote,
   accent = "text-primary",
 }: {
-  icon: any;
+  icon: typeof Brain;
   label: string;
   value: string;
   footnote: string;

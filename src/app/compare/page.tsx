@@ -56,7 +56,7 @@ function LoadingShell() {
 }
 
 export default function ComparePage() {
-  const modelOptions = flattenedModels.map((model) => ({
+  const modelOptions = flattenedModels.filter(m=>m.tier!=="discovered").map((model) => ({
     id: model.id,
     name: model.name,
     provider: model.provider,
@@ -86,19 +86,10 @@ export default function ComparePage() {
     <div className="animate-in fade-in duration-700 space-y-8 pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(structuredData) }} />
 
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-card/50 px-6 py-6 sm:px-10 sm:py-8">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,color-mix(in_oklab,var(--primary)_8%,transparent),transparent_50%)]" />
-        <div className="relative max-w-3xl space-y-4">
-          <p className="label-eyebrow text-muted-foreground/70">Registry / Benchmarks / Analysis</p>
-          <h1 className="text-balance font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Compare AI Models
-          </h1>
-          <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Select up to three foundation models and compare them side by side across benchmark scores, pricing, context windows, and capability profiles.
-          </p>
-        </div>
-      </section>
-
+      <header>
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.055em]">Compare models</h1>
+        <p className="mt-2 text-muted-foreground">Choose up to three models to compare their benchmark results and specs. For current rates, use the pricing calculator.</p>
+      </header>
       <div className="py-2 sm:py-4">
         <Suspense fallback={<LoadingShell />}>
           <CompareView

@@ -1305,20 +1305,6 @@ export const modelMetadataOverrides: Record<string, ModelMetadataOverride> = {
     "modelUrl": "https://z.ai/blog/glm-5",
     "trainingCutoff": "2024-06"
   },
-  "starcoder2-15b": {
-    "metadataAsOfDate": "2026-02-16",
-    "metadataSourceId": "bigcode-docs",
-    "modelCardUrl": "https://arxiv.org/pdf/2402.19173.pdf",
-    "modelUrl": "https://huggingface.co/bigcode/starcoder2-15b",
-    "trainingCutoff": "2024-02"
-  },
-  "dbrx-instruct": {
-    "metadataAsOfDate": "2026-02-16",
-    "metadataSourceId": "databricks-docs",
-    "modelCardUrl": "https://github.com/databricks/dbrx",
-    "modelUrl": "https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm",
-    "trainingCutoff": "2023-12"
-  },
   "internlm3-8b": {
     "metadataAsOfDate": "2026-02-16",
     "metadataSourceId": "internlm-docs",
@@ -1326,26 +1312,12 @@ export const modelMetadataOverrides: Record<string, ModelMetadataOverride> = {
     "modelUrl": "https://github.com/InternLM/InternLM",
     "trainingCutoff": "2025-01"
   },
-  "yi-1-5-34b": {
-    "metadataAsOfDate": "2026-02-16",
-    "metadataSourceId": "01ai-docs",
-    "modelCardUrl": "https://arxiv.org/pdf/2403.04652.pdf",
-    "modelUrl": "https://huggingface.co/01-ai/Yi-1.5-34B",
-    "trainingCutoff": "2024-03"
-  },
   "baichuan-m3": {
     "metadataAsOfDate": "2026-02-16",
     "metadataSourceId": "baichuan-docs",
     "modelCardUrl": "https://baichuan-ai.com/Baichuan-M3-Technical-Report.pdf",
     "modelUrl": "https://www.baichuan-ai.com/",
     "trainingCutoff": "2024-03"
-  },
-  "snowflake-arctic": {
-    "metadataAsOfDate": "2026-02-16",
-    "metadataSourceId": "snowflake-docs",
-    "modelCardUrl": "https://arxiv.org/pdf/2405.15593.pdf",
-    "modelUrl": "https://www.snowflake.com/en/data-cloud/arctic/",
-    "trainingCutoff": "2024-05"
   },
   "deepseek-prover-v2": {
     "metadataAsOfDate": "2026-02-16",
@@ -1375,4 +1347,36 @@ export const modelMetadataOverrides: Record<string, ModelMetadataOverride> = {
     "modelUrl": "https://deepmind.google/technologies/gemini/",
     "trainingCutoff": "2024-01"
   }
+};
+
+// Preserve provenance for retired model IDs without applying it to the active catalog.
+export const archivedMetadataOverrides: Record<string, ModelMetadataOverride> = {
+  "starcoder2-15b": {
+    "metadataAsOfDate": "2026-02-16",
+    "metadataSourceId": "bigcode-docs",
+    "modelCardUrl": "https://arxiv.org/pdf/2402.19173.pdf",
+    "modelUrl": "https://huggingface.co/bigcode/starcoder2-15b",
+    "trainingCutoff": "2024-02"
+  },
+  "dbrx-instruct": {
+    "metadataAsOfDate": "2026-02-16",
+    "metadataSourceId": "databricks-docs",
+    "modelCardUrl": "https://github.com/databricks/dbrx",
+    "modelUrl": "https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm",
+    "trainingCutoff": "2023-12"
+  },
+  "yi-1-5-34b": {
+    "metadataAsOfDate": "2026-02-16",
+    "metadataSourceId": "01ai-docs",
+    "modelCardUrl": "https://arxiv.org/pdf/2403.04652.pdf",
+    "modelUrl": "https://huggingface.co/01-ai/Yi-1.5-34B",
+    "trainingCutoff": "2024-03"
+  },
+  "snowflake-arctic": {
+    "metadataAsOfDate": "2026-02-16",
+    "metadataSourceId": "snowflake-docs",
+    "modelCardUrl": "https://arxiv.org/pdf/2405.15593.pdf",
+    "modelUrl": "https://www.snowflake.com/en/data-cloud/arctic/",
+    "trainingCutoff": "2024-05"
+  },
 };

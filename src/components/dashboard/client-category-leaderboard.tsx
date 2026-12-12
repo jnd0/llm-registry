@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { DataTable } from "@/components/dashboard/leaderboard";
 import { parseLeaderboardQueryParams, queryLeaderboardModels } from "@/lib/leaderboard-query";
 import { Benchmark, BenchmarkCategory, Model } from "@/types";
-import { Skeleton } from "@/components/ui/skeleton";
 
 interface ClientCategoryLeaderboardProps {
   models: Model[];

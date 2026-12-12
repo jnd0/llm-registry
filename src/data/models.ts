@@ -3966,7 +3966,7 @@ function addDiscoveredModels(manualModels: Model[], discoveredMetadata: Record<s
         name: id, // Use ID as name since models.dev doesn't provide display names
         provider: metadata.providers?.[0] || providerName,
         releaseDate: 'Unknown', // Would need to come from models.dev API
-        capabilities: capabilities as any,
+        capabilities,
         isOpenSource: false,
         tier: 'discovered' as const,
         specs: {

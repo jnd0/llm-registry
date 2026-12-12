@@ -10,7 +10,6 @@ import { tmpdir } from 'os';
 
 console.log('🔧 Generating registry manifest...');
 
-const scoresDir = join(process.cwd(), 'src', 'data', 'scores');
 const outputPath = join(process.cwd(), 'public', 'api', 'registry-manifest.json');
 
 // Use bun to load the models array directly with full dependency resolution
@@ -26,6 +25,8 @@ function loadModels() {
     // Convert models to serializable format
     const serializableModels = models.map(m => ({
       id: m.id,
+      scoreCount: Object.values(m.scores).filter(s => s.score != null).length,
+      hasScores: Object.values(m.scores).some(s => s.score != null),
       name: m.name,
       provider: m.provider,
       releaseDate: m.releaseDate,
@@ -72,45 +73,15 @@ function loadModels() {
     try {
       unlinkSync(tempScript);
       rmdirSync(tempDir);
-    } catch (e) {
+    } catch {
       // Ignore cleanup errors
     }
   }
 }
 
 // Load models using bun
-const manualModels = loadModels();
-console.log(`📝 Found ${manualModels.length} manually curated models`);
-
-// Read score files to count scores per model
-const scoreCounts = {};
+const manifestModels = loadModels();
 const sourceScoresDir = join(process.cwd(), 'src', 'data', 'scores');
-if (existsSync(sourceScoresDir)) {
-  const files = readdirSync(sourceScoresDir)
-    .filter(name => name.endsWith('.json'));
-  
-  files.forEach(modelId => {
-    try {
-      const scoreData = JSON.parse(readFileSync(join(sourceScoresDir, modelId), 'utf-8'));
-      const key = modelId.replace('.json', '');
-      scoreCounts[key] = Object.keys(scoreData.scores || {}).length;
-    } catch (error) {
-      scoreCounts[modelId.replace('.json', '')] = 0;
-    }
-  });
-}
-
-// Build the manifest with score information
-const manifestModels = manualModels.map(model => {
-  const modelScoreCount = scoreCounts[model.id] || 0;
-  const modelHasScores = modelScoreCount > 0;
-  
-  return {
-    ...model,
-    hasScores: modelHasScores,
-    scoreCount: modelScoreCount
-  };
-});
 
 // Sort by release date (newest first)
 manifestModels.sort((a, b) => 

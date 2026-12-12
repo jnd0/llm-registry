@@ -85,10 +85,10 @@ export default function AboutPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: "Verified Models", value: models.length },
+          { label: "Curated models", value: models.filter(m=>m.tier!=="discovered").length },
           { label: "Active Benchmarks", value: benchmarks.length },
           { label: "Evaluation Categories", value: categories.length },
-          { label: "Verified Sources", value: sources.length },
+          { label: "Sources", value: sources.length },
         ].map((stat) => (
           <article key={stat.label} className="relative overflow-hidden rounded-2xl border border-border bg-card/50 p-6">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">{stat.label}</p>
@@ -251,103 +251,11 @@ export default function AboutPage() {
             </div>
           </section>
 
-          <section className="space-y-8">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground">Automated Data Pipeline</h2>
-            <div className="space-y-4 border-l border-border/60 pl-4 py-1">
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">models.dev Integration</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  We automatically import metadata from <a href="https://models.dev" className="text-primary hover:underline">models.dev</a>, a community-driven database of LLM specifications. This provides comprehensive coverage of 1,675+ models with pricing, capabilities, and limits.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Weekly Sync</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  GitHub Actions automatically fetch updated data every Monday, detect changes, and create pull requests for review. This ensures our registry stays current with the rapidly evolving LLM landscape.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">ID Normalization</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Model IDs from different sources are normalized to our internal naming convention using a community-maintainable JSON mapping file, making it easy for contributors to add new mappings.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Deep Merge Logic</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Imported metadata is deep-merged with existing data to prevent capability loss. Our test suite (9 tests, 100% coverage) ensures that updating one field never accidentally removes existing capabilities like vision or tool support.
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <section className="space-y-8">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground">Static API Architecture</h2>
-            <div className="space-y-4 border-l border-border/60 pl-4 py-1">
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Static Slicing</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Instead of requiring API consumers to download the entire 800KB+ dataset, we generate 1,546 individual JSON files (one per model), each under 1KB. This reduces API payload size by 99.95%.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Edge Delivery</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  All API endpoints are pre-generated at build time and served from Cloudflare&apos;s edge network globally, providing under 20ms response times worldwide with 100% uptime SLA.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Rate Limiting</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Rate limiting is handled by Cloudflare WAF at the edge (100 requests/minute per IP), providing DDoS protection without any application code or bundle size impact.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Bundle Optimization</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  By using static generation and on-demand data loading via SWR hooks, we reduced the client bundle from ~870KB to ~170KB (80% reduction), dramatically improving initial page load times.
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <section className="space-y-8">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground">Quality Assurance</h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Test Coverage</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Critical data merge logic is covered by 9 unit tests with 100% coverage, ensuring data integrity is maintained during automated imports.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Data Validation</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Automated validation scripts verify data integrity, checking model IDs, benchmark IDs, score bounds, and provenance metadata before each deployment.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Source Attribution</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Every score includes provenance metadata: source ID, verification level (third-party, provider, community, estimated), and as-of date for complete transparency.
-                </p>
-              </article>
-
-              <article className="rounded-2xl border border-border bg-card p-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Unified Fields</p>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  We maintain consistent field naming across all data sources (e.g., trainingCutoff instead of knowledgeCutoff) to prevent data fragmentation and ensure reliability.
-                </p>
-              </article>
-            </div>
+          <section className="space-y-4">
+            <h2 className="text-3xl font-semibold tracking-tight">Prices and data freshness</h2>
+            <p>The calculator uses a separate dated snapshot of standard text rates from <a className="text-primary underline" href="https://models.dev">models.dev</a>. It multiplies monthly input and output tokens in millions by the provider’s respective USD rates. Presets are sample volumes. Check the provider for caching, long-context tiers, tools, media, discounts and taxes.</p>
+            <p>A weekly workflow proposes rate updates for review. A price refresh does not refresh the historical benchmark dataset, model cards or score exports. Some older scores have incomplete dates or verification metadata.</p>
+            <p>StartupPerks is a related directory. Any paid placement is labelled and excluded from pricing and benchmark calculations.</p>
           </section>
 
           <section className="space-y-8">

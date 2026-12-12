@@ -1123,7 +1123,7 @@ export function DataTable({
           <span>{benchmarks.length} Benchmarks Active</span>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {/* Page Size Selector */}
           <div className="flex items-center gap-2 mr-4">
             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Show</span>

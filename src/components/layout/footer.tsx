@@ -9,14 +9,14 @@ export function Footer() {
           <div className="space-y-3">
             <p className="font-display text-sm font-bold text-foreground">LLM Registry</p>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Independent source of truth for LLM benchmark scores with provenance tracking and normalized rankings.
+              Compare estimated text API costs and dated benchmark results. Check provider terms before purchasing.
             </p>
           </div>
 
           <div className="space-y-3">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Leaderboards</p>
             <nav className="flex flex-col gap-1.5">
-              <Link href="/" className="text-xs text-muted-foreground transition-colors hover:text-foreground">Global Leaderboard</Link>
+              <Link href="/leaderboard" className="text-xs text-muted-foreground transition-colors hover:text-foreground">Global Leaderboard</Link>
               <Link href="/compare" className="text-xs text-muted-foreground transition-colors hover:text-foreground">Compare Models</Link>
               <Link href="/explore" className="text-xs text-muted-foreground transition-colors hover:text-foreground">Explore (Price vs Performance)</Link>
               <Link href="/benchmarks" className="text-xs text-muted-foreground transition-colors hover:text-foreground">All Benchmarks</Link>
@@ -26,6 +26,7 @@ export function Footer() {
           <div className="space-y-3">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Resources</p>
             <nav className="flex flex-col gap-1.5">
+              <Link href="/partners" className="text-xs text-muted-foreground hover:text-foreground">Sponsorship</Link>
               <Link href="/about" className="text-xs text-muted-foreground transition-colors hover:text-foreground">Methodology</Link>
               <Link href="/api-docs" className="text-xs text-muted-foreground transition-colors hover:text-foreground">API Documentation</Link>
               <a href="https://github.com/jnd0/llm-registry" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground">

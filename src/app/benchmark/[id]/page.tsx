@@ -192,10 +192,10 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
         <span className="text-foreground font-medium">{benchmark.name}</span>
       </nav>
 
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight break-words text-foreground">
               {benchmark.name}
             </h1>
             <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-[10px] font-bold text-muted-foreground">

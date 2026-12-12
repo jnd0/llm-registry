@@ -25,7 +25,7 @@ export function GET() {
       attribution: apiAttribution,
       endpoints: [
         "/api/v1/meta",
-        "/api/v1/models",
+        "/api/v1/models.json",
         "/api/v1/models/[id]",
         "/api/v1/benchmarks",
         "/api/v1/scores",
