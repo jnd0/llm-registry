@@ -26,6 +26,8 @@ jobs:
       - run: npm test
       - run: npm run validate:data:strict
       - run: npm run build
+      - name: Check exported prices and links
+        run: node scripts/verify-pricing-pages.mjs
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: chore/refresh-calculator-prices

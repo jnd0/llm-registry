@@ -10,40 +10,19 @@ import {
   money,
   comparisonParams,
   maxModels,
-  monthlyCost,
+  modelPath,
+  isOffPeak,
+  providerLabel,
   providers,
-  rateKey,
-  readComparison,
   validVolume,
-  type Rate,
 } from "@/lib/pricing";
+import { OffPeakNote } from "./rate-source";
 import { UsageControls } from "./usage-controls";
+import { usePricing } from "./pricing-session";
 import { RateDirectory } from "./rate-directory";
 import styles from "./cost-explorer.module.css";
 
-const examples = [
-  "openai/gpt-5.5",
-  "anthropic/claude-opus-5-5",
-  "google/gemini-4-neon",
-  "xai/grok-4.7",
-  "deepseek/deepseek-v4-pro",
-  "mistral/mistral-large-4",
-  "groq/openai/gpt-oss-120b",
-];
-
-function initialModels(rates: Rate[]) {
-  const keys = rates.map(rateKey);
-  const selected = examples.filter((key) => keys.includes(key));
-  // Prefer distinct tiers on provider pages instead of filling the chart with aliases.
-  const tiers = new Map<string, string>();
-  for (const rate of rates) {
-    const tier = rate.input + "/" + rate.output;
-    if (!tiers.has(tier) || selected.includes(rateKey(rate))) tiers.set(tier, rateKey(rate));
-  }
-  return [...new Set([...selected, ...tiers.values(), ...keys])].slice(0, 5);
-}
-
-function ModelPicker({
+export function ModelPicker({
   rows,
   selected,
   toggle,
@@ -109,7 +88,7 @@ function ModelPicker({
                   {logo(row.provider)}
                   <span className="flex-1">
                     {row.name}
-                    <small className="block text-muted-foreground">{providers[row.provider].name}</small>
+                    <small className="block text-muted-foreground">{providerLabel(row)}</small>
                   </span>
                   {ready && <span className="font-mono text-xs">{money(row.cost.total)}</span>}
                   {picked ? <Check size={16} className="text-primary" /> : <Plus size={16} />}
@@ -131,7 +110,7 @@ function ModelPicker({
   );
 }
 
-function Share({ input, output, selected }: { input: string; output: string; selected: string[] }) {
+export function Share({ input, output, selected }: { input: string; output: string; selected: string[] }) {
   const [status, setStatus] = useState("");
   useEffect(() => {
     if (status !== "copied") return;
@@ -188,57 +167,19 @@ function Share({ input, output, selected }: { input: string; output: string; sel
 }
 
 export function CostExplorer({
-  rates,
   logos,
   sponsor,
   checked,
 }: {
-  rates: Rate[];
   logos: Record<string, string>;
   sponsor: { url: string; name: string } | null;
   checked: string;
 }) {
-  const singleProvider = rates.every((rate) => rate.provider === rates[0].provider);
-  const initial = initialModels(rates);
-  const [usage, setUsage] = useState({ input: "10", output: "2" });
-  const { input, output } = usage;
-  const [selected, setSelected] = useState(initial);
-  const [notice, setNotice] = useState("");
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    // Preserve bookmarks to the original leaderboard.
-    if (
-      location.pathname === "/" &&
-      ["q", "sort", "dir", "license", "domain", "source", "verification", "page", "compare", "coverage"].some(
-        (key) => params.has(key),
-      )
-    ) {
-      location.replace("/leaderboard" + location.search);
-      return;
-    }
-    const shared = readComparison(params, rates);
-    if (!shared) return;
-    const frame = requestAnimationFrame(() => {
-      setUsage({ input: shared.input, output: shared.output });
-      setSelected(shared.selected);
-      if (shared.missing) setNotice("Some shared models are unavailable in this pricing snapshot.");
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [rates]);
-  const ready = validVolume(input) && validVolume(output);
-  const rows = rates.map((r) => ({
-    ...r,
-    key: rateKey(r),
-    cost: monthlyCost(r, ready ? +input : 0, ready ? +output : 0),
-  }));
+  const { rows, input, output, ready, selected, toggle, reset, apply, notice } = usePricing();
+  const singleProvider = rows.every((r) => r.provider === rows[0].provider);
   const chart = rows.filter((r) => selected.includes(r.key)).sort((a, b) => b.cost.total - a.cost.total);
   const max = chart[0]?.cost.total || 1;
 
-  function toggle(key: string) {
-    setNotice("");
-    if (selected.includes(key)) setSelected(selected.filter((k) => k !== key));
-    else if (selected.length < maxModels) setSelected([...selected, key]);
-  }
   function logo(id: string) {
     return (
       <span
@@ -254,16 +195,7 @@ export function CostExplorer({
   return (
     <div className={styles.explorer}>
       <div className={styles.workbench} id="calculator">
-        <UsageControls
-          input={input}
-          output={output}
-          apply={(input, output) => setUsage({ input, output })}
-          reset={() => {
-            setUsage({ input: "10", output: "2" });
-            setSelected(initial);
-            setNotice("");
-          }}
-        />
+        <UsageControls input={input} output={output} apply={apply} reset={reset} />
         <section className={styles.chart}>
           <div className={styles.between}>
             <h2>
@@ -293,10 +225,10 @@ export function CostExplorer({
             ) : (
               chart.map((row) => (
                 <div className={styles.barRow} key={row.key}>
-                  <span className={styles.name}>
+                  <Link className={styles.name} href={modelPath(row)} prefetch={false}>
                     {logo(row.provider)}
                     <span title={row.key}>{row.name}</span>
-                  </span>
+                  </Link>
                   <Popover.Root>
                     <Popover.Trigger
                       title={
@@ -316,7 +248,7 @@ export function CostExplorer({
                     <Popover.Portal>
                       <Popover.Content className={styles.popover} sideOffset={8} collisionPadding={12}>
                         <b>
-                          {row.name} · {providers[row.provider].name}
+                          {row.name} · {providerLabel(row)}
                         </b>
                         <p>
                           Input {input}M × ${row.input} = {money(row.cost.input)}
@@ -335,12 +267,13 @@ export function CostExplorer({
               ))
             )}
           </div>
+          {chart.some(isOffPeak) && <OffPeakNote />}
           {notice && <p role="status">{notice}</p>}
           <div className={styles.chartBottom}>
             <ModelPicker rows={rows} selected={selected} toggle={toggle} logo={logo} ready={ready} />
-            <span>
-              {selected.length} / {Math.min(rows.length, maxModels)} selected
-            </span>
+            <Link className={styles.compareLink} href="/compare">
+              Compare specs ({selected.length}) →
+            </Link>
             <Share input={input} output={output} selected={selected} />
           </div>
         </section>

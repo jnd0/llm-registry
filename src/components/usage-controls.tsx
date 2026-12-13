@@ -138,7 +138,7 @@ export function UsageControls({
   input: string;
   output: string;
   apply: (input: string, output: string) => void;
-  reset: () => void;
+  reset?: () => void;
 }) {
   return (
     <section className={styles.inputs}>
@@ -150,9 +150,9 @@ export function UsageControls({
         <button
           className={styles.reset}
           type="button"
-          aria-label="Reset calculator and model selection"
+          aria-label={reset ? "Reset calculator and model selection" : "Reset monthly usage"}
           title="Reset calculator"
-          onClick={reset}
+          onClick={reset ?? (() => apply("10", "2"))}
         >
           <RotateCcw size={15} /> Reset
         </button>

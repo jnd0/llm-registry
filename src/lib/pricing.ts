@@ -8,7 +8,10 @@ export type Rate = {
   open: boolean;
   vision: boolean;
   tools: boolean;
-  benchmarkId?: string;
+  released: string | null;
+  maxOutput: number | null;
+  reasoning: boolean | null;
+  beta: boolean;
 };
 
 export const rateKey = (r: Rate) => r.provider + "/" + r.id;
@@ -40,10 +43,10 @@ export const providers: Record<string, { name: string; url: string; logo: string
     url: "https://platform.claude.com/docs/en/about-claude/pricing",
     logo: "claude-icon",
   },
-  openai: { name: "OpenAI", url: "https://openai.com/api/pricing/", logo: "openai-icon" },
+  openai: { name: "OpenAI", url: "https://developers.openai.com/api/docs/pricing", logo: "openai-icon" },
   google: {
     name: "Google",
-    url: "https://ai.google.dev/gemini-api/docs/pricing",
+    url: "https://aistudio.google.com/docs/pricing",
     logo: "google-gemini-icon",
   },
   deepseek: {
@@ -51,10 +54,23 @@ export const providers: Record<string, { name: string; url: string; logo: string
     url: "https://api-docs.deepseek.com/quick_start/pricing",
     logo: "deepseek-icon",
   },
-  groq: { name: "Groq", url: "https://groq.com/pricing", logo: "groq" },
+  groq: { name: "Groq", url: "https://console.groq.com/docs/models", logo: "groq" },
   mistral: { name: "Mistral", url: "https://mistral.ai/pricing", logo: "mistral-ai-icon" },
-  xai: { name: "xAI", url: "https://docs.x.ai/docs/models", logo: "grok-icon" },
+  xai: { name: "xAI", url: "https://docs.grok.com/developers/models", logo: "grok-icon" },
 };
+
+// DeepSeek publishes two time bands. Only label rates checked against its pricing table.
+export function isOffPeak(r: Rate) {
+  return (
+    r.provider === "deepseek" &&
+    ((r.id === "deepseek-v4-pro" && r.input === 0.66 && r.output === 1.98) ||
+      (r.id === "deepseek-flash" && r.input === 0.15 && r.output === 0.6))
+  );
+}
+export function providerLabel(r: Rate) {
+  return providers[r.provider].name + (isOffPeak(r) ? " · Off-peak" : "");
+}
+export const offPeakNote = "DeepSeek estimates use off-peak rates. Peak rates are double.";
 
 export const maxModels = 6;
 export const validVolume = (value: string) =>
@@ -110,6 +126,7 @@ export function pricingCsv(rows: CostRow[], input: string, output: string, check
       "Monthly USD",
       "Rates checked",
       "Provider URL",
+      "Rate notes",
     ],
     ...rows.map((r) => [
       providers[r.provider].name,
@@ -123,6 +140,7 @@ export function pricingCsv(rows: CostRow[], input: string, output: string, check
       +r.cost.total.toPrecision(14),
       checked,
       providers[r.provider].url,
+      isOffPeak(r) ? offPeakNote : "",
     ]),
   ]
     .map((line) => line.map(quote).join(","))
@@ -136,4 +154,21 @@ export function matchesBenchmark(rate: Rate, model: { id: string; name: string; 
     rate.name === model.name &&
     rate.id.replaceAll(".", "-") === model.id
   );
+}
+
+export function modelPath(rate: Rate) {
+  return "/models/" + rateKey(rate).split("/").map(encodeURIComponent).join("/");
+}
+
+export const formatRate = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 6,
+}).format;
+export const formatTokens = new Intl.NumberFormat("en-US").format;
+// Node and WebKit disagree on "Sept" vs "Sep" for en-GB during hydration.
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function displayDate(iso: string) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return [day, months[month - 1], year].join(" ");
 }

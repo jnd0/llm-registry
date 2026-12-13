@@ -1,4 +1,4 @@
-import { creditLink, comparisonParams, matchesBenchmark, rateKey } from "@/lib/pricing";
+import { matchesBenchmark, modelPath } from "@/lib/pricing";
 import prices from "@/data/prices.json";
 import { flattenedModels, benchmarks, findModel, findParentModel, models, sources } from "@/lib/registry-data";
 import type { Metadata } from "next";
@@ -122,8 +122,7 @@ export default async function ModelPage({ params }: PageProps) {
     .at(-1);
 
   const rate = prices.rates.find((rate) => matchesBenchmark(rate, model));
-  const calculator = rate ? "/?" + comparisonParams("10", "2", [rateKey(rate)]) : "/";
-  const credits = creditLink(model.provider,"model");
+  const calculator = rate ? modelPath(rate) : "/";
   const providerTheme = getProviderTheme(model.provider);
 
   const moduleSpecs = [
@@ -313,8 +312,7 @@ export default async function ModelPage({ params }: PageProps) {
           Back
         </Link>
         <div className="flex flex-wrap gap-4 items-center text-sm text-primary font-medium">
-          <Link href={calculator}>Estimate API costs →</Link>
-          {credits && <a href={credits}>Startup credits ↗</a>}
+          <Link href={calculator}>{rate ? "View current pricing" : "Browse current models"} →</Link>
         </div>
         <ShareButton />
       </div>
@@ -501,7 +499,7 @@ export default async function ModelPage({ params }: PageProps) {
                 </div>
                 <div className="flex items-center gap-3">
                   <Button asChild variant="ghost" size="sm" className="h-7 rounded-full px-3 text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-primary/5">
-                    <Link href={`/compare?models=${[model.id, ...model.variants.map(v => v.id)].join(",")}`}>
+                    <Link href={`/archive/compare?models=${[model.id, ...model.variants.map(v => v.id)].join(",")}`}>
                       Compare All
                     </Link>
                   </Button>
@@ -552,7 +550,7 @@ export default async function ModelPage({ params }: PageProps) {
                 </div>
                 {parentModel && (
                   <Button asChild variant="ghost" size="sm" className="h-7 rounded-full px-3 text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-primary/5">
-                    <Link href={`/compare?models=${[parentModel.id, ...parentModel.variants!.map(v => v.id)].join(",")}`}>
+                    <Link href={`/archive/compare?models=${[parentModel.id, ...parentModel.variants!.map(v => v.id)].join(",")}`}>
                       Compare Family
                     </Link>
                   </Button>
@@ -730,7 +728,7 @@ export default async function ModelPage({ params }: PageProps) {
               {compareCandidates.map((candidate) => (
                 <Link
                   key={candidate.id}
-                  href={`/compare?models=${encodeURIComponent(model.id)},${encodeURIComponent(candidate.id)}`}
+                  href={`/archive/compare?models=${encodeURIComponent(model.id)},${encodeURIComponent(candidate.id)}`}
                   className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/35 hover:bg-primary/5"
                 >
                   <span>{candidate.name}</span>

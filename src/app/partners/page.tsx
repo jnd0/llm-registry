@@ -47,8 +47,8 @@ export default function Partners() {
               ],
               [
                 ChartNoAxesColumn,
-                "Independent rankings",
-                "We label every paid link. Sponsors have no influence on model selection, prices or benchmarks.",
+                "Independent comparisons",
+                "We label every paid link. Sponsors have no influence on model selection, prices or sorting.",
               ],
             ] as const
           ).map(([Icon, heading, body]) => (

@@ -1,47 +1,23 @@
+import { RateSource } from "./rate-source";
 import { sponsorPlacement } from "@/lib/sponsorship";
-import { icons } from "@iconify-json/logos";
-import { providers, creditLink, matchesBenchmark } from "@/lib/pricing";
+import { logos } from "@/lib/provider-logos";
+import { providers, creditLink, displayDate, isOffPeak } from "@/lib/pricing";
 import { CostExplorer } from "@/components/cost-explorer";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Gift } from "lucide-react";
 import prices from "@/data/prices.json";
 import { RegistryWave } from "./registry-wave";
-import { models } from "@/lib/registry-data";
 
 export function PricingPage({ provider }: { provider?: string }) {
-  const logos = Object.fromEntries(
-    Object.entries(providers).map(([key, { logo }]) => {
-      const icon = icons.icons[logo];
-      return [
-        key,
-        icon
-          ? "data:image/svg+xml," +
-            encodeURIComponent(
-              `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${icon.width ?? icons.width ?? 16} ${icon.height ?? icons.height ?? 16}">${icon.body}</svg>`,
-            )
-          : "",
-      ];
-    }),
-  );
   const company = provider ? providers[provider] : null;
-  const rates = prices.rates
-    .filter((r) => !provider || provider === r.provider)
-    .map((rate) => {
-      const match = models.find((model) => model.tier !== "discovered" && matchesBenchmark(rate, model));
-      return { ...rate, benchmarkId: match?.id };
-    });
-  const checked = new Date(prices.checked).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const rates = prices.rates.filter((r) => !provider || provider === r.provider);
+  const checked = displayDate(prices.checked);
   const credits = provider
     ? creditLink(provider, "provider")
     : "https://startup-perks.com/?category=ai&utm_source=llm-registry&utm_medium=referral&utm_campaign=pricing";
   return (
     <>
-      <header className="relative -mt-7 md:-mt-10 isolate py-6 md:py-11">
+      <header className="relative -mt-7 md:-mt-10 isolate py-6 md:py-9">
         <div className="absolute inset-0 -z-10 hidden md:block max-lg:opacity-40 overflow-hidden">
           <RegistryWave />
         </div>
@@ -69,10 +45,12 @@ export function PricingPage({ provider }: { provider?: string }) {
             </>
           )}
         </p>
+        <div className="mt-2.5">
+          <RateSource />
+        </div>
       </header>
       <CostExplorer
         key={provider ?? "all"}
-        rates={rates}
         logos={logos}
         checked={checked}
         sponsor={sponsorPlacement(
@@ -108,7 +86,7 @@ export function PricingPage({ provider }: { provider?: string }) {
         {[
           [
             "What does a million tokens cost?",
-            `Input and output use separate rates. For example, one million input tokens and one million output tokens on ${rates[0].name} through ${providers[rates[0].provider].name} cost $${rates[0].input} + $${rates[0].output} = $${(rates[0].input + rates[0].output).toFixed(2)} at the listed text rates. Multiply each rate by your own monthly token count in millions, then add the results.`,
+            `Input and output use separate rates. For example, one million input tokens and one million output tokens on ${rates[0].name} through ${providers[rates[0].provider].name} cost $${rates[0].input} + $${rates[0].output} = $${(rates[0].input + rates[0].output).toFixed(2)} at the listed ${isOffPeak(rates[0]) ? "off-peak " : ""}text rates. Multiply each rate by your own monthly token count in millions, then add the results.`,
           ],
           [
             "How do I estimate usage before launch?",
@@ -120,7 +98,7 @@ export function PricingPage({ provider }: { provider?: string }) {
           ],
           [
             "How do I compare models fairly?",
-            "Filter by the features your application needs and check that each request fits the context window. Models can tokenize the same text differently. Test your actual prompts and check benchmark coverage before choosing by price alone.",
+            "Filter by the features your application needs and check that each request fits the context window. Models can tokenize the same text differently. Test the same sample prompts with each model before choosing by price alone.",
           ],
         ].map(([question, answer]) => (
           <details key={question} className="group border-t text-sm">
@@ -141,11 +119,7 @@ export function PricingPage({ provider }: { provider?: string }) {
           ·{" "}
           <a className="underline" href="/models-dev-license.txt">
             MIT license
-          </a>{" "}
-          ·{" "}
-          <Link className="underline" href="/leaderboard">
-            Benchmark rankings
-          </Link>
+          </a>
         </p>
         {credits && (
           <a className="text-primary font-medium inline-flex items-center gap-2" href={credits}>

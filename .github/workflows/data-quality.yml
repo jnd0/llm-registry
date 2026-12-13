@@ -39,3 +39,5 @@ jobs:
 
       - name: Build
         run: npm run build
+      - name: Check exported prices and links
+        run: node scripts/verify-pricing-pages.mjs

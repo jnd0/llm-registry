@@ -69,7 +69,9 @@
 .filters label,
 .fromRequests,
 .row button,
-.row > div,
+.modelCell,
+.modelCell a,
+.row > div:last-child,
 .more,
 .more button,
 .sponsor a {
@@ -374,14 +376,6 @@
 .actions a {
   font-size: 12px;
 }
-.actions a:before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #13b37a;
-  box-shadow: 0 0 0 3px #13b37a14;
-}
 .actions button,
 .filters label {
   border: var(--outline);
@@ -442,7 +436,7 @@
 .head,
 .row {
   display: grid;
-  grid-template-columns: 2.45fr 0.9fr 1fr 1fr 1.1fr 103px;
+  grid-template-columns: 2.45fr 0.9fr 1fr 1fr 1.1fr 70px;
   align-items: center;
   gap: 12px;
   padding: 14px 21px;
@@ -465,7 +459,7 @@
 .row:hover {
   background: color-mix(in srgb, var(--primary) 3%, var(--card));
 }
-.row button {
+.modelCell {
   font: 600 14px var(--font-sans);
   text-align: left;
   overflow-wrap: anywhere;
@@ -494,12 +488,12 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
-.row > div {
+.row > div:last-child {
   justify-content: flex-end;
   color: var(--muted-foreground);
   font: 500 13px var(--font-sans);
 }
-.row > div a {
+.row > div:last-child a {
   padding: 3px;
 }
 .more {
@@ -564,7 +558,7 @@
     grid-template-columns: 2.5fr 1fr 1fr 1fr 1.2fr 86px;
     padding-inline: 12px;
   }
-  .row > div {
+  .row > div:last-child {
     gap: 3px;
   }
 }
@@ -584,7 +578,7 @@
   .head + .row {
     border-top: 0;
   }
-  .row button {
+  .modelCell {
     grid-column: 1/4;
     gap: 8px;
   }
@@ -684,7 +678,7 @@
   .row {
     padding: 14px 10px;
   }
-  .row > div {
+  .row > div:last-child {
     gap: 0;
     flex-wrap: wrap;
     max-width: 70px;
@@ -706,5 +700,100 @@
   }
   .rates h2 span {
     display: none;
+  }
+}
+
+.modelCell a {
+  min-width: 0;
+}
+.modelCell a:hover,
+.name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.modelCell button {
+  padding: 6px;
+  margin: -6px;
+}
+.compareLink {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--primary);
+}
+.compareLink:hover {
+  text-decoration: underline;
+}
+.matrix {
+  overflow: auto;
+  border-radius: 16px;
+  background: var(--card);
+  border: var(--outline);
+  box-shadow: var(--shadow);
+}
+.matrix table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  min-width: max-content;
+}
+.matrix td,
+.matrix th {
+  border-bottom: var(--outline);
+  border-right: var(--outline);
+  padding: 14px 18px;
+  text-align: left;
+  min-width: 164px;
+  max-width: 238px;
+  vertical-align: top;
+}
+.matrix th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--card);
+  z-index: 1;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  vertical-align: middle;
+}
+.matrix thead th:first-child {
+  vertical-align: bottom;
+}
+.matrix tr > :last-child {
+  border-right: none;
+}
+.matrix tbody tr:last-child > * {
+  border-bottom: none;
+}
+.matrix tbody tr:first-child > * {
+  background: color-mix(in srgb, var(--primary) 6%, var(--card));
+  font-weight: 600;
+  color: var(--primary);
+}
+.matrix tbody tr:first-child td {
+  font: 500 18px var(--font-mono);
+}
+.matrix td {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 620px) {
+  .compareLink {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    margin-top: 6px;
+  }
+  .matrix td,
+  .matrix th {
+    min-width: 146px;
+    padding: 12px;
+  }
+  .matrix th:first-child {
+    min-width: 108px;
+    max-width: 108px;
+  }
+  .matrix tbody tr:first-child td {
+    font-size: 15px;
   }
 }

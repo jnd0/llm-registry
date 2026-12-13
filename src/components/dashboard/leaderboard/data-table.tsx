@@ -319,7 +319,7 @@ export function DataTable({
   );
 
   const compareHref = React.useMemo(() => {
-    const base = `/compare?models=${(compareIds || []).join(",")}`;
+    const base = `/archive/compare?models=${(compareIds || []).join(",")}`;
     if (!activeCategorySlug) return base;
     return `${base}&category=${encodeURIComponent(activeCategorySlug)}`;
   }, [compareIds, activeCategorySlug]);

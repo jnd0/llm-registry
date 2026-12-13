@@ -1,24 +1,18 @@
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, ArrowDownUp, Check, ChevronDown, Download, Plus, Search } from "lucide-react";
 import {
-  ChartNoAxesColumn,
-  ArrowUpRight,
-  ArrowDownUp,
-  Check,
-  ChevronDown,
-  Download,
-  Gift,
-  Plus,
-  Search,
-} from "lucide-react";
-import { creditLink, maxModels, money, pricingCsv, providers, type CostRow } from "@/lib/pricing";
+  formatRate,
+  modelPath,
+  maxModels,
+  money,
+  pricingCsv,
+  providerLabel,
+  providers,
+  type CostRow,
+} from "@/lib/pricing";
 import styles from "./cost-explorer.module.css";
 
-const perMillion = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 6,
-});
 const tokens = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
 
 export function RateDirectory({
@@ -43,7 +37,7 @@ export function RateDirectory({
   const single = rows.every((row) => row.provider === rows[0].provider);
   const [query, setQuery] = useState("");
   const [provider, setProvider] = useState("");
-  const [feature, setFeature] = useState<"" | "tools" | "vision" | "open">("");
+  const [feature, setFeature] = useState<"" | "tools" | "vision" | "open" | "reasoning">("");
   const [sort, setSort] = useState("selection");
   const [limit, setLimit] = useState(single ? rows.length : 12);
   const [notice, setNotice] = useState("");
@@ -61,6 +55,7 @@ export function RateDirectory({
           .includes(query.trim().toLowerCase()),
     )
     .sort((a, b) => {
+      if (sort === "released") return (b.released ?? "").localeCompare(a.released ?? "");
       if (sort === "name") return a.name.localeCompare(b.name, "en");
       if (sort === "context") return b.context - a.context;
       if (sort === "selection") {
@@ -93,12 +88,12 @@ export function RateDirectory({
     <section id="rates" className={styles.rates}>
       <div className={styles.between}>
         <h2>
-          Model pricing <span>{visible.length}</span>
+          Models <span>{visible.length}</span>
         </h2>
         <div className={styles.actions}>
-          <a href="https://models.dev/api.json" title="View source data">
-            Rates checked {checked}
-          </a>
+          <Link className="text-primary font-medium" href="/compare">
+            Compare selected ({selected.length}) →
+          </Link>
           <button
             onClick={download}
             disabled={!ready || !visible.length}
@@ -142,6 +137,7 @@ export function RateDirectory({
             <option value="">All features</option>
             <option value="vision">Vision input</option>
             <option value="tools">Tool calling</option>
+            <option value="reasoning">Reasoning</option>
             <option value="open">Open weights</option>
           </select>
           <ChevronDown size={15} />
@@ -163,6 +159,7 @@ export function RateDirectory({
           <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="selection">Selected first</option>
             <option value="chosen">Selected only</option>
+            <option value="released">Newest first</option>
             <option value="cost">Lowest cost</option>
             <option value="context">Largest context</option>
             <option value="name">Model A–Z</option>
@@ -183,58 +180,43 @@ export function RateDirectory({
           <span>Input / 1M</span>
           <span>Output / 1M</span>
           <span>Monthly USD</span>
-          <span>Links</span>
+          <span>Source</span>
         </div>
         {visible.slice(0, limit).map((row) => {
-          const link = creditLink(row.provider, "calculator"),
-            picked = selected.includes(row.key);
+          const picked = selected.includes(row.key);
           return (
             <div key={row.key} className={styles.row} data-picked={picked}>
-              <button
-                aria-pressed={picked}
-                onClick={() => {
-                  if (!picked && selected.length === maxModels)
-                    setNotice(
-                      "Remove a model from the chart before adding another. You can compare six at a time.",
-                    );
-                  else {
-                    toggle(row.key);
-                    setNotice("");
-                  }
-                }}
-                title={row.key}
-                aria-label={"Compare " + row.name + " on " + providers[row.provider].name}
-              >
-                <span className={styles.tick}>{picked ? <Check size={13} /> : <Plus size={13} />}</span>
-                {logo(row.provider)}
-                <span>
-                  {row.name}
-                  <small>{providers[row.provider].name}</small>
-                </span>
-              </button>
+              <div className={styles.modelCell}>
+                <button
+                  aria-pressed={picked}
+                  onClick={() => {
+                    if (!picked && selected.length === maxModels)
+                      setNotice(
+                        "Remove a model from the chart before adding another. You can compare six at a time.",
+                      );
+                    else {
+                      toggle(row.key);
+                      setNotice("");
+                    }
+                  }}
+                  title={row.key}
+                  aria-label={"Compare " + row.name + " on " + providers[row.provider].name}
+                >
+                  <span className={styles.tick}>{picked ? <Check size={13} /> : <Plus size={13} />}</span>
+                </button>
+                <Link href={modelPath(row)} prefetch={false}>
+                  {logo(row.provider)}
+                  <span>
+                    {row.name}
+                    <small>{providerLabel(row)}</small>
+                  </span>
+                </Link>
+              </div>
               <span data-label="Context">{tokens.format(row.context)}</span>
-              <span data-label="Input / 1M">{perMillion.format(row.input)}</span>
-              <span data-label="Output / 1M">{perMillion.format(row.output)}</span>
+              <span data-label="Input / 1M">{formatRate(row.input)}</span>
+              <span data-label="Output / 1M">{formatRate(row.output)}</span>
               <strong>{ready ? money(row.cost.total) : "—"}</strong>
               <div>
-                {row.benchmarkId && (
-                  <Link
-                    aria-label={row.name + " benchmarks"}
-                    title="View benchmarks"
-                    href={"/model/" + row.benchmarkId}
-                  >
-                    <ChartNoAxesColumn size={17} />
-                  </Link>
-                )}
-                {link && (
-                  <a
-                    href={link}
-                    aria-label={providers[row.provider].name + " startup credits"}
-                    title="Startup credits"
-                  >
-                    <Gift size={16} />
-                  </a>
-                )}
                 <a
                   href={providers[row.provider].url}
                   aria-label={providers[row.provider].name + " pricing"}

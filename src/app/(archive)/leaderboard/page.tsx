@@ -26,7 +26,7 @@ export default function Leaderboard() {
           </p>
         </div>
         <Link
-          href="/compare"
+          href="/archive/compare"
           className="rounded-lg bg-primary text-primary-foreground px-4 py-2 font-medium text-sm"
         >
           Compare models →

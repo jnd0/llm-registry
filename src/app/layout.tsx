@@ -1,3 +1,4 @@
+import { PricingSession } from "@/components/pricing-session";
 import type { Metadata } from "next";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
@@ -10,7 +11,8 @@ import { siteName, siteUrl } from "@/lib/site";
 import { toSafeJsonLd } from "@/lib/security";
 import "./globals.css";
 
-const defaultDescription = "Compare language model API costs and benchmark results. Check sources and dates before choosing a model.";
+const defaultDescription =
+  "Compare language model API prices, context limits and features. Estimate monthly costs for your workload.";
 const defaultOgImage = `${siteUrl}/opengraph-image.png`;
 
 const websiteJsonLd = {
@@ -19,11 +21,6 @@ const websiteJsonLd = {
   name: siteName,
   url: siteUrl,
   description: defaultDescription,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${siteUrl}/leaderboard?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
 };
 
 const organizationJsonLd = {
@@ -34,23 +31,14 @@ const organizationJsonLd = {
 };
 
 export const metadata: Metadata = {
-  icons: {icon:"/registry.svg"},
+  icons: { icon: "/registry.svg" },
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | Pricing and benchmarks`,
+    default: `${siteName} | API pricing and model comparison`,
     template: `%s | ${siteName}`,
   },
   description: defaultDescription,
-  keywords: [
-    "LLM API pricing",
-    "token cost calculator",
-    "llm benchmark leaderboard",
-    "ai model comparison",
-    "llm registry",
-    "model evaluation",
-    "artificial analysis",
-    "benchmark provenance",
-  ],
+  keywords: ["LLM API pricing", "token cost calculator", "ai model comparison", "llm registry"],
   applicationName: siteName,
   category: "technology",
   formatDetection: {
@@ -62,7 +50,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${siteName} | Pricing and benchmarks`,
+    title: `${siteName} | API pricing and model comparison`,
     description: defaultDescription,
     url: siteUrl,
     siteName,
@@ -72,13 +60,13 @@ export const metadata: Metadata = {
         url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: `${siteName} API cost calculator and benchmark directory`,
+        alt: `${siteName} API cost calculator and model comparison`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} | Pricing and benchmarks`,
+    title: `${siteName} | API pricing and model comparison`,
     description: defaultDescription,
     images: [defaultOgImage],
   },
@@ -129,8 +117,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#0e1017" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(websiteJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(organizationJsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: toSafeJsonLd(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: toSafeJsonLd(organizationJsonLd) }}
+        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeColorScript }} />
       </head>
@@ -147,11 +141,16 @@ export default function RootLayout({
                 Skip to content
               </a>
 
-              <Navbar />
-              <main id="main-content" className="w-full max-w-[1240px] relative z-10 flex-1 mx-auto px-4 py-7 sm:px-8 md:py-10">
-                {children}
-              </main>
-              <Footer />
+              <PricingSession>
+                <Navbar />
+                <main
+                  id="main-content"
+                  className="w-full max-w-[1240px] relative z-10 flex-1 mx-auto px-4 py-7 sm:px-8 md:py-10"
+                >
+                  {children}
+                </main>
+                <Footer />
+              </PricingSession>
             </div>
           </NuqsAdapter>
         </TooltipProvider>

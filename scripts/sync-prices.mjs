@@ -4,12 +4,16 @@ import { z } from "zod";
 
 const providers = ["anthropic", "deepseek", "google", "groq", "mistral", "openai", "xai"];
 const rate = z.object({
-  id: z.string().min(1),
+  id: z.string().regex(/^[a-z0-9][a-z0-9._-]*(\/[a-z0-9][a-z0-9._-]*)*$/i),
   name: z.string().min(1),
   input: z.number().positive().finite(),
   output: z.number().positive().finite(),
   context: z.number().int().positive(),
   provider: z.string(),
+  released: z.iso.date().nullable(),
+  maxOutput: z.number().int().positive().nullable(),
+  reasoning: z.boolean().nullable(),
+  beta: z.boolean(),
   open: z.boolean(),
   vision: z.boolean(),
   tools: z.boolean(),
@@ -37,6 +41,10 @@ const rates = providers.flatMap((provider) => {
         input: m.cost.input,
         output: m.cost.output,
         context: m.limit.context,
+        released: m.release_date || null,
+        maxOutput: m.limit.output || null,
+        reasoning: m.reasoning ?? null,
+        beta: m.status === "beta",
         open: m.open_weights,
         vision: m.modalities.input.includes("image"),
         tools: m.tool_call,

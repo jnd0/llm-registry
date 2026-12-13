@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   matchesBenchmark,
+  displayDate,
+  isOffPeak,
+  providerLabel,
+  modelPath,
   estimateFromRequests,
   validVolume,
   comparisonParams,
@@ -73,4 +77,33 @@ test("CSV preserves fractional costs and escapes upstream text", () => {
   assert.equal(csv.split("\r\n").length, 2);
   assert.ok(csv.includes(`"'=SUM(""a"",1)"`));
   assert.ok(csv.includes('"0.001","2026-12-12"'));
+});
+
+test("each deployment has a unique route, including nested upstream IDs", () => {
+  assert.equal(new Set(rates.map(modelPath)).size, rates.length);
+  for (const r of rates) {
+    assert.equal(decodeURIComponent(modelPath(r)), "/models/" + rateKey(r));
+    assert.match(r.id, /^[a-z0-9][a-z0-9._-]*(\/[a-z0-9][a-z0-9._-]*)*$/i);
+    if (r.released !== null) assert.equal(new Date(r.released).toISOString().slice(0, 10), r.released);
+    assert.ok(r.maxOutput === null || r.maxOutput > 0);
+    assert.ok([true, false, null].includes(r.reasoning));
+  }
+  assert.equal(
+    modelPath({ provider: "groq", id: "openai/gpt-oss-120b" }),
+    "/models/groq/openai/gpt-oss-120b",
+  );
+});
+
+test("review changes to DeepSeek time bands before publishing estimated costs", () => {
+  for (const rate of rates.filter((r) => r.provider === "deepseek")) {
+    assert.ok(isOffPeak(rate), "Check peak and off-peak pricing for " + rate.id);
+    assert.match(providerLabel(rate), /Off-peak/);
+    const row = { ...rate, cost: monthlyCost(rate, 1, 1) };
+    assert.match(pricingCsv([row], "1", "1", "2026-12-13"), /off-peak rates/);
+    assert.equal(isOffPeak({ ...rate, provider: "mistral" }), false);
+  }
+});
+
+test("release dates render the same short month across browsers and time zones", () => {
+  assert.equal(displayDate("2026-09-01"), "1 Sep 2026");
 });
