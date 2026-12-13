@@ -24,6 +24,7 @@ function applyTheme(theme: ThemePreference) {
 
   root.classList.toggle("dark", dark);
   root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0e1017' : '#f8f9fc');
   localStorage.setItem("theme", theme);
 }
 
@@ -58,9 +59,9 @@ export function ThemeToggle() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="outline"
+          variant="ghost"
           size="icon"
-          className="h-10 w-10 rounded-xl border-border bg-card"
+          className="size-9 rounded-lg text-muted-foreground"
           aria-label="Toggle theme"
         >
           {theme === "dark" ? <Moon className="h-4 w-4" /> : theme === "light" ? <Sun className="h-4 w-4" /> : <Monitor className="h-4 w-4" />}

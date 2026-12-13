@@ -175,7 +175,7 @@ export function BenchmarkLeaderboard({
             >
               Clear
             </Button>
-            <Link href={`/compare?models=${compareIds.join(",")}`}>
+            <Link href={`/archive/compare?models=${compareIds.join(",")}`}>
               <Button size="sm" className="h-7 text-xs">
                 Compare Selected
               </Button>

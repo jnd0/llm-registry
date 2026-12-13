@@ -58,7 +58,7 @@ export function BenchmarkDirectory({ items }: { items: Entry[] }) {
               <p className="text-muted-foreground text-sm line-clamp-2">{b.description}</p>
             </div>
             <span className="text-sm text-primary">{b.category}</span>
-            <span className="text-xs text-muted-foreground font-mono sm:text-right">{b.count} models</span>
+            <span className="text-xs text-muted-foreground font-mono sm:text-right">{b.count} {b.count === 1 ? "model" : "models"}</span>
             <ArrowUpRight size={16} className="hidden sm:block" />
           </Link>
         ))}

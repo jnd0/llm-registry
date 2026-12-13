@@ -2,7 +2,7 @@ name: Refresh calculator rates
 
 on:
   schedule:
-    - cron: "17 2 * * 1"
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,14 +22,26 @@ jobs:
         with:
           bun-version: 1.3.9
       - run: bun install --frozen-lockfile
-      - run: npm run sync:prices
+      - run: npm run sync:prices -- --scheduled
       - run: npm test
       - run: npm run validate:data:strict
       - run: npm run build
+      - name: Check exported prices and links
+        run: node scripts/verify-pricing-pages.mjs
       - uses: peter-evans/create-pull-request@v7
+        id: proposal
         with:
           branch: chore/refresh-calculator-prices
           add-paths: src/data/prices.json
-          title: Refresh text API rates from models.dev
+          title: Review model releases and API pricing changes
           commit-message: Refresh calculator rates
-          body: Review provider coverage and rate changes before publishing. Benchmark scores are unchanged.
+          body-path: ${{ runner.temp }}/price-review.md
+      - name: Save validated catalog if the proposal fails
+        if: failure() && steps.proposal.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-review
+          path: |
+            src/data/prices.json
+            ${{ runner.temp }}/price-review.md
+          retention-days: 14

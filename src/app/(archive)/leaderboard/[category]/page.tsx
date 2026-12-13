@@ -181,7 +181,7 @@ export default async function CategoryLeaderboardPage({ params }: CategoryPagePr
             </div>
           </div>
 
-          <Link href={`/compare?category=${categorySlug}`} className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground shadow-[0_12px_28px_-20px_var(--color-primary)] transition-colors hover:bg-primary/90">
+          <Link href={`/archive/compare?category=${categorySlug}`} className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground shadow-[0_12px_28px_-20px_var(--color-primary)] transition-colors hover:bg-primary/90">
             Compare in {activeCategory}
           </Link>
         </div>
