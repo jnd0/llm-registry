@@ -1,3 +1,4 @@
+import { sponsorPlacement } from "@/lib/sponsorship";
 import { icons } from "@iconify-json/logos";
 import { providers, creditLink, matchesBenchmark } from "@/lib/pricing";
 import { CostExplorer } from "@/components/cost-explorer";
@@ -6,19 +7,6 @@ import { ArrowUpRight, ChevronDown, Gift } from "lucide-react";
 import prices from "@/data/prices.json";
 import { RegistryWave } from "./registry-wave";
 import { models } from "@/lib/registry-data";
-
-function sponsorPlacement() {
-  const name = process.env.CALCULATOR_SPONSOR_NAME?.trim();
-  const href = process.env.CALCULATOR_SPONSOR_URL;
-  if (!name || !href) return null;
-  const url = new URL(href);
-  if (url.protocol !== "https:" || url.username || url.password)
-    throw Error("Expected a public HTTPS sponsor URL");
-  url.searchParams.set("utm_source", "llm-registry");
-  url.searchParams.set("utm_medium", "sponsored");
-  url.searchParams.set("utm_campaign", "calculator");
-  return { name, url: url.href };
-}
 
 export function PricingPage({ provider }: { provider?: string }) {
   const logos = Object.fromEntries(
@@ -87,7 +75,11 @@ export function PricingPage({ provider }: { provider?: string }) {
         rates={rates}
         logos={logos}
         checked={checked}
-        sponsor={sponsorPlacement()}
+        sponsor={sponsorPlacement(
+          process.env.CALCULATOR_SPONSOR_NAME,
+          process.env.CALCULATOR_SPONSOR_URL,
+          provider,
+        )}
       />
       <section className="my-10">
         <h2 className="mb-4 text-xl font-semibold tracking-tight">API pricing by provider</h2>

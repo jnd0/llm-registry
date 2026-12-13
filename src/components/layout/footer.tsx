@@ -51,7 +51,7 @@ export function Footer() {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border/40 pt-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} LLM Registry</p>
           <div className="flex items-center gap-4">
-            <a href="mailto:admin@llm-registry.com" className="transition-colors hover:text-foreground">Report Inaccuracies</a>
+            <a href="https://github.com/jnd0/llm-registry/issues/new?title=Data%20correction" className="transition-colors hover:text-foreground">Report a data issue</a>
             <a href="https://github.com/jnd0/llm-registry" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
               <Github className="h-3 w-3" />
               Star on GitHub

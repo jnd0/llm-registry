@@ -1,3 +1,4 @@
+import { sponsorshipEnquiry } from "@/lib/sponsorship";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, ChartNoAxesColumn, Mail, MousePointerClick } from "lucide-react";
@@ -8,14 +9,8 @@ const description =
   "Reach developers comparing API costs. Enquire about a 30-day sponsorship across LLM Registry’s calculator and provider pricing pages.";
 export const metadata = pageMetadata(title, description, "/partners");
 
-const email = "admin@llm-registry.com";
-const enquiry =
-  "mailto:" +
-  email +
-  "?subject=Calculator%20sponsorship&body=" +
-  encodeURIComponent("Product name\n\nLanding page\n\nPreferred 30-day window\n\nWho is this for?\n");
-
 export default function Partners() {
+  const { email, href } = sponsorshipEnquiry(process.env.SPONSOR_CONTACT_EMAIL);
   return (
     <article className="pb-8">
       <header className="relative isolate py-5 sm:py-10">
@@ -77,13 +72,13 @@ export default function Partners() {
             fee before booking.
           </p>
           <a
-            href={enquiry}
+            href={href}
             className="mt-6 flex gap-2 items-center justify-center bg-primary text-primary-foreground rounded-lg px-3 py-3 text-sm font-semibold"
           >
             <Mail size={16} />
             Enquire about sponsorship
           </a>
-          <p className="text-center text-sm text-muted-foreground mt-3 select-all">{email}</p>
+          <p className="text-center text-sm text-muted-foreground mt-3 select-all break-all">{email}</p>
         </section>
       </div>
     </article>
