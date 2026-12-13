@@ -11,6 +11,7 @@ import {
   comparisonParams,
   maxModels,
   modelPath,
+  matchesPrice,
   isOffPeak,
   providerLabel,
   providers,
@@ -37,9 +38,7 @@ export function ModelPicker({
 }) {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
-  const filtered = rows.filter((r) =>
-    [r.name, r.key, providers[r.provider].name].join(" ").toLowerCase().includes(search.toLowerCase().trim()),
-  );
+  const filtered = rows.filter((r) => matchesPrice(search, r.key, providers[r.provider].name + " " + r.name));
   const full = selected.length === Math.min(rows.length, maxModels);
   return (
     <Dialog
@@ -227,7 +226,14 @@ export function CostExplorer({
                 <div className={styles.barRow} key={row.key}>
                   <Link className={styles.name} href={modelPath(row)} prefetch={false}>
                     {logo(row.provider)}
-                    <span title={row.key}>{row.name}</span>
+                    <span title={row.key}>
+                      {row.name}
+                      {chart.some((other) => other.name === row.name && other.key !== row.key) && (
+                        <small className="block text-muted-foreground font-normal">
+                          {providers[row.provider].name}
+                        </small>
+                      )}
+                    </span>
                   </Link>
                   <Popover.Root>
                     <Popover.Trigger

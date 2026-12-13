@@ -15,6 +15,7 @@ import {
 } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/site";
 import { RateSource, OffPeakNote } from "@/components/rate-source";
+import { ProviderOptions } from "@/components/provider-options";
 import { ModelEstimate } from "@/components/model-estimate";
 
 export const dynamicParams = false;
@@ -70,7 +71,7 @@ export default async function ModelPricing(props: Props) {
             className="shrink-0 size-10 sm:size-12 bg-contain bg-center bg-no-repeat dark:bg-white dark:rounded-lg"
             style={{ backgroundImage: "url(" + JSON.stringify(logos[rate.provider]) + ")" }}
           />
-          <h1 className="font-semibold text-3xl sm:text-5xl tracking-[-.055em]">{rate.name} pricing</h1>
+          <h1 className="min-w-0 [overflow-wrap:anywhere] font-semibold text-3xl sm:text-5xl tracking-[-.055em]">{rate.name} pricing</h1>
           {rate.beta && <span className="rounded-md bg-muted text-xs px-2 py-1">Beta</span>}
         </div>
         <RateSource />
@@ -107,6 +108,7 @@ export default async function ModelPricing(props: Props) {
         </section>
         <ModelEstimate modelKey={rateKey(rate)} />
       </div>
+      <ProviderOptions modelKey={rateKey(rate)} />
       <div className="flex flex-wrap gap-4 justify-between mt-7 text-sm font-medium text-primary">
         <Link href={source}>All {company.name} models →</Link>
         {credit && (

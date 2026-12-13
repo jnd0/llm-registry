@@ -9,12 +9,39 @@ export type Rate = {
   vision: boolean;
   tools: boolean;
   released: string | null;
+  canonical: string | null;
   maxOutput: number | null;
   reasoning: boolean | null;
   beta: boolean;
 };
 
 export const rateKey = (r: Rate) => r.provider + "/" + r.id;
+// A shared name alone is not enough to link two deployments.
+export const modelKey = (r: Rate) => (r.canonical ? "model:" + r.canonical : "api:" + rateKey(r));
+export function sameModel(a: Rate, b: Rate) {
+  return !!a.canonical && a.canonical === b.canonical;
+}
+
+export function newestReleases<T extends Rate>(rates: T[], asOf: string) {
+  const seen = new Set<string>();
+  return rates
+    .filter((r) => r.released && r.released <= asOf)
+    .sort((a, b) => b.released!.localeCompare(a.released!) || a.name.length - b.name.length)
+    .filter((r) => {
+      const key = modelKey(r);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+// Accept display names, provider-qualified IDs and common spacing variations.
+export function matchesPrice(query: string, ...fields: string[]) {
+  const simplify = (text: string) => text.toLowerCase().replace(/[\s_/-]+/g, "");
+  const term = simplify(query);
+  return fields.some((field) => simplify(field).includes(term));
+}
+
 export function monthlyCost(rate: Rate, inputMillions: number, outputMillions: number) {
   const input = rate.input * inputMillions,
     output = rate.output * outputMillions;
@@ -38,6 +65,23 @@ export function creditLink(provider: string, placement: string) {
     : null;
 }
 export const providers: Record<string, { name: string; url: string; logo: string }> = {
+  alibaba: {
+    name: "Alibaba Cloud",
+    url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    logo: "qwen-icon",
+  },
+  cerebras: { name: "Cerebras", url: "https://www.cerebras.ai/pricing", logo: "cerebras-icon" },
+  cohere: { name: "Cohere", url: "https://cohere.com/pricing", logo: "cohere-icon" },
+  deepinfra: { name: "DeepInfra", url: "https://deepinfra.com/pricing", logo: "deepinfra-icon" },
+  meta: { name: "Meta", url: "https://dev.meta.ai/products/meta-model-api", logo: "meta-icon" },
+  minimax: {
+    name: "MiniMax",
+    url: "https://platform.minimax.io/docs/pricing/overview",
+    logo: "minimax-icon",
+  },
+  moonshotai: { name: "Moonshot AI", url: "https://platform.kimi.ai/docs/pricing/chat", logo: "kimi-icon" },
+  togetherai: { name: "Together AI", url: "https://www.together.ai/pricing", logo: "togetherai-icon" },
+  zai: { name: "Z.AI", url: "https://docs.z.ai/guides/overview/pricing", logo: "z-ai" },
   anthropic: {
     name: "Anthropic",
     url: "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -127,6 +171,8 @@ export function pricingCsv(rows: CostRow[], input: string, output: string, check
       "Rates checked",
       "Provider URL",
       "Rate notes",
+      "Release date",
+      "Canonical model ID",
     ],
     ...rows.map((r) => [
       providers[r.provider].name,
@@ -141,6 +187,8 @@ export function pricingCsv(rows: CostRow[], input: string, output: string, check
       checked,
       providers[r.provider].url,
       isOffPeak(r) ? offPeakNote : "",
+      r.released ?? "",
+      r.canonical ?? "",
     ]),
   ]
     .map((line) => line.map(quote).join(","))

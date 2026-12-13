@@ -8,7 +8,14 @@ Estimate monthly API bills and compare language model prices, features and limit
 - The calculator accepts token totals or monthly request counts with average tokens per request. Share a comparison to preserve the volumes and provider-scoped model IDs. Links recalculate against the latest reviewed snapshot. A CSV export captures the rates and dates for every matching row, including rows beyond the visible page. Choose **Selected only** to export a shortlist.
 - Each provider has a static page at `/pricing/{provider}` with the full set of its rates. Carry a shortlist to the main calculator for a cross-provider comparison. Each deployment has a page at `/models/{provider}/{api-id}`. The comparison at `/compare` uses the same token volumes and up to six deployments. DeepSeek’s off-peak rates are labelled in the UI and export. Recheck [peak pricing](https://api-docs.deepseek.com/quick_start/pricing/) when reviewing rate changes.
 - Monthly USD estimates multiply input and output millions by their separate base rates. No cached rates, tier adjustments, media, tools or taxes. Positive rates only. Model keys include the provider to avoid mixing deployments. Provider marks are from Iconify Logos and belong to their owners.
-- The Monday and manual workflow opens or refreshes a single rate review PR. Enable scheduled Actions and permission to open PRs in repository settings. Publication requires review, merge and deployment. The legacy metadata import stays manual to avoid silently changing the historical dataset.
+- The homepage counts models using the canonical ID from models.dev. Listings without a canonical ID are counted separately. Each API retains its own price, limits and share link. Where several listings share a canonical ID, a model page shows prices for the same workload across hosts and service tiers.
+
+## Following releases
+
+- The homepage highlights recent releases from four different providers. **View all** sorts the directory by release date. Subscribe at [releases.xml](https://llm-registry.com/releases.xml) for the latest 50 distinct dated releases. A partial date is treated as unknown.
+- The price workflow checks models.dev daily at 02:17 UTC after it reaches the default branch. It checks the providers in `src/lib/pricing.ts`, with Alibaba Cloud limited to Qwen. Only non-deprecated text APIs with positive input and output prices are eligible.
+- Changes produce a summary of additions, removals, price changes and other updates. A single review branch is updated. Unchanged data only needs a date refresh after seven days. To force a check locally, run `npm run sync:prices`.
+- GitHub Actions needs permission to open PRs for automatic proposals. If PR creation fails, the run saves the validated price file and summary as an artifact. Publication requires review, merge and deployment. The historical research data stays separate.
 
 ## Sponsorship
 

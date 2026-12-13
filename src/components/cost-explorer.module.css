@@ -253,7 +253,13 @@
   background-position: center;
   background-repeat: no-repeat;
 }
-:global(.dark) .mark:is([data-provider="openai"], [data-provider="xai"]) {
+:global(.dark)
+  .mark:is(
+    [data-provider="openai"],
+    [data-provider="xai"],
+    [data-provider="zai"],
+    [data-provider="moonshotai"]
+  ) {
   filter: invert(1);
 }
 .track {
@@ -660,7 +666,7 @@
     margin-top: 28px;
   }
   .rates h2 {
-    font-size: 22px;
+    font-size: 20px;
   }
   .rates .between {
     flex-wrap: wrap;
@@ -795,5 +801,77 @@
   }
   .matrix tbody tr:first-child td {
     font-size: 15px;
+  }
+}
+
+.releases {
+  display: grid;
+  grid-template-columns: 1fr repeat(4, 1.25fr);
+  margin-top: 24px;
+  padding: 19px 0;
+  border-block: var(--outline);
+  align-items: center;
+}
+.releases h2 {
+  font-size: 16px;
+  margin-bottom: 5px;
+  letter-spacing: -0.03em;
+}
+.releases > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1px 20px;
+  border-left: var(--outline);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.releases strong {
+  font-weight: 600;
+}
+.releases small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.releases + .rates {
+  margin-top: 26px;
+}
+@media (max-width: 1020px) {
+  .releases {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px 0;
+  }
+  .releases > div:first-child {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .releases h2 {
+    margin: 0;
+  }
+  .releases > a {
+    padding-inline: 12px;
+  }
+  .releases > a:first-of-type {
+    border: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 740px) {
+  .releases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 10px;
+  }
+  .releases > a {
+    border: 0;
+    padding: 0;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .releases small {
+    font-size: 11px;
   }
 }

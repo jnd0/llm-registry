@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import prices from "@/data/prices.json";
-import { formatRate, modelPath, providerLabel, providers, rateKey } from "@/lib/pricing";
+import { matchesPrice, formatRate, modelPath, providerLabel, providers, rateKey } from "@/lib/pricing";
 
 export function CommandPalette({
   open,
@@ -22,13 +22,16 @@ export function CommandPalette({
         <DialogDescription className="sr-only">
           Search by provider, name or API ID to see pricing and limits.
         </DialogDescription>
-        <Command label="Models">
+        <Command
+          label="Models"
+          filter={(value, query, keywords) => (matchesPrice(query, value, ...(keywords ?? [])) ? 1 : 0)}
+        >
           <div className="flex gap-2 items-center border-b px-5 py-4">
             <Search size={18} className="text-muted-foreground" />
             <Command.Input className="w-full mr-6 outline-none" placeholder="Search models or providers…" />
           </div>
           <div className="flex justify-between text-xs text-muted-foreground px-5 py-3">
-            <span>{prices.rates.length} models</span>
+            <span>{prices.rates.length} API listings</span>
             <span>Input / output per 1M</span>
           </div>
           <Command.List className="max-h-[55dvh] overflow-y-auto p-2 pt-0">
@@ -41,7 +44,7 @@ export function CommandPalette({
                 <Command.Item
                   key={rateKey(r)}
                   value={rateKey(r)}
-                  keywords={[r.name, providers[r.provider].name]}
+                  keywords={[providers[r.provider].name + " " + r.name]}
                   className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg cursor-pointer text-sm data-[selected=true]:bg-muted"
                   onSelect={() => {
                     onOpenChange(false);

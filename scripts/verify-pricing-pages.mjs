@@ -1,7 +1,7 @@
 // Check the actual static export, including provider-scoped IDs with slashes.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { formatRate, modelPath, money, providers } from "../src/lib/pricing.ts";
+import { formatRate, modelPath, money, providers, newestReleases, sameModel } from "../src/lib/pricing.ts";
 
 const { rates, checked } = JSON.parse(readFileSync("src/data/prices.json", "utf8"));
 const sitemap = readFileSync("dist/sitemap.xml", "utf8");
@@ -26,6 +26,21 @@ for (const path of paths) {
   pages.set(path, html);
 }
 
+const feed = readFileSync("dist/releases.xml", "utf8");
+const items = [...feed.matchAll(/<item>([\s\S]+?)<\/item>/g)];
+const latest = newestReleases(rates, checked).slice(0, 50);
+assert.equal(items.length, latest.length);
+assert.ok(items.length && pages.get("/").includes('href="/releases.xml"'));
+assert.equal(
+  new Set(items.map(([, item]) => item.match(/<guid[^>]*>([^<]+)<\/guid>/)?.[1])).size,
+  items.length,
+);
+for (const [index, [, item]] of items.entries()) {
+  const expected = latest[index];
+  assert.ok(item.includes(modelPath(expected) + "</link>"));
+  assert.ok(item.includes(new Date(expected.released).toUTCString()));
+}
+
 for (const rate of rates) {
   const path = modelPath(rate);
   const html = pages.get(path);
@@ -33,6 +48,9 @@ for (const rate of rates) {
     pages.get("/pricing/" + rate.provider).includes('href="' + path + '"'),
     "Missing link to " + path,
   );
+  for (const other of rates.filter((r) => r !== rate && sameModel(r, rate))) {
+    assert.ok(html.includes('href="' + modelPath(other) + '"'), "Missing alternative price on " + path);
+  }
   const facts = Object.fromEntries(
     [...html.matchAll(/<dt[^>]*>([^<]+)<\/dt><dd[^>]*>([^<]+)<\/dd>/g)].map(([, k, v]) => [k, v]),
   );

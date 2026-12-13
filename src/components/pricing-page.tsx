@@ -1,7 +1,7 @@
 import { RateSource } from "./rate-source";
 import { sponsorPlacement } from "@/lib/sponsorship";
 import { logos } from "@/lib/provider-logos";
-import { providers, creditLink, displayDate, isOffPeak } from "@/lib/pricing";
+import { providers, creditLink, displayDate, isOffPeak, modelKey } from "@/lib/pricing";
 import { CostExplorer } from "@/components/cost-explorer";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Gift } from "lucide-react";
@@ -40,8 +40,9 @@ export function PricingPage({ provider }: { provider?: string }) {
             </>
           ) : (
             <>
-              Compare API costs for <b className="text-foreground font-semibold">{rates.length} models</b>{" "}
-              from <b className="text-foreground font-semibold">{Object.keys(providers).length} providers</b>.
+              Compare API costs for{" "}
+              <b className="text-foreground font-semibold">{new Set(rates.map(modelKey)).size} models</b> from{" "}
+              <b className="text-foreground font-semibold">{Object.keys(providers).length} providers</b>.
             </>
           )}
         </p>
@@ -62,21 +63,23 @@ export function PricingPage({ provider }: { provider?: string }) {
       <section className="my-10">
         <h2 className="mb-4 text-xl font-semibold tracking-tight">API pricing by provider</h2>
         <div className="flex gap-2 flex-wrap">
-          {Object.entries(providers).map(([id, p]) => (
-            <Link
-              key={id}
-              href={"/pricing/" + id}
-              aria-current={id === provider ? "page" : undefined}
-              className="flex gap-2 items-center rounded-lg bg-card border px-3 py-2 text-sm hover:border-primary aria-[current=page]:border-primary"
-            >
-              <span
-                aria-hidden
-                className="size-5 bg-no-repeat bg-center bg-contain dark:rounded dark:bg-white"
-                style={{ backgroundImage: "url(" + JSON.stringify(logos[id]) + ")" }}
-              />
-              {p.name}
-            </Link>
-          ))}
+          {Object.entries(providers)
+            .sort(([, a], [, b]) => a.name.localeCompare(b.name, "en"))
+            .map(([id, p]) => (
+              <Link
+                key={id}
+                href={"/pricing/" + id}
+                aria-current={id === provider ? "page" : undefined}
+                className="flex gap-2 items-center rounded-lg bg-card border px-3 py-2 text-sm hover:border-primary aria-[current=page]:border-primary"
+              >
+                <span
+                  aria-hidden
+                  className="size-5 bg-no-repeat bg-center bg-contain dark:rounded dark:bg-white"
+                  style={{ backgroundImage: "url(" + JSON.stringify(logos[id]) + ")" }}
+                />
+                {p.name}
+              </Link>
+            ))}
         </div>
       </section>
       <section className="mb-10">
@@ -95,6 +98,10 @@ export function PricingPage({ provider }: { provider?: string }) {
           [
             "Which costs are excluded?",
             "These estimates use standard text rates. Your provider may bill differently for cached input, long prompts, media, tools, batches or taxes. Check the provider’s pricing page before committing to a budget.",
+          ],
+          [
+            "How are new models added?",
+            "A daily check looks for changes in models.dev. We review new listings before publishing them. The table shows one row per API, so one model can appear under several providers. We link them only when the source gives them the same model ID.",
           ],
           [
             "How do I compare models fairly?",

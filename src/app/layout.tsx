@@ -116,6 +116,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="LLM Registry model releases"
+          href="/releases.xml"
+        />
         <meta name="theme-color" content="#0e1017" />
         <script
           type="application/ld+json"
