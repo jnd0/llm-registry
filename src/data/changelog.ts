@@ -12,9 +12,9 @@ export const changelog: ChangelogEntry[] = [
     title: "Benchmarks for Current Models",
     notes: [
       "Added 17 models, including Claude Fable 5.2, Claude Sonnet 5.6, Gemini 4 Neon, Gemini Helium, GPT-6.2 and MiMo V2.6 Pro",
-      "Added 178 scores from published model cards, each with a source, date and test settings",
+      "Added 172 scores from published model cards, each with a source, date and test settings",
       "Added 11 benchmarks, including Terminal-Bench 4.1, HLE-Diamond, HealthBench Professional and Legal Agent Benchmark 2.0",
-      "Arena benchmark pages now refresh from Arena's open dataset",
+      "Arena benchmark pages now use Arena's open dataset for current models",
       "Noted on SWE-bench and DeepSWE pages that Anthropic stopped using them because of contamination",
     ],
   },

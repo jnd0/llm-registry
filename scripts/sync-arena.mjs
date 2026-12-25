@@ -120,6 +120,7 @@ async function importSnapshot() {
   for (const id of Object.keys(benchmarkBoards)) {
     const published = fetched[id][0].leaderboard_publish_date;
     if (fetched[id].some((r) => r.leaderboard_publish_date !== published)) throw Error("Mixed snapshot dates for " + id);
+    if (new Set(fetched[id].map((r) => r.model_name)).size < fetched[id].length) throw Error("Repeated model names for " + id);
     next.benchmarks[id] = {
       published,
       ratings: Object.fromEntries(

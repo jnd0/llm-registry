@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { arenaScores } from "../src/lib/arena-benchmarks.ts";
 
@@ -28,6 +29,37 @@ test("card scores reach the registry with their provenance", () => {
   assert.equal(scores["terminal-bench-4-1"].sourceId, "openai-gpt63-announce");
   assert.equal(scores["terminal-bench-4-1"].verified, false);
   assert.equal(scores["healthbench-professional"].verificationLevel, "third_party");
+});
+
+test("independent runs are labelled as third-party, and rival cards are not", () => {
+  const level = (id, benchmark) => all.find((m) => m.id === id).scores[benchmark].verificationLevel;
+  assert.equal(level("gemini-4-neon", "terminal-bench-4-1"), "third_party");
+  assert.equal(level("gemini-4-hydrogen", "automationbench-1-5"), "third_party");
+  assert.equal(level("gemini-helium", "terminal-bench-4-1"), "provider");
+  assert.equal(level("gpt-6-3-astra", "osworld-2-1"), "provider");
+});
+
+test("boards from one evaluator do not mix in other runs", () => {
+  for (const [benchmark, evaluator] of [
+    ["hle-diamond", "Run by Artificial Analysis"],
+    ["healthbench-professional", "Run by Artificial Analysis"],
+    ["automationbench-1-5", "Run by Zapier"],
+  ]) {
+    const rows = reports.filter((r) => r.benchmark === benchmark);
+    assert.ok(rows.length && rows.every((r) => r.independent && r.notes.startsWith(evaluator)), benchmark);
+  }
+  // Google's own OSWorld figures are the best of three runs. The rest of the board uses averages.
+  const osworld = reports.filter((r) => r.benchmark === "osworld-2-1").flatMap((r) => Object.keys(r.scores));
+  assert.ok(!osworld.includes("gemini-4-carbon") && !osworld.includes("gemini-4-hydrogen"));
+});
+
+test("the stored Arena snapshot covers every Arena benchmark and reaches the registry", () => {
+  const { benchmarks } = JSON.parse(readFileSync("src/data/arena.json", "utf8"));
+  for (const id of ["elo", "webdev-elo", "vision-elo", "document-elo", "search-elo"].map((name) => "lmarena-" + name)) {
+    assert.ok(Object.keys(benchmarks[id].ratings).length >= 20, id);
+    const current = all.filter((m) => m.scores[id]?.asOfDate === benchmarks[id].published);
+    assert.ok(current.length >= 5, id);
+  }
 });
 
 test("Arena ratings need two links to one deployment and keep the best effort", () => {

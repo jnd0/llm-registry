@@ -95,9 +95,9 @@ export const sources: SourceRecord[] = [
   {
     id: "mimo-v26-card",
     name: "MiMo-V2.6-Pro-RL model card",
-    url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/README.md",
+    url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/73875d00b30a89ef8cc353a0b60b0e9f9561952d/README.md",
     publisher: "Xiaomi",
-    updatedAt: "2026-11-27"
+    updatedAt: "2026-09-22"
   },
   {
     id: "deepseek-v41-1214-card",
@@ -109,9 +109,9 @@ export const sources: SourceRecord[] = [
   {
     id: "deepseek-v41-card",
     name: "DeepSeek-V4.1-Flash model card",
-    url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/README.md",
+    url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/df42c109f1defefcbfcedbe7d905718a12266e40/README.md",
     publisher: "DeepSeek",
-    updatedAt: "2026-10-16"
+    updatedAt: "2026-09-10"
   },
   {
     id: "kimi-k3-1-pro-card",
