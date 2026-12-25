@@ -15,7 +15,7 @@ Estimate monthly API bills and compare language model prices, features and limit
 - `/best-for` compares picks for frontend, coding agents, everyday work, business agents, legal, biotech, healthcare, finance, long documents and writing. Each guide recalculates its picks for the visitor's volume and budget. Model pages show where a model is a pick.
 - Ratings come from [Arena's open dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (CC BY 4.0, attribution required). Run `npm run sync:arena` to refresh `src/data/arena.json`. The daily price workflow also runs it, and proposes an update when a pick changes or the snapshot is a week old.
 - `src/lib/picks.ts` holds the ranking rules and `src/lib/use-cases.ts` the copy. Keep commercial input out of both.
-- `src/data/arena-models.json` links an Arena model name, without its effort level, to one price. Add a link only after checking the version and provider, and prefer a dated deployment over a rolling alias. Use `null` for a model its provider has retired, even if a price is still listed elsewhere. The sync lists highly rated models that have none.
+- `src/data/arena-models.json` links an Arena model name, without its effort level, to one price. Add a link only after checking the version and provider, and prefer a dated deployment over a rolling alias. Use `null` for a model its provider has retired, even if a price is still listed elsewhere. The sync lists models that have none if they rate highly or their name matches a listed price.
 - The Vals results under "A second opinion" are dated and maintained by hand. Vals does not publish reuse terms, so link to its pages and do not copy its tables.
 
 ## Following releases

@@ -150,12 +150,14 @@ const changes = useCases.flatMap((useCase) => {
     .filter((kind) => before[kind] !== after[kind])
     .map((kind) => `- ${useCase.name}, ${kind}: \`${before[kind] ?? "none"}\` → \`${after[kind] ?? "none"}\``);
 });
-// Highly rated models without a reviewed price link need a decision in arena-models.json.
+// These need a decision in arena-models.json: the highly rated, and any whose name matches a listed price.
+const plain = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+const listed = new Set([...prices.values()].flatMap((r) => [plain(r.name), plain(r.id.split("/").at(-1))]));
 const unlinked = new Set(
   Object.values(next.boards).flatMap((board) =>
-    board.rows.slice(0, valuePool * 2).flatMap((r) => {
+    board.rows.flatMap((r, i) => {
       const { name } = splitEffort(r.model);
-      return name in links ? [] : [name];
+      return name in links || (i >= valuePool * 2 && !listed.has(plain(name))) ? [] : [name];
     }),
   ),
 );
@@ -164,7 +166,7 @@ const summary = [
   ...(outage ? [`Arena could not be imported. These use its ratings from ${previous.checked}.`, ""] : []),
   ...changes,
   "",
-  `### Highly rated models without a price link (${unlinked.size})`,
+  `### Rated models without a price link (${unlinked.size})`,
   ...[...unlinked].sort().map((name) => `- \`${name}\``),
   "",
 ].join("\n");
