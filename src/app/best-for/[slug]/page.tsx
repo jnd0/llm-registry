@@ -82,6 +82,9 @@ export default async function GuidePage(props: Props) {
           </a>
           . We match models to API prices and choose the picks. Arena may have used a different host.
         </p>
+        {guide.retired.length > 0 && (
+          <p>Also rated highly, but retired by the provider: {guide.retired.join(", ")}.</p>
+        )}
         {guide.missing.length > 0 && (
           <p>Also rated highly, but without a matching API price here: {guide.missing.join(", ")}.</p>
         )}

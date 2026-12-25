@@ -20,13 +20,14 @@ export type Guide = UseCase & {
   data: Board;
   ranked: Ranked[];
   missing: string[];
+  retired: string[];
   picks: Partial<Record<PickKind, Ranked>>;
 };
 
 export const guides: Guide[] = useCases.map((useCase) => {
   const data = (arena.boards as Record<string, Board>)[useCase.board];
-  const { ranked, missing } = rankModels(data.rows, links, standard);
-  return { ...useCase, data, ranked, missing, picks: choosePicks(ranked, standard, defaultMonthly) };
+  const { ranked, missing, retired } = rankModels(data.rows, links, standard);
+  return { ...useCase, data, ranked, missing, retired, picks: choosePicks(ranked, standard, defaultMonthly) };
 });
 
 export const findGuide = (slug: string) => guides.find((guide) => guide.slug === slug);

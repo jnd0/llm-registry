@@ -24,7 +24,9 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
   const cost = (row: GuideRow) => (agent ? (row.taskCost ?? 0) : row.monthly);
   const plotted = rows.filter((row) => cost(row) > 0);
   // Look the row up again, as its cost changes with the workload and a budget can remove it.
-  const current = plotted.find((row) => rowId(row) === active);
+  const byCost = plotted.toSorted((a, b) => cost(a) - cost(b));
+  const position = byCost.findIndex((row) => rowId(row) === active);
+  const current = byCost[position];
   if (plotted.length < 3) return null;
   const costs = plotted.map(cost);
   const ratings = plotted.map((row) => row.rating);
@@ -46,9 +48,30 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
         <span className="block text-muted-foreground">Higher is better. Further left is cheaper.</span>
       </figcaption>
       <div
-        role="img"
-        aria-label={`${plotted.length} results by rating and cost ${unit}. ${picks.map(describe).join(". ")}.`}
-        className="relative mt-4 h-72 border-b border-l"
+        // One tab stop for the whole map. Arrow keys step through results by cost.
+        role="slider"
+        tabIndex={0}
+        aria-label="Results by cost, cheapest first"
+        aria-valuemin={1}
+        aria-valuemax={byCost.length}
+        aria-valuenow={Math.max(position, 0) + 1}
+        aria-valuetext={describe(current ?? byCost[0])}
+        onKeyDown={(event) => {
+          const last = byCost.length - 1;
+          const target = {
+            ArrowRight: position + 1,
+            ArrowUp: position + 1,
+            ArrowLeft: position - 1,
+            ArrowDown: position - 1,
+            Home: 0,
+            End: last,
+          }[event.key];
+          if (target === undefined) return;
+          event.preventDefault();
+          setActive(rowId(byCost[Math.min(Math.max(target, 0), last)]));
+        }}
+        onFocus={() => current || setActive(rowId(byCost[0]))}
+        className="relative mt-4 h-72 border-b border-l outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary"
         onMouseLeave={() => setActive(null)}
       >
         {ticks(low, high).map((tick) => (
@@ -71,6 +94,7 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
               <span
                 className={
                   "rounded-full ring-2 ring-card " +
+                  (current === row ? "outline-2 outline-foreground " : "") +
                   (picked ? "size-3 bg-primary" : current === row ? "size-2.5 bg-foreground" : "size-2 bg-muted-foreground/45")
                 }
               />
@@ -102,7 +126,7 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
         ))}
       </div>
       <p className="mt-2 min-h-5 text-xs text-muted-foreground">
-        {current ? describe(current) : `Cost ${unit}, on a log scale. Point at a dot for its model.`}
+        {current ? describe(current) : `Cost ${unit}, on a log scale. Point at a dot, or use the arrow keys, for its model.`}
       </p>
     </figure>
   );

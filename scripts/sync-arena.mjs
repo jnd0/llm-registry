@@ -145,7 +145,7 @@ const unlinked = new Set(
   Object.values(next.boards).flatMap((board) =>
     board.rows.slice(0, valuePool * 2).flatMap((r) => {
       const { name } = splitEffort(r.model);
-      return links[name] ? [] : [name];
+      return name in links ? [] : [name];
     }),
   ),
 );

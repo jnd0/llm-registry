@@ -17,11 +17,12 @@ test("only an effort level is removed from a model name", () => {
 
 test("chat boards keep a model's best effort, agent boards keep each effort and its cost", () => {
   const prices = new Map([["a/one", price(1, 2)]]);
-  const links = { One: "a/one", Gone: "a/removed" };
-  const rows = [row("One (Medium)", 1400), row("Gone", 1550), row("Unknown (Max)", 1600), row("One (Max)", 1500)];
-  const { ranked, missing } = rankModels(rows, links, prices);
+  const links = { One: "a/one", Gone: "a/removed", Old: null };
+  const rows = [row("One (Medium)", 1400), row("Gone", 1550), row("Unknown (Max)", 1600), row("One (Max)", 1500), row("Old (High)", 1700)];
+  const { ranked, missing, retired } = rankModels(rows, links, prices);
   assert.deepEqual(ranked.map((r) => r.effort), ["Max"]);
   assert.deepEqual(missing, ["Unknown", "Gone"]);
+  assert.deepEqual(retired, ["Old"]);
   const agent = rankModels(rows.map((r, i) => ({ ...r, taskCost: i + 1 })), links, prices).ranked;
   assert.deepEqual(agent.map((r) => [r.effort, r.taskCost]), [["Max", 4], ["Medium", 1]]);
 });

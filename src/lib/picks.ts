@@ -25,17 +25,20 @@ export const effortLabel = (effort: string | null) =>
 
 /**
  * Keeps models with a reviewed link to a current price, highest rated first.
+ * A null link means the provider has retired the model. Other models without a price are reported as missing.
  * Chat boards keep each deployment's best effort. Agent boards keep every effort, as each has its own cost.
  */
-export function rankModels(rows: BoardRow[], links: Record<string, string>, prices: ReadonlyMap<string, Priced>) {
+export function rankModels(rows: BoardRow[], links: Record<string, string | null>, prices: ReadonlyMap<string, Priced>) {
   const ranked: Ranked[] = [];
   const missing: string[] = [];
+  const retired: string[] = [];
   const seen = new Set<string>();
   for (const { model, ...row } of rows.toSorted((a, b) => b.rating - a.rating)) {
     const { name, effort } = splitEffort(model);
     const key = links[name];
     if (!key || !prices.has(key)) {
-      if (ranked.length < valuePool && !missing.includes(name)) missing.push(name);
+      const skipped = key === null ? retired : missing;
+      if (ranked.length < valuePool && !skipped.includes(name)) skipped.push(name);
       continue;
     }
     const id = row.taskCost === undefined ? key : key + " " + effort;
@@ -43,7 +46,7 @@ export function rankModels(rows: BoardRow[], links: Record<string, string>, pric
     seen.add(id);
     ranked.push({ key, name, effort, ...row });
   }
-  return { ranked, missing };
+  return { ranked, missing, retired };
 }
 
 export type PickKind = "top" | "value" | "volume" | "open";
