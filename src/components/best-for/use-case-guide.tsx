@@ -33,14 +33,16 @@ export function UseCaseGuide({
 
   const rates = useMemo(() => new Map(rows.map((row) => [row.key, row])), [rows]);
   const validWork = agent ? validVolume(tasks) && +tasks > 0 : ready && +input + +output > 0;
-  const validCap = !cap.trim() || validVolume(cap);
+  // Accept thousands separators. Anything else that is not a number is an error, not a missing budget.
+  const budget = cap.trim().replace(/,(?=\d{3}(\D|$))/g, "");
+  const validCap = !budget || validVolume(budget);
   const valid = validWork && validCap;
   const all: GuideRow[] = ranked.flatMap((row) => {
     const rate = rates.get(row.key);
     if (!rate) return [];
     return [{ ...row, rate, monthly: agent ? (row.taskCost ?? 0) * +tasks : rate.cost.total }];
   });
-  const fits = valid && cap.trim() ? all.filter((row) => withinBudget(row.monthly, +cap)) : all;
+  const fits = valid && budget ? all.filter((row) => withinBudget(row.monthly, +budget)) : all;
   const picks = choosePicks(fits, rates, (key) => rates.get(key)!.cost.total);
   const byId = new Map(fits.map((row) => [rowId(row), row]));
   // One model can satisfy several rules. Show it once with every label it earned.
@@ -78,7 +80,7 @@ export function UseCaseGuide({
         ) : (
           <>
             <strong className="font-semibold">{top.rate.name}</strong> is rated highest for {title}
-            {cap.trim() ? " within this budget" : ""}.{" "}
+            {budget ? " within this budget" : ""}.{" "}
             {value && value !== top && value.monthly < top.monthly && (
               <>
                 <strong className="font-semibold">{value.rate.name}</strong>
@@ -107,7 +109,8 @@ export function UseCaseGuide({
               {label}
               <input
                 className="mt-1 block w-full rounded-lg border bg-card px-3 py-2.5 font-mono text-base"
-                type="number"
+                // A number field reports half-typed input as empty, which would read as no budget.
+                type={change === setCap ? "text" : "number"}
                 inputMode="decimal"
                 step="any"
                 min="0"

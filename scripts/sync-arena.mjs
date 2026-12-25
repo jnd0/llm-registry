@@ -58,54 +58,57 @@ async function fetchRows(config, category, order, attempts = 3) {
   return rows.map((entry) => entry.row);
 }
 
-const fetched = Object.fromEntries(
-  await Promise.all(
-    [["costs", ["agent", "overall"]], ...Object.entries(boards)].map(async ([id, [config, category]]) => [
-      id,
-      await fetchRows(config, category, { agent: "score", agent_capability: "index_score" }[config] ?? "rating"),
-    ]),
-  ),
-);
-
 const round = (n, digits = 1) => Number(n.toFixed(digits));
-const costs = new Map(
-  fetched.costs
-    .filter((r) => r.cost_per_task_p50 > 0)
-    .map((r) => [r.model_name, round(r.cost_per_task_p50, 6)]),
-);
-
-const next = {
-  source: "https://huggingface.co/datasets/" + dataset,
-  license: "https://creativecommons.org/licenses/by/4.0/",
-  checked: new Date().toISOString().slice(0, 10),
-  boards: {},
-};
-for (const [id, [config, , path]] of Object.entries(boards)) {
-  const agent = config === "agent_capability";
-  const prefix = agent ? "index_score" : "rating";
-  const rows = fetched[id].map((r) =>
-    row.parse({
-      model: r.model_name,
-      rating: round(r[prefix]),
-      lower: round(agent ? r.index_score_ci_lower : r.rating_lower),
-      upper: round(agent ? r.index_score_ci_upper : r.rating_upper),
-      votes: agent ? r.session_count : r.vote_count,
-      published: r.leaderboard_publish_date,
-    }),
+async function importSnapshot() {
+  const fetched = Object.fromEntries(
+    await Promise.all(
+      [["costs", ["agent", "overall"]], ...Object.entries(boards)].map(async ([id, [config, category]]) => [
+        id,
+        await fetchRows(config, category, { agent: "score", agent_capability: "index_score" }[config] ?? "rating"),
+      ]),
+    ),
   );
-  const published = rows[0].published;
-  if (rows.some((r) => r.published !== published)) throw Error("Mixed snapshot dates for " + id);
-  next.boards[id] = {
-    url: page + path,
-    published,
-    agent,
-    rows: rows.flatMap(({ published: _, ...r }) => {
-      if (!agent) return [r];
-      // Without a cost, an agent run cannot be compared on value.
-      const taskCost = costs.get(r.model);
-      return taskCost ? [{ ...r, taskCost }] : [];
-    }),
+
+  const costs = new Map(
+    fetched.costs
+      .filter((r) => r.cost_per_task_p50 > 0)
+      .map((r) => [r.model_name, round(r.cost_per_task_p50, 6)]),
+  );
+
+  const next = {
+    source: "https://huggingface.co/datasets/" + dataset,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    checked: new Date().toISOString().slice(0, 10),
+    boards: {},
   };
+  for (const [id, [config, , path]] of Object.entries(boards)) {
+    const agent = config === "agent_capability";
+    const prefix = agent ? "index_score" : "rating";
+    const rows = fetched[id].map((r) =>
+      row.parse({
+        model: r.model_name,
+        rating: round(r[prefix]),
+        lower: round(agent ? r.index_score_ci_lower : r.rating_lower),
+        upper: round(agent ? r.index_score_ci_upper : r.rating_upper),
+        votes: agent ? r.session_count : r.vote_count,
+        published: r.leaderboard_publish_date,
+      }),
+    );
+    const published = rows[0].published;
+    if (rows.some((r) => r.published !== published)) throw Error("Mixed snapshot dates for " + id);
+    next.boards[id] = {
+      url: page + path,
+      published,
+      agent,
+      rows: rows.flatMap(({ published: _, ...r }) => {
+        if (!agent) return [r];
+        // Without a cost, an agent run cannot be compared on value.
+        const taskCost = costs.get(r.model);
+        return taskCost ? [{ ...r, taskCost }] : [];
+      }),
+    };
+  }
+  return next;
 }
 
 // Ratings move daily. Ask for review only when a pick changes or the snapshot is a week old.
@@ -120,6 +123,13 @@ function committed(path) {
 const previous = committed(file);
 const previousLinks = committed("src/data/arena-models.json") ?? {};
 const previousPrices = priceMap(committed("src/data/prices.json"));
+// Without Arena, new prices can still change a pick, so check them against the ratings we have.
+let outage = null;
+const next = await importSnapshot().catch((error) => {
+  if (!previous) throw error;
+  outage = error;
+  return previous;
+});
 function picksFor(snapshot, useCase, links, prices) {
   const board = snapshot?.boards[useCase.board];
   if (!board) return {};
@@ -151,6 +161,7 @@ const unlinked = new Set(
 );
 const summary = [
   `### Use-case picks (${changes.length})`,
+  ...(outage ? [`Arena could not be imported. These use its ratings from ${previous.checked}.`, ""] : []),
   ...changes,
   "",
   `### Highly rated models without a price link (${unlinked.size})`,
@@ -158,9 +169,13 @@ const summary = [
   "",
 ].join("\n");
 const stale = !previous || Date.parse(next.checked) - Date.parse(previous.checked) >= 7 * 86400000;
-if (!process.argv.includes("--scheduled") || changes.length || stale)
+if (!outage && (!process.argv.includes("--scheduled") || changes.length || stale))
   writeFileSync(file, JSON.stringify(next, null, 1) + "\n");
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "changed=" + (changes.length > 0) + "\n");
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, "\n" + summary);
 if (process.env.RUNNER_TEMP) appendFileSync(process.env.RUNNER_TEMP + "/price-review.md", "\n" + summary);
 console.log(summary);
+if (outage) {
+  console.error(outage);
+  process.exitCode = 1;
+}

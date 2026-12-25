@@ -27,6 +27,7 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
   const byCost = plotted.toSorted((a, b) => cost(a) - cost(b));
   const position = byCost.findIndex((row) => rowId(row) === active);
   const current = byCost[position];
+  const index = Math.max(position, 0);
   if (plotted.length < 3) return null;
   const costs = plotted.map(cost);
   const ratings = plotted.map((row) => row.rating);
@@ -54,15 +55,15 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
         aria-label="Results by cost, cheapest first"
         aria-valuemin={1}
         aria-valuemax={byCost.length}
-        aria-valuenow={Math.max(position, 0) + 1}
+        aria-valuenow={index + 1}
         aria-valuetext={describe(current ?? byCost[0])}
         onKeyDown={(event) => {
           const last = byCost.length - 1;
           const target = {
-            ArrowRight: position + 1,
-            ArrowUp: position + 1,
-            ArrowLeft: position - 1,
-            ArrowDown: position - 1,
+            ArrowRight: index + 1,
+            ArrowUp: index + 1,
+            ArrowLeft: index - 1,
+            ArrowDown: index - 1,
             Home: 0,
             End: last,
           }[event.key];
@@ -72,7 +73,7 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
         }}
         onFocus={() => current || setActive(rowId(byCost[0]))}
         className="relative mt-4 h-72 border-b border-l outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary"
-        onMouseLeave={() => setActive(null)}
+        onMouseLeave={(event) => document.activeElement !== event.currentTarget && setActive(null)}
       >
         {ticks(low, high).map((tick) => (
           <span
