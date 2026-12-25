@@ -31,6 +31,10 @@ export const guides: Guide[] = useCases.map((useCase) => {
 
 export const findGuide = (slug: string) => guides.find((guide) => guide.slug === slug);
 
+// These estimates use announced rates that start on Jan 1, 2027. RateSource explains it.
+export const usesUpcomingRate = (rows: (Ranked | undefined)[]) =>
+  rows.some((row) => row && /gemini-3\.[68]-flash$/.test(row.key));
+
 /** Every guide where this deployment holds a pick, at the default workload. */
 export function picksForModel(key: string) {
   return guides.flatMap((guide) => {

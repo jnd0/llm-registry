@@ -75,11 +75,14 @@ export function choosePicks(
   };
 }
 
-/** Models whose 95% interval overlaps the leader's. The data cannot separate them from first place. */
-export function tiedWithTop(ranked: Ranked[]) {
+/** Models whose published 95% interval overlaps the leader's. Overlap alone does not make them tied. */
+export function overlapsTop(ranked: Ranked[]) {
   const [top, ...rest] = ranked;
   return top ? rest.filter((row) => row.upper >= top.lower && row.key !== top.key) : [];
 }
+
+/** Whether a cost fits a budget. Allows for floating point error, so $0.07 × 100 fits $7. */
+export const withinBudget = (cost: number, budget: number) => cost <= budget * (1 + 1e-9);
 
 /** Expected wins in 100 head-to-heads against the leader. Arena ratings use a 400-point logistic scale. */
 export function winsPer100(rating: number, top: number) {

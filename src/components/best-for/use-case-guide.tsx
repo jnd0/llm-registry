@@ -5,23 +5,25 @@ import { useMemo, useState } from "react";
 import { usePricing } from "@/components/pricing-session";
 import { CostMap } from "./cost-map";
 import { formatRate, formatTokens, modelPath, money, providers, validVolume, type CostRow } from "@/lib/pricing";
-import { choosePicks, effortLabel, pickLabels, tiedWithTop, winsPer100, type PickKind, type Ranked } from "@/lib/picks";
+import { choosePicks, effortLabel, pickLabels, overlapsTop, winsPer100, withinBudget, type PickKind, type Ranked } from "@/lib/picks";
 
 const kinds = Object.keys(pickLabels) as PickKind[];
 const visibleRows = 12;
 
 export type GuideRow = Ranked & { rate: CostRow; monthly: number };
-const rowId = (row: Ranked) => row.key + " " + row.effort;
+export const rowId = (row: Ranked) => row.key + " " + row.effort;
 
 export function UseCaseGuide({
   ranked,
   agent,
   title,
+  basis,
   logos,
 }: {
   ranked: Ranked[];
   agent: boolean;
   title: string;
+  basis?: string;
   logos: Record<string, string>;
 }) {
   const { rows, input, output, ready, apply } = usePricing();
@@ -38,7 +40,7 @@ export function UseCaseGuide({
     if (!rate) return [];
     return [{ ...row, rate, monthly: agent ? (row.taskCost ?? 0) * +tasks : rate.cost.total }];
   });
-  const fits = valid && cap.trim() ? all.filter((row) => row.monthly <= +cap) : all;
+  const fits = valid && cap.trim() ? all.filter((row) => withinBudget(row.monthly, +cap)) : all;
   const picks = choosePicks(fits, rates, (key) => rates.get(key)!.cost.total);
   const byId = new Map(fits.map((row) => [rowId(row), row]));
   // One model can satisfy several rules. Show it once with every label it earned.
@@ -53,8 +55,9 @@ export function UseCaseGuide({
   }
   const top = cards[0]?.row;
   const value = cards.find((c) => c.kinds.includes("value"))?.row;
-  const tied = new Set(tiedWithTop(fits).map((row) => row.key)).size;
-  const leader = all[0]?.rating ?? 0;
+  const overlapping = new Set(overlapsTop(fits).map((row) => row.key)).size;
+  // Every comparison on the page is against the best model that fits the budget.
+  const leader = top?.rating ?? 0;
   const shown = expanded ? fits : fits.slice(0, visibleRows);
   const fields = agent
     ? [{ label: "Tasks per month", value: tasks, change: setTasks }]
@@ -66,7 +69,9 @@ export function UseCaseGuide({
   return (
     <>
       <p aria-live="polite" className="max-w-[46ch] text-xl leading-snug tracking-tight sm:text-2xl">
-        {!valid ? (
+        {!validCap ? (
+          "Enter a budget between $0 and $1,000,000, or leave it blank."
+        ) : !validWork ? (
           "Enter a workload above zero to compare costs."
         ) : !top ? (
           "No ranked model fits this budget. Raise the budget or lower the workload."
@@ -81,16 +86,17 @@ export function UseCaseGuide({
                 {Math.round((1 - value.monthly / top.monthly) * 100)}% less
                 {agent
                   ? " per task."
-                  : ` and should win about ${winsPer100(value.rating, top.rating)} of 100 comparisons against it.`}
+                  : ` and should win about ${winsPer100(value.rating, leader)} of 100 comparisons against it.`}
               </>
             )}
           </>
         )}
       </p>
-      {valid && tied > 0 && (
+      {valid && top && (basis || overlapping > 0) && (
         <p className="mt-3 max-w-[70ch] text-sm text-muted-foreground">
-          First place is not settled. {tied} other {tied === 1 ? "model falls" : "models fall"} within the margin of
-          error.
+          {basis}{" "}
+          {overlapping > 0 &&
+            `The margin of error for first place overlaps with ${overlapping} other ${overlapping === 1 ? "model" : "models"}.`}
         </p>
       )}
 
@@ -152,7 +158,7 @@ export function UseCaseGuide({
           <p className="mb-4 max-w-[75ch] text-sm text-muted-foreground">
             {agent
               ? "Each effort level is listed separately because it has its own cost. Per task is Arena’s median for completed agent tasks of every type."
-              : "Each model appears once, at its best rated effort level. Higher effort uses more output tokens, so allow for that in your volume."}
+              : "Each model appears once, at its best rated effort level. Higher effort uses more output tokens, so allow for that in your volume. Wins per 100 is our estimate from the rating gap, with a tie as half a win."}
           </p>
           <div className="overflow-x-auto rounded-xl border bg-card">
             <table className="w-full text-sm">

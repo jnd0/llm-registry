@@ -19,6 +19,8 @@ export type UseCase = {
   /** Completes "Best LLM for …". */
   title: string;
   summary: string;
+  /** Shown beside the winner where the board is only a stand-in for the job. */
+  basis?: string;
   /** What the board measures, and where that differs from the job. */
   measures: string;
   checks: string[];
@@ -107,6 +109,7 @@ export const useCases: UseCase[] = [
     name: "Legal",
     title: "legal work",
     summary: "Contract review, legal research, drafting and policy questions.",
+    basis: "Based on which answers people preferred. Voters may not be lawyers, and citations are not checked.",
     measures:
       "People compare answers to legal and government prompts. Voters may not be lawyers, and nobody checks the citations. Use it to build a shortlist, not to establish legal accuracy.",
     checks: [
@@ -127,6 +130,7 @@ export const useCases: UseCase[] = [
     name: "Biotech",
     title: "biotech and life sciences",
     summary: "Literature review, experiment planning, data interpretation and scientific writing.",
+    basis: "Based on preferences across life, physical and social science prompts, not biotech alone.",
     measures:
       "People compare answers to life, physical and social science prompts. The category is wider than biotech and does not test lab protocols, sequence analysis or specialist tools.",
     checks: [
@@ -147,6 +151,7 @@ export const useCases: UseCase[] = [
     name: "Healthcare",
     title: "healthcare",
     summary: "Clinical documentation, patient communication and medical questions.",
+    basis: "Based on which answers people preferred. Voters may not be clinicians, and clinical safety is not tested.",
     measures:
       "People compare answers to medical and healthcare prompts. Voters may not be clinicians. The ranking says nothing about clinical safety or regulatory approval.",
     checks: [
@@ -167,6 +172,7 @@ export const useCases: UseCase[] = [
     name: "Finance",
     title: "finance and business analysis",
     summary: "Company research, financial analysis, planning and management questions.",
+    basis: "Based on preferences across business, management and finance prompts. The arithmetic is not checked.",
     measures:
       "People compare answers to business, management and financial prompts. It favours clear explanations and does not verify the arithmetic.",
     checks: [

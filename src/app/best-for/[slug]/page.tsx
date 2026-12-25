@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { UseCaseGuide } from "@/components/best-for/use-case-guide";
 import { SponsorLink } from "@/components/best-for/sponsor-link";
 import { RateSource } from "@/components/rate-source";
-import { arenaSource, findGuide, guides, priceOf } from "@/lib/best-for";
+import { arenaSource, findGuide, guides, priceOf, usesUpcomingRate } from "@/lib/best-for";
 import { creditLink, displayDate, modelPath, providers } from "@/lib/pricing";
 import { logos } from "@/lib/provider-logos";
 import { toSafeJsonLd } from "@/lib/security";
@@ -65,7 +65,7 @@ export default async function GuidePage(props: Props) {
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Best LLM for {guide.title}</h1>
         <p className="mt-3 max-w-[70ch] text-muted-foreground">{guide.summary}</p>
       </header>
-      <UseCaseGuide ranked={guide.ranked} agent={data.agent} title={guide.title} logos={logos} />
+      <UseCaseGuide ranked={guide.ranked} agent={data.agent} title={guide.title} basis={guide.basis} logos={logos} />
       <div className="mt-4 space-y-1.5 text-xs text-muted-foreground">
         <p>
           Ratings from{" "}
@@ -80,12 +80,12 @@ export default async function GuidePage(props: Props) {
           <a className="underline underline-offset-2 hover:text-primary" href={arenaSource.license}>
             CC BY 4.0
           </a>
-          . We match models to API prices and choose the picks.
+          . We match models to API prices and choose the picks. Arena may have used a different host.
         </p>
         {guide.missing.length > 0 && (
           <p>Also rated highly, but without a matching API price here: {guide.missing.join(", ")}.</p>
         )}
-        <RateSource flash={guide.ranked.slice(0, 20).some(({ key }) => /gemini-3\.[68]-flash$/.test(key))} />
+        <RateSource flash={usesUpcomingRate(guide.ranked)} />
       </div>
       {sponsor && <SponsorLink {...sponsor} />}
 

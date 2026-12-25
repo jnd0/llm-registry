@@ -20,12 +20,13 @@ test("date-only refreshes do not trigger price change issues", () => {
 test("health monitor opens a single issue, updates it and closes after recovery", async () => {
   const date = new Date().toISOString();
   let runs = [];
+  let arena = date;
   const issues = [],
     writes = [];
   const api = async (path, method = "GET", data) => {
     if (path.startsWith("actions/")) return { workflow_runs: runs };
     if (path.startsWith("contents/"))
-      return { content: Buffer.from(JSON.stringify({ checked: date })).toString("base64") };
+      return { content: Buffer.from(JSON.stringify({ checked: path.includes("arena.json") ? arena : date })).toString("base64") };
     if (method === "GET") return issues;
     writes.push(method);
     if (method === "POST") issues.push({ ...data, number: 8 });
@@ -42,4 +43,7 @@ test("health monitor opens a single issue, updates it and closes after recovery"
   runs = [{ ...success, created_at: date }];
   await checkPrices(api, "main", true);
   assert.equal(issues[0].state, "closed");
+  // An Arena outage leaves the refresh green, so its snapshot is checked separately.
+  arena = "2026-01-01";
+  assert.match((await checkPrices(api, "main", false)).join(), /Arena rating snapshot is stale/);
 });

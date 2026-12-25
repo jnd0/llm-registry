@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { choosePicks, rankModels, splitEffort, tiedWithTop, winsPer100 } from "../src/lib/picks.ts";
+import { choosePicks, rankModels, splitEffort, overlapsTop, winsPer100, withinBudget } from "../src/lib/picks.ts";
 import { useCases } from "../src/lib/use-cases.ts";
 import { guideSponsor } from "../src/lib/sponsorship.ts";
 
@@ -56,9 +56,14 @@ test("value uses measured task cost when there is one, and equal costs go to the
 
 test("margins of error and expected wins describe distance from first place", () => {
   const ranked = [1500, 1481, 1479].map((rating, i) => ({ ...row("m", rating), key: "k" + i }));
-  assert.deepEqual(tiedWithTop(ranked).map((r) => r.key), ["k1"]);
+  assert.deepEqual(overlapsTop(ranked).map((r) => r.key), ["k1"]);
   assert.equal(winsPer100(1500, 1500), 50);
   assert.equal(winsPer100(1400, 1500), 36);
+});
+
+test("a budget includes costs that equal it", () => {
+  assert.ok(0.07 * 100 > 7 && withinBudget(0.07 * 100, 7));
+  assert.ok(withinBudget(0, 0) && !withinBudget(0.01, 0) && !withinBudget(7.0001, 7));
 });
 
 test("every guide has a board, distinct copy and at least one priced pick in the current snapshot", () => {
@@ -68,6 +73,8 @@ test("every guide has a board, distinct copy and at least one priced pick in the
   const prices = new Map(rates.map((r) => [r.provider + "/" + r.id, r]));
   assert.equal(new Set(useCases.map((u) => u.slug)).size, useCases.length);
   assert.equal(new Set(useCases.map((u) => u.board)).size, useCases.length);
+  // A rolling alias can move to a different model than the one Arena rated.
+  for (const [name, key] of Object.entries(links)) assert.doesNotMatch(prices.get(key)?.name ?? "", /latest/i, name);
   for (const { slug, board } of useCases) {
     const { rows, agent } = boards[board];
     assert.ok(rows.every((r) => r.lower <= r.rating && r.rating <= r.upper && agent === r.taskCost > 0), slug);

@@ -1,5 +1,6 @@
 // Arena publishes this dataset under CC BY 4.0. Its website is not scraped.
-import { existsSync, appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 import { useCases } from "../src/lib/use-cases.ts";
 import { choosePicks, rankModels, splitEffort, valuePool } from "../src/lib/picks.ts";
@@ -29,7 +30,7 @@ const row = z.object({
   published: z.iso.date(),
 });
 
-async function fetchRows(config, category, order) {
+async function fetchRows(config, category, order, attempts = 3) {
   const query = new URLSearchParams({
     dataset,
     config,
@@ -38,20 +39,39 @@ async function fetchRows(config, category, order) {
     orderby: `"${order}" DESC`,
     length: "100",
   });
-  const response = await fetch("https://datasets-server.huggingface.co/filter?" + query, {
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!response.ok) throw Error(`Arena import failed for ${config}/${category}: ${response.status}`);
-  const { rows } = await response.json();
+  let rows;
+  try {
+    const response = await fetch("https://datasets-server.huggingface.co/filter?" + query, {
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!response.ok) throw Error("status " + response.status);
+    ({ rows } = await response.json());
+  } catch (cause) {
+    // The dataset server stalls now and then.
+    if (attempts > 1) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      return fetchRows(config, category, order, attempts - 1);
+    }
+    throw Error(`Arena import failed for ${config}/${category}: ${cause.message}`, { cause });
+  }
   if (rows.length < 20) throw Error(`Check Arena coverage for ${config}/${category}`);
   return rows.map((entry) => entry.row);
 }
 
+const fetched = Object.fromEntries(
+  await Promise.all(
+    [["costs", ["agent", "overall"]], ...Object.entries(boards)].map(async ([id, [config, category]]) => [
+      id,
+      await fetchRows(config, category, { agent: "score", agent_capability: "index_score" }[config] ?? "rating"),
+    ]),
+  ),
+);
+
 const round = (n, digits = 1) => Number(n.toFixed(digits));
 const costs = new Map(
-  (await fetchRows("agent", "overall", "score"))
+  fetched.costs
     .filter((r) => r.cost_per_task_p50 > 0)
-    .map((r) => [r.model_name, round(r.cost_per_task_p50, 2)]),
+    .map((r) => [r.model_name, round(r.cost_per_task_p50, 6)]),
 );
 
 const next = {
@@ -60,10 +80,10 @@ const next = {
   checked: new Date().toISOString().slice(0, 10),
   boards: {},
 };
-for (const [id, [config, category, path]] of Object.entries(boards)) {
+for (const [id, [config, , path]] of Object.entries(boards)) {
   const agent = config === "agent_capability";
   const prefix = agent ? "index_score" : "rating";
-  const rows = (await fetchRows(config, category, prefix)).map((r) =>
+  const rows = fetched[id].map((r) =>
     row.parse({
       model: r.model_name,
       rating: round(r[prefix]),
@@ -89,10 +109,18 @@ for (const [id, [config, category, path]] of Object.entries(boards)) {
 }
 
 // Ratings move daily. Ask for review only when a pick changes or the snapshot is a week old.
+const priceMap = ({ rates }) => new Map(rates.filter((r) => !isOffPeak(r)).map((r) => [rateKey(r), r]));
 const links = JSON.parse(readFileSync("src/data/arena-models.json", "utf8"));
-const { rates } = JSON.parse(readFileSync("src/data/prices.json", "utf8"));
-const prices = new Map(rates.filter((r) => !isOffPeak(r)).map((r) => [rateKey(r), r]));
-function picksFor(snapshot, useCase) {
+const prices = priceMap(JSON.parse(readFileSync("src/data/prices.json", "utf8")));
+// The price sync has already replaced prices.json, so compare with what is committed.
+function committed(path) {
+  if (!execFileSync("git", ["ls-tree", "HEAD", path], { encoding: "utf8" })) return null;
+  return JSON.parse(execFileSync("git", ["show", "HEAD:" + path], { encoding: "utf8", maxBuffer: 1 << 26 }));
+}
+const previous = committed(file);
+const previousLinks = committed("src/data/arena-models.json") ?? {};
+const previousPrices = priceMap(committed("src/data/prices.json"));
+function picksFor(snapshot, useCase, links, prices) {
   const board = snapshot?.boards[useCase.board];
   if (!board) return {};
   const { ranked } = rankModels(board.rows, links, prices);
@@ -104,10 +132,9 @@ function picksFor(snapshot, useCase) {
     ]),
   );
 }
-const previous = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
 const changes = useCases.flatMap((useCase) => {
-  const before = picksFor(previous, useCase);
-  const after = picksFor(next, useCase);
+  const before = picksFor(previous, useCase, previousLinks, previousPrices);
+  const after = picksFor(next, useCase, links, prices);
   if (!after.top) throw Error("No priced models for " + useCase.slug);
   return Object.keys(after)
     .filter((kind) => before[kind] !== after[kind])

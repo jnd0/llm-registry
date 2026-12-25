@@ -1,6 +1,11 @@
 import { pathToFileURL } from "node:url";
 
 const day = 86400000;
+const staleSnapshot = (name, checked, now = Date.now()) =>
+  now - Date.parse(checked) < 14 * day
+    ? []
+    : [`The default branch's ${name} snapshot is stale. Last check on ${checked}.`];
+
 export function priceProblems(runs, checked, now = Date.now()) {
   const problems = [];
   const scheduled = runs.find((r) => r.event === "schedule" && r.conclusion === "success");
@@ -11,10 +16,7 @@ export function priceProblems(runs, checked, now = Date.now()) {
   if (last && last.conclusion !== "success") {
     problems.push(`[Latest refresh](${last.html_url}) ended with ${last.conclusion}.`);
   }
-  if (!(now - Date.parse(checked) < 14 * day)) {
-    problems.push(`The default branch's price snapshot is stale. Last check on ${checked}.`);
-  }
-  return problems;
+  return [...problems, ...staleSnapshot("price", checked, now)];
 }
 
 export async function checkPrices(api, base, notify) {
@@ -22,9 +24,15 @@ export async function checkPrices(api, base, notify) {
   const { workflow_runs } = await api(
     `actions/workflows/${workflow}/runs?branch=${encodeURIComponent(base)}&status=completed&per_page=50`,
   );
-  const { content } = await api("contents/src/data/prices.json?ref=" + encodeURIComponent(base));
-  const { checked } = JSON.parse(Buffer.from(content, "base64").toString());
-  const problems = priceProblems(workflow_runs, checked);
+  async function checkedOn(file) {
+    const { content } = await api(`contents/src/data/${file}?ref=${encodeURIComponent(base)}`);
+    return JSON.parse(Buffer.from(content, "base64").toString()).checked;
+  }
+  // The refresh tolerates an Arena outage, so a green run does not prove the ratings are current.
+  const problems = [
+    ...priceProblems(workflow_runs, await checkedOn("prices.json")),
+    ...staleSnapshot("Arena rating", await checkedOn("arena.json")),
+  ];
   if (!notify) return problems;
 
   const title = "Registry price refresh needs attention";

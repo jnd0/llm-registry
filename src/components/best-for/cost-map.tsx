@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { money } from "@/lib/pricing";
 import { effortLabel } from "@/lib/picks";
-import type { GuideRow } from "./use-case-guide";
+import { rowId, type GuideRow } from "./use-case-guide";
 
 const steps = [1, 3];
 function ticks(min: number, max: number) {
@@ -20,9 +20,11 @@ function ticks(min: number, max: number) {
 
 /** Cost on a log scale against rating. The table below it holds the same values. */
 export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: GuideRow[]; agent: boolean }) {
-  const [active, setActive] = useState<GuideRow | null>(null);
+  const [active, setActive] = useState<string | null>(null);
   const cost = (row: GuideRow) => (agent ? (row.taskCost ?? 0) : row.monthly);
   const plotted = rows.filter((row) => cost(row) > 0);
+  // Look the row up again, as its cost changes with the workload and a budget can remove it.
+  const current = plotted.find((row) => rowId(row) === active);
   if (plotted.length < 3) return null;
   const costs = plotted.map(cost);
   const ratings = plotted.map((row) => row.rating);
@@ -60,16 +62,16 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
           const picked = picks.includes(row);
           return (
             <span
-              key={row.key + row.effort}
-              onMouseEnter={() => setActive(row)}
-              onClick={() => setActive(row)}
+              key={rowId(row)}
+              onMouseEnter={() => setActive(rowId(row))}
+              onClick={() => setActive(rowId(row))}
               className={"absolute grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center " + (picked ? "z-10" : "")}
               style={{ left: x(cost(row)) + "%", top: y(row.rating) + "%" }}
             >
               <span
                 className={
                   "rounded-full ring-2 ring-card " +
-                  (picked ? "size-3 bg-primary" : active === row ? "size-2.5 bg-foreground" : "size-2 bg-muted-foreground/45")
+                  (picked ? "size-3 bg-primary" : current === row ? "size-2.5 bg-foreground" : "size-2 bg-muted-foreground/45")
                 }
               />
             </span>
@@ -80,7 +82,7 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
           const before = left > 55;
           return (
             <span
-              key={row.key + row.effort}
+              key={rowId(row)}
               className="pointer-events-none absolute z-20 -translate-y-1/2 whitespace-nowrap rounded bg-card/85 px-1 text-xs font-medium"
               style={{
                 top: y(row.rating) + "%",
@@ -100,7 +102,7 @@ export function CostMap({ rows, picks, agent }: { rows: GuideRow[]; picks: Guide
         ))}
       </div>
       <p className="mt-2 min-h-5 text-xs text-muted-foreground">
-        {active ? describe(active) : `Cost ${unit}, on a log scale. Point at a dot for its model.`}
+        {current ? describe(current) : `Cost ${unit}, on a log scale. Point at a dot for its model.`}
       </p>
     </figure>
   );

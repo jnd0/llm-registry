@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { RateSource } from "@/components/rate-source";
-import { arenaSource, defaultMonthly, guides, priceOf } from "@/lib/best-for";
+import { arenaSource, defaultMonthly, guides, priceOf, usesUpcomingRate } from "@/lib/best-for";
 import { effortLabel, type PickKind, type Ranked } from "@/lib/picks";
 import { displayDate, modelPath, money } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/site";
@@ -87,8 +87,8 @@ export default function BestForPage() {
         </p>
         <p>
           Monthly costs assume 10 million input and 2 million output tokens. Agent costs are Arena’s median per
-          completed task. Ratings reflect what people preferred, not verified accuracy, and models near the top are
-          often too close to separate. No provider or sponsor can pay for a pick.
+          completed task. Ratings reflect what people preferred, not verified accuracy, and margins of
+          error often overlap near the top. No provider or sponsor can pay for a pick.
         </p>
         <p>
           Ratings from{" "}
@@ -101,7 +101,7 @@ export default function BestForPage() {
           </a>
           .
         </p>
-        <RateSource />
+        <RateSource flash={usesUpcomingRate(guides.flatMap((g) => columns.map(([kind]) => g.picks[kind])))} />
       </section>
     </article>
   );
