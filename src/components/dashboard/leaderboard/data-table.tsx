@@ -319,7 +319,7 @@ export function DataTable({
   );
 
   const compareHref = React.useMemo(() => {
-    const base = `/compare?models=${(compareIds || []).join(",")}`;
+    const base = `/archive/compare?models=${(compareIds || []).join(",")}`;
     if (!activeCategorySlug) return base;
     return `${base}&category=${encodeURIComponent(activeCategorySlug)}`;
   }, [compareIds, activeCategorySlug]);
@@ -692,8 +692,8 @@ export function DataTable({
       />
 
       {coverageMode === "assisted" && (
-        <p className="px-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground/70">
-          Coverage-assisted mode enabled: estimated family-proxy scores are marked with ~
+        <p className="px-1 text-sm text-muted-foreground">
+          A tilde (~) marks scores estimated from related models. Select Observed only to hide estimates.
         </p>
       )}
 
@@ -952,7 +952,7 @@ export function DataTable({
 
           {/* Pagination Footer */}
           <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-t border-border bg-card shrink-0">
-            <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+            <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground">
               <span>{totalRows} Models Registered</span>
               <span className="h-1 w-1 rounded-full bg-border" />
               <span>{benchmarks.length} Benchmarks Active</span>
@@ -961,7 +961,7 @@ export function DataTable({
             <div className="flex items-center gap-1.5">
               {/* Page Size Selector */}
               <div className="flex items-center gap-2 mr-4">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Show</span>
+                <span className="text-xs font-medium text-muted-foreground">Show</span>
                 <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
                   <SelectTrigger className="h-7 w-[70px] rounded-full border-border/60 bg-muted/30 text-[10px] font-bold uppercase tracking-wider focus:ring-1 focus:ring-primary/20">
                     <SelectValue />
@@ -978,10 +978,10 @@ export function DataTable({
                     ))}
                   </SelectContent>
                 </Select>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">/ page</span>
+                <span className="text-xs font-medium text-muted-foreground">/ page</span>
               </div>
 
-              <div className="mr-4 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+              <div className="mr-4 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                 <span>Page {currentPage} of {totalPages}</span>
               </div>
               <Button
@@ -1117,7 +1117,7 @@ export function DataTable({
           "flex flex-wrap items-center justify-between gap-4 px-2 py-2",
           (isMaximized || isAnimatingOut) && "md:hidden"
         )}>
-        <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+        <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground">
           <span>{totalRows} Models Registered</span>
           <span className="h-1 w-1 rounded-full bg-border" />
           <span>{benchmarks.length} Benchmarks Active</span>
@@ -1126,7 +1126,7 @@ export function DataTable({
         <div className="flex flex-wrap items-center gap-1.5">
           {/* Page Size Selector */}
           <div className="flex items-center gap-2 mr-4">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">Show</span>
+            <span className="text-xs font-medium text-muted-foreground">Show</span>
             <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
               <SelectTrigger className="h-7 w-[70px] rounded-full border-border/60 bg-muted/30 text-[10px] font-bold uppercase tracking-wider focus:ring-1 focus:ring-primary/20">
                 <SelectValue />
@@ -1143,10 +1143,10 @@ export function DataTable({
                 ))}
               </SelectContent>
             </Select>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">/ page</span>
+            <span className="text-xs font-medium text-muted-foreground">/ page</span>
           </div>
 
-          <div className="mr-4 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+          <div className="mr-4 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <span>Page {currentPage} of {totalPages}</span>
           </div>
           <Button

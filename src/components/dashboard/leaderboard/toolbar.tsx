@@ -134,17 +134,17 @@ export function LeaderboardToolbar({
             onChange={(event) => handleSearchChange(event.target.value)}
             onFocus={handleInputFocus}
             onBlur={handleInputBlur}
-            className="h-9 w-full rounded-full border-border/60 bg-muted/20 pl-9 text-xs transition-all focus:bg-background focus:ring-1 focus:ring-primary/20"
+            className="h-9 w-full rounded-lg border-border/60 bg-muted/20 pl-9 text-xs transition-all focus:bg-background focus:ring-1 focus:ring-primary/20"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
+        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setSummaryView(true)}
             className={cn(
-              "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+              "h-8 rounded-lg px-3 text-xs font-medium transition-all",
               summaryView ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -155,7 +155,7 @@ export function LeaderboardToolbar({
             size="sm"
             onClick={() => setSummaryView(false)}
             className={cn(
-              "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+              "h-8 rounded-lg px-3 text-xs font-medium transition-all",
               !summaryView ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -163,38 +163,38 @@ export function LeaderboardToolbar({
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
+        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => onCoverageModeChange("assisted")}
             className={cn(
-              "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+              "h-8 rounded-lg px-3 text-xs font-medium transition-all",
               coverageMode === "assisted" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >
-            Coverage Assisted
+            Include estimates
           </Button>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => onCoverageModeChange("strict")}
             className={cn(
-              "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+              "h-8 rounded-lg px-3 text-xs font-medium transition-all",
               coverageMode === "strict" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >
-            Observed Only
+            Observed only
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-2xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
+        <div className="flex flex-wrap items-center gap-1 bg-muted/30 p-1 rounded-xl border border-border/40 max-sm:[&_button]:px-2 max-sm:[&_button]:tracking-normal">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => onLicenseChange("all")}
             className={cn(
-              "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+              "h-8 rounded-lg px-3 text-xs font-medium transition-all",
               license === "all" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -205,7 +205,7 @@ export function LeaderboardToolbar({
             size="sm"
             onClick={() => onLicenseChange("open")}
             className={cn(
-              "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+              "h-8 rounded-lg px-3 text-xs font-medium transition-all",
               license === "open" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -216,7 +216,7 @@ export function LeaderboardToolbar({
             size="sm"
             onClick={() => onLicenseChange("proprietary")}
             className={cn(
-              "h-7 rounded-full px-3 text-[11px] font-bold uppercase tracking-wider transition-all",
+              "h-8 rounded-lg px-3 text-xs font-medium transition-all",
               license === "proprietary" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -230,19 +230,19 @@ export function LeaderboardToolbar({
               variant="outline"
               size="sm"
               className={cn(
-                "h-7 rounded-full border-border/60 px-3 text-[11px] font-bold uppercase tracking-wider",
+                "h-8 rounded-lg border-border/60 px-3 text-xs font-medium",
                 hasActiveFilters ? "bg-primary/10 border-primary/30 text-primary" : "text-muted-foreground hover:text-foreground"
               )}
             >
               <Filter className="h-3 w-3 mr-1.5" />
               Source
               {sourcesFilter.length > 0 && (
-                <span className="ml-1 rounded-full bg-primary/20 px-1.5 text-[9px]">{sourcesFilter.length}</span>
+                <span className="ml-1 rounded-lg bg-primary/20 px-1.5 text-[9px]">{sourcesFilter.length}</span>
               )}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="max-h-[300px] min-w-[220px] overflow-y-auto rounded-xl border-border bg-card p-1.5 shadow-xl">
-            <DropdownMenuLabel className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 px-2">
+            <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground/70 px-2">
               Data Sources
             </DropdownMenuLabel>
             {sources.map((source) => (
@@ -275,19 +275,19 @@ export function LeaderboardToolbar({
               variant="outline"
               size="sm"
               className={cn(
-                "h-7 rounded-full border-border/60 px-3 text-[11px] font-bold uppercase tracking-wider",
+                "h-8 rounded-lg border-border/60 px-3 text-xs font-medium",
                 verificationFilter.length > 0 ? "bg-primary/10 border-primary/30 text-primary" : "text-muted-foreground hover:text-foreground"
               )}
             >
               <Check className="h-3 w-3 mr-1.5" />
               Verified
               {verificationFilter.length > 0 && (
-                <span className="ml-1 rounded-full bg-primary/20 px-1.5 text-[9px]">{verificationFilter.length}</span>
+                <span className="ml-1 rounded-lg bg-primary/20 px-1.5 text-[9px]">{verificationFilter.length}</span>
               )}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="min-w-[180px] rounded-xl border-border bg-card p-1.5 shadow-xl">
-            <DropdownMenuLabel className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 px-2">
+            <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground/70 px-2">
               Verification Level
             </DropdownMenuLabel>
             {verificationLevels.map((level) => (
@@ -315,13 +315,13 @@ export function LeaderboardToolbar({
         </DropdownMenu>
 
         {domain && (
-          <div className="flex items-center gap-1.5 bg-primary/10 p-1 rounded-full border border-primary/30">
-            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-primary">
+          <div className="flex items-center gap-1.5 bg-primary/10 p-1 rounded-lg border border-primary/30">
+            <span className="px-2 text-xs font-medium text-primary">
               {domainDefinitions.find((d) => d.id === domain)?.label ?? domain}
             </span>
             <button
               onClick={onClearDomain}
-              className="h-5 w-5 flex items-center justify-center rounded-full hover:bg-primary/20 text-primary"
+              className="h-5 w-5 flex items-center justify-center rounded-lg hover:bg-primary/20 text-primary"
               aria-label="Clear domain filter"
             >
               <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -338,7 +338,7 @@ export function LeaderboardToolbar({
             <Button
               variant="default"
               size="sm"
-              className="h-8 w-full rounded-full px-4 text-[11px] font-bold uppercase tracking-wider shadow-lg shadow-primary/20 sm:w-auto"
+              className="h-8 w-full rounded-lg px-4 text-xs font-medium shadow-lg shadow-primary/20 sm:w-auto"
             >
               Compare ({compareIds.length})
             </Button>
@@ -351,7 +351,7 @@ export function LeaderboardToolbar({
             size="sm"
             onClick={onToggleMaximized}
             className={cn(
-              "h-8 rounded-full border-border/60 px-3 text-[11px] font-bold uppercase tracking-wider",
+              "h-8 rounded-lg border-border/60 px-3 text-xs font-medium",
               isMaximized
                 ? "bg-primary/10 border-primary/30 text-primary"
                 : "text-muted-foreground hover:text-foreground"
@@ -371,7 +371,7 @@ export function LeaderboardToolbar({
             <Button
               variant="outline"
               size="sm"
-              className="h-8 rounded-full border-border/60 px-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground"
+              className="h-8 rounded-lg border-border/60 px-4 text-xs font-medium text-muted-foreground hover:text-foreground"
             >
               Columns
             </Button>

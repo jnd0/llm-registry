@@ -2,6 +2,90 @@ import { SourceRecord } from "@/types";
 
 export const sources: SourceRecord[] = [
   {
+    id: "kimi-k3-1-pro-card",
+    name: "Kimi K3.1 Pro model card",
+    publisher: "Moonshot AI",
+    updatedAt: "2026-12-17",
+    url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/c51ef0766d2cef8b78c972f97710245f9866c939/README.md"
+  },
+  {
+    id: "kimi-k3-card",
+    name: "Kimi K3 model card",
+    publisher: "Moonshot AI",
+    updatedAt: "2026-12-01",
+    url: "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/README.md"
+  },
+  {
+    id: "anthropic-fable-5-card",
+    name: "Claude Fable 5 and Mythos 5 system card, pp. 252–254",
+    url: "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620/Claude%20Fable%205%20%26%20Claude%20Mythos%205%20System%20Card.pdf#page=252",
+    publisher: "Anthropic",
+    updatedAt: "2026-06-09"
+  },
+  {
+    id: "anthropic-opus-48-card",
+    name: "Claude Opus 4.8 system card",
+    url: "https://www-cdn.anthropic.com/c886650a2e96fc0925c805a1a7ca77314ccbf4a6.pdf#page=194",
+    publisher: "Anthropic",
+    updatedAt: "2026-05-28"
+  },
+  {
+    id: "lambert-swe-evo",
+    name: "SWE-EVO runs with Claude Code",
+    url: "https://github.com/DrakeLambert/swe-evo-sonnet5-benchmark/tree/2e21daf490fd4dbec638b0db5eede87de147ed9b",
+    publisher: "Drake Lambert",
+    updatedAt: "2026-08-07"
+  },
+  {
+    id: "gemini-37-card",
+    name: "Gemini 3.7 Flash model card",
+    url: "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
+    publisher: "Google DeepMind",
+    updatedAt: "2026-08-13"
+  },
+  {
+    id: "openai-astra-evals",
+    name: "GPT-6 Astra evaluations",
+    url: "https://openai.com/index/gpt-6-astra/",
+    publisher: "OpenAI",
+    updatedAt: "2026-09-04"
+  },
+  {
+    id: "arena-text-2026",
+    name: "Arena text leaderboard",
+    url: "https://arena.ai/leaderboard/chat/text",
+    publisher: "Arena",
+    updatedAt: "2026-12-24"
+  },
+  {
+    id: "arena-webdev-2026",
+    name: "Arena webdev leaderboard",
+    url: "https://arena.ai/leaderboard/code/webdev",
+    publisher: "Arena",
+    updatedAt: "2026-12-23"
+  },
+  {
+    id: "arena-vision-2026",
+    name: "Arena vision leaderboard",
+    url: "https://arena.ai/leaderboard/chat/vision",
+    publisher: "Arena",
+    updatedAt: "2026-12-23"
+  },
+  {
+    id: "arena-document-2026",
+    name: "Arena document leaderboard",
+    url: "https://arena.ai/leaderboard/chat/document",
+    publisher: "Arena",
+    updatedAt: "2026-12-23"
+  },
+  {
+    id: "arena-search-2026",
+    name: "Arena search leaderboard",
+    url: "https://arena.ai/leaderboard/chat/search",
+    publisher: "Arena",
+    updatedAt: "2026-11-20"
+  },
+  {
     id: "openai-blog",
     name: "OpenAI Blog",
     url: "https://openai.com/news",

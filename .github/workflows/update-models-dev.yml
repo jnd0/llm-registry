@@ -2,12 +2,11 @@ name: Refresh calculator rates
 
 on:
   schedule:
-    - cron: "17 2 * * 1"
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency: calculator-prices
 jobs:
@@ -22,14 +21,43 @@ jobs:
         with:
           bun-version: 1.3.9
       - run: bun install --frozen-lockfile
-      - run: npm run sync:prices
+      - run: npm run sync:prices -- --scheduled
       - run: npm test
       - run: npm run validate:data:strict
       - run: npm run build
-      - uses: peter-evans/create-pull-request@v7
+      - name: Check exported prices and links
+        run: node scripts/verify-pricing-pages.mjs
+      # This repository disallows PR creation by GITHUB_TOKEN.
+      - name: Publish validated data for review
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git add src/data/prices.json src/data/price-history.json
+          if git diff --cached --quiet; then exit 0; fi
+          branch=chore/price-snapshot
+          ref=refs/heads/$branch
+          previous=$(git ls-remote origin "$ref" | cut -f1)
+          if [ -n "$previous" ]; then
+            git fetch --depth=1 origin "$ref"
+            test "$(git log -1 --format=%ae FETCH_HEAD)" = "41898282+github-actions[bot]@users.noreply.github.com"
+            test "$(git log -1 --format=%s FETCH_HEAD)" = "Refresh registry price snapshot"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh registry price snapshot"
+          git push --force-with-lease="$ref:$previous" origin "HEAD:$ref"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$branch?expand=1"
+          echo "### [Review prices and open a pull request]($url)" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Validated price changes are ready for review at $url"
+      - name: Save review files
+        if: always() && hashFiles('src/data/price-history.json') != ''
+        uses: actions/upload-artifact@v4
         with:
-          branch: chore/refresh-calculator-prices
-          add-paths: src/data/prices.json
-          title: Refresh text API rates from models.dev
-          commit-message: Refresh calculator rates
-          body: Review provider coverage and rate changes before publishing. Benchmark scores are unchanged.
+          name: price-review
+          path: |
+            src/data/prices.json
+            src/data/price-history.json
+            ${{ runner.temp }}/price-review.md
+          retention-days: 14

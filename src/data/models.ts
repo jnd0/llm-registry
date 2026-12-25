@@ -1,3 +1,4 @@
+import { decemberModels } from "./december-results";
 import { Model } from "@/types";
 import { aaScoreOverrides } from "@/data/aa-overrides";
 import { modelMetadataOverrides, type ModelMetadataOverride } from "@/data/model-metadata-overrides";
@@ -118,6 +119,7 @@ function applyMetadataOverrides(input: Model[], overrides: Record<string, ModelM
 }
 
 const rawModels: Model[] = [
+  ...decemberModels,
   // --- OPENAI ---
   {
     id: "o1",

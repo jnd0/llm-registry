@@ -2,6 +2,15 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "llm-registry",
   "compatibility_date": "2026-02-20",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "pages_build_output_dir": "dist"
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "pages_build_output_dir": "dist",
+  "analytics_engine_datasets": [
+    {
+      "binding": "ACTIONS",
+      "dataset": "registry_actions"
+    }
+  ]
 }

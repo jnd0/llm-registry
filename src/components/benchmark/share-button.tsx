@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/track-action";
 import { Button } from "@/components/ui/button";
 import { Share2, Check } from "lucide-react";
 import { useState } from "react";
@@ -11,6 +12,7 @@ export function ShareButton() {
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
+      trackAction("share");
       setFailed(false);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);

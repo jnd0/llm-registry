@@ -2,6 +2,7 @@
 
 import { useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { RankingPreview } from "./ranking-preview";
 import { DataTable } from "@/components/dashboard/leaderboard";
 import { parseLeaderboardQueryParams, queryLeaderboardModels } from "@/lib/leaderboard-query";
 import { Benchmark, BenchmarkCategory, Model } from "@/types";
@@ -11,14 +12,6 @@ interface ClientCategoryLeaderboardProps {
   benchmarks: Benchmark[];
   activeCategory: BenchmarkCategory;
   activeCategorySlug: string;
-}
-
-function LoadingShell() {
-  return (
-    <div className="surface-card flex h-96 items-center justify-center rounded-xl font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-      Loading Category Leaderboard…
-    </div>
-  );
 }
 
 function ClientCategoryLeaderboardInner({
@@ -74,7 +67,7 @@ function ClientCategoryLeaderboardInner({
 
 export function ClientCategoryLeaderboard(props: ClientCategoryLeaderboardProps) {
   return (
-    <Suspense fallback={<LoadingShell />}>
+    <Suspense fallback={<RankingPreview {...props} />}>
       <ClientCategoryLeaderboardInner {...props} />
     </Suspense>
   );

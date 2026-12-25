@@ -5,12 +5,29 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { getProviderTheme } from "@/lib/provider-identity";
 import { sources } from "@/data/sources";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useSyncExternalStore } from "react";
 import { Input } from "@/components/ui/input";
 import { Search, ArrowUpDown, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useMergedSearchParams } from "@/hooks/use-merged-search-params";
-import { getFreshnessLevel, formatDaysAgo } from "@/lib/freshness";
+
+// The exported HTML uses the default ranking. Shared filters apply after hydration.
+function subscribe(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  window.addEventListener("rankingchange", callback);
+  return () => {
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener("rankingchange", callback);
+  };
+}
+function updateFilters(changes: Record<string, string>) {
+  const url = new URL(location.href);
+  for (const [key, value] of Object.entries(changes)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event("rankingchange"));
+}
 
 const sourceMap = new Map(sources.map((s) => [s.id, s]));
 
@@ -47,26 +64,13 @@ export function BenchmarkLeaderboard({
   initialSort,
   initialDir,
 }: BenchmarkLeaderboardProps) {
-  const { searchParams, updateParams } = useMergedSearchParams();
-
-  const [search, setSearch] = useState(searchParams.get("q") || initialSearch);
-  const [licenseFilter, setLicenseFilter] = useState<"all" | "open" | "proprietary">(
-    (searchParams.get("license") as "all" | "open" | "proprietary") || initialLicense
-  );
-  const [sortKey, setSortKey] = useState(searchParams.get("sort") ?? initialSort ?? "score");
-  const [sortDir, setSortDir] = useState<"asc" | "desc">(
-    (searchParams.get("dir") as "asc" | "desc") ?? initialDir ?? (benchmark.higherIsBetter ? "desc" : "asc")
-  );
+  const query = useSyncExternalStore(subscribe, () => location.search, () => "");
+  const params = new URLSearchParams(query);
+  const search = params.get("q") || initialSearch;
+  const licenseFilter = params.get("license") || initialLicense;
+  const sortKey = params.get("sort") || initialSort || "score";
+  const sortDir = params.get("dir") || initialDir || (benchmark.higherIsBetter ? "desc" : "asc");
   const [compareIds, setCompareIds] = useState<string[]>([]);
-
-  useEffect(() => {
-    updateParams({
-      q: search || null,
-      license: licenseFilter !== "all" ? licenseFilter : null,
-      sort: sortKey !== "score" ? sortKey : null,
-      dir: sortDir !== (benchmark.higherIsBetter ? "desc" : "asc") ? sortDir : null,
-    });
-  }, [search, licenseFilter, sortKey, sortDir, updateParams, benchmark.higherIsBetter]);
 
   const hasAAData = useMemo(() => models.some((model) => {
     const scoreEntry = model.scores[benchmark.id];
@@ -141,12 +145,9 @@ export function BenchmarkLeaderboard({
   };
 
   const handleSort = (key: string) => {
-    if (sortKey === key) {
-      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
-    } else {
-      setSortKey(key);
-      setSortDir(key === "score" && !benchmark.higherIsBetter ? "asc" : "desc");
-    }
+    const defaultDir = benchmark.higherIsBetter ? "desc" : "asc";
+    const dir = sortKey === key ? (sortDir === "asc" ? "desc" : "asc") : key === "score" ? defaultDir : "desc";
+    updateFilters({ sort: key === "score" ? "" : key, dir: dir === defaultDir ? "" : dir });
   };
 
   const renderSortHeader = (label: string, sortValue: string) => (
@@ -175,7 +176,7 @@ export function BenchmarkLeaderboard({
             >
               Clear
             </Button>
-            <Link href={`/compare?models=${compareIds.join(",")}`}>
+            <Link href={`/archive/compare?models=${compareIds.join(",")}`}>
               <Button size="sm" className="h-7 text-xs">
                 Compare Selected
               </Button>
@@ -188,17 +189,17 @@ export function BenchmarkLeaderboard({
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" />
           <Input
-            placeholder="Search models..."
+            aria-label="Search ranked models" placeholder="Search models..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => updateFilters({ q: e.target.value })}
             className="h-8 pl-9 text-sm bg-muted/30 border-border/50"
           />
         </div>
         
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-1 bg-muted/30 p-0.5 rounded-full border border-border/40">
             <button
-              onClick={() => setLicenseFilter("all")}
+              onClick={() => updateFilters({ license: "" })}
               className={cn(
                 "h-6 rounded-full px-2.5 text-[10px] font-bold uppercase tracking-wider transition-all",
                 licenseFilter === "all" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
@@ -207,7 +208,7 @@ export function BenchmarkLeaderboard({
               All
             </button>
             <button
-              onClick={() => setLicenseFilter("open")}
+              onClick={() => updateFilters({ license: "open" })}
               className={cn(
                 "h-6 rounded-full px-2.5 text-[10px] font-bold uppercase tracking-wider transition-all",
                 licenseFilter === "open" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
@@ -216,7 +217,7 @@ export function BenchmarkLeaderboard({
               Open
             </button>
             <button
-              onClick={() => setLicenseFilter("proprietary")}
+              onClick={() => updateFilters({ license: "proprietary" })}
               className={cn(
                 "h-6 rounded-full px-2.5 text-[10px] font-bold uppercase tracking-wider transition-all",
                 licenseFilter === "proprietary" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
@@ -245,6 +246,9 @@ export function BenchmarkLeaderboard({
               <th className="px-4 py-2.5 text-left font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 Model
               </th>
+              <th className="px-4 py-2.5 text-right font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                {renderSortHeader("Score", "score")}
+              </th>
               <th className="px-4 py-2.5 text-left font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 {renderSortHeader("Provider", "provider")}
               </th>
@@ -255,10 +259,7 @@ export function BenchmarkLeaderboard({
                 {renderSortHeader("Released", "releaseDate")}
               </th>
               <th className="px-4 py-2.5 text-right font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                {renderSortHeader("Score", "score")}
-              </th>
-              <th className="px-4 py-2.5 text-right font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                Gap to SOTA
+                Gap to best
               </th>
               <th className="px-4 py-2.5 text-center font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 License
@@ -277,9 +278,6 @@ export function BenchmarkLeaderboard({
               const source = scoreEntry?.sourceId ? sourceMap.get(scoreEntry.sourceId) : null;
               const isAA = source?.id === "artificial-analysis";
               const isCompareSelected = compareIds.includes(model.id);
-              const freshness = getFreshnessLevel(scoreEntry?.asOfDate);
-              const daysAgo = formatDaysAgo(scoreEntry?.asOfDate);
-              
               const gapToSota = score !== null && score !== undefined
                 ? benchmark.higherIsBetter 
                   ? sotaScore - score 
@@ -288,6 +286,7 @@ export function BenchmarkLeaderboard({
               
               return (
                 <tr
+                  data-ranking={model.id}
                   key={model.id}
                   className={cn(
                     "group/row transition-colors",
@@ -296,6 +295,7 @@ export function BenchmarkLeaderboard({
                 >
                   <td className="px-3 py-3">
                     <button
+                      aria-label={`Compare ${model.name}`} aria-pressed={isCompareSelected}
                       onClick={() => toggleCompare(model.id)}
                       className={cn(
                         "h-5 w-5 rounded border flex items-center justify-center transition-colors",
@@ -330,6 +330,13 @@ export function BenchmarkLeaderboard({
                     >
                       {model.name}
                     </Link>
+                    {scoreEntry.notes && <p className="mt-1 min-w-36 max-w-60 text-xs text-muted-foreground">{scoreEntry.notes}</p>}
+                  </td>
+                  <td className="px-4 py-3 text-right">
+                    <span className="font-mono text-sm font-bold text-foreground inline-flex items-center gap-1">
+                      {score?.toFixed(1)}{benchmark.unit ?? "%"}
+                      {isAA && <span className="text-primary ml-0.5">*</span>}
+                    </span>
                   </td>
                   <td className="px-4 py-3">
                     <span
@@ -349,25 +356,13 @@ export function BenchmarkLeaderboard({
                     {model.releaseDate}
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <span className="font-mono text-sm font-bold text-foreground inline-flex items-center gap-1">
-                      {score?.toFixed(1)}{benchmark.unit ?? "%"}
-                      {isAA && <span className="text-primary ml-0.5">*</span>}
-                      {freshness === "stale" && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-red-500" title={`Stale: ${daysAgo}`} />
-                      )}
-                      {freshness === "aging" && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" title={`Aging: ${daysAgo}`} />
-                      )}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-right">
                     <span className={cn(
                       "font-mono text-xs",
                       gapToSota === 0 
                         ? "text-primary font-bold" 
                         : "text-muted-foreground"
                     )}>
-                      {gapToSota !== null ? (gapToSota === 0 ? "SOTA" : `+${gapToSota.toFixed(1)}`) : "—"}
+                      {gapToSota !== null ? (gapToSota === 0 ? "Best" : `+${gapToSota.toFixed(1)}`) : "—"}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-center">
@@ -385,6 +380,7 @@ export function BenchmarkLeaderboard({
                     <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-bold", verification.class)}>
                       {verification.label}
                     </span>
+                    {source && <a className="mt-1 block whitespace-nowrap text-xs text-primary hover:underline" href={source.url}>{scoreEntry.asOfDate || source.name} ↗</a>}
                   </td>
                 </tr>
               );
@@ -403,7 +399,7 @@ export function BenchmarkLeaderboard({
         <div className="px-6 py-2.5 border-t border-border/30 text-xs text-muted-foreground flex items-center gap-4">
           <span className="flex items-center gap-1">
             <span className="text-primary">*</span>
-            <span>Data from Artificial Analysis</span>
+            <a href="https://artificialanalysis.ai/">Artificial Analysis · 2026-02-16</a>
           </span>
         </div>
       )}

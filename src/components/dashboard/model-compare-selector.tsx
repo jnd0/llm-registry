@@ -33,7 +33,7 @@ export function ModelFamilyCompare({ currentModelId, family }: ModelFamilyCompar
     );
   };
 
-  const compareUrl = `/compare?models=${selectedIds.join(",")}`;
+  const compareUrl = `/archive/compare?models=${selectedIds.join(",")}`;
 
   return (
     <Popover>

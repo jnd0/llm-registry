@@ -188,7 +188,7 @@ export function BenchmarkInsights({
 
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-sm text-muted-foreground">Current SOTA</span>
+          <span className="text-sm text-muted-foreground">Highest recorded</span>
           <div className="text-right">
             {models[0] && (
               <Link
