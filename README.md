@@ -40,6 +40,10 @@ FROM registry_actions WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY blob1
 
 ## Benchmark research
 
+`src/data/card-results.ts` holds scores copied from model cards and system cards since mid-2026. Each report names a benchmark, a source in `sources.ts`, a date and the test settings. Record one figure per model and benchmark. Prefer the newest one from the model's own maker, otherwise use another card and say whose in the note. Set `independent` only when a third party ran the test. Give each benchmark version its own entry, as versions are not comparable.
+
+`npm run sync:arena` also refreshes the five Arena benchmarks for models listed in both `arena-models.json` and `model-links.json`. Text and vision use Arena's style-controlled ratings. Models without both links keep their older, dated ratings.
+
 Category and domain pages compare the best measured configuration in each model family on each test, with at least two families required. Ties between families share the lead. Ties within a family use the first configuration in registry order. Category comparison tables require three measured tests per configuration and sort by test count, excluding estimates, family proxies and composite indexes.
 
 **Leaderboard API migration (PR #9)**
