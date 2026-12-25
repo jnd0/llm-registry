@@ -1,9 +1,9 @@
 // Only standard text rates are comparable. Do not merge deployments by model name.
-import { readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 
 import { providers, rateKey } from "../src/lib/pricing.ts";
-import { shouldRefresh, reviewSummary, priceHistory } from "./price-review.mjs";
+import { hasCatalogChanges, shouldRefresh, reviewSummary, priceHistory } from "./price-review.mjs";
 const file = "src/data/prices.json";
 const previous = JSON.parse(readFileSync(file, "utf8"));
 const rate = z.object({
@@ -76,6 +76,9 @@ if (!process.argv.includes("--scheduled") || shouldRefresh(previous, next)) {
   const history = priceHistory(JSON.parse(readFileSync(historyFile, "utf8")), previous, next);
   writeFileSync(historyFile, JSON.stringify(history, null, 2) + "\n");
   writeFileSync(file, JSON.stringify(next, null, 2) + "\n");
+}
+if (process.env.GITHUB_OUTPUT) {
+  appendFileSync(process.env.GITHUB_OUTPUT, "changed=" + hasCatalogChanges(previous, next) + "\n");
 }
 const summary = reviewSummary(previous, next);
 if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
