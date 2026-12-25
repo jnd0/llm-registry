@@ -198,7 +198,7 @@ export default function AboutPage() {
               <article className="rounded-2xl border border-border bg-card p-5">
                 <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Coverage-Assisted Mode (Leaderboard)</p>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Leaderboard can optionally fill sparse base-model gaps with family-proxy scores from the same model line. These scores are marked as estimated and shown with a ~ suffix. Use Observed Only mode for strict measured values.
+                  Category averages require at least three measured results. With fewer than two qualifying models, the category lists individual benchmark leaders instead. Only recorded results count toward the average. The leaderboard can optionally fill sparse base-model gaps with family-proxy scores from the same model line. These scores are marked as estimated and shown with a ~ suffix. Use Observed Only mode for strict measured values.
                 </p>
               </article>
             </div>

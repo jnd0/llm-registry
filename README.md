@@ -15,7 +15,7 @@ Estimate monthly API bills and compare language model prices, features and limit
 - The homepage highlights recent releases from four different providers. **View all** sorts the directory by release date. Subscribe at [releases.xml](https://llm-registry.com/releases.xml) for the latest 50 distinct dated releases. A partial date is treated as unknown.
 - The price workflow checks models.dev daily at 02:17 UTC after it reaches the default branch. It checks the providers in `src/lib/pricing.ts`, with Alibaba Cloud limited to Qwen. Only non-deprecated text APIs with positive input and output prices are eligible.
 - Changes produce a summary of additions, removals, price changes and other updates. A single review branch is updated. Unchanged data only needs a date refresh after seven days. To force a check locally, run `npm run sync:prices`.
-- The workflow pushes validated changes to the bot-owned `chore/price-snapshot` branch and provides a PR link in the job summary. The repository disallows Actions from opening PRs. Review and merge to publish. Never edit the bot branch directly. Rate changes retain earlier observations for the same deployment in `src/data/price-history.json`.
+- The workflow pushes validated changes to the bot-owned `chore/price-snapshot` branch and opens a GitHub issue with the diff summary and a PR link. Changed proposals update that issue and add a notification comment. Close it once published. The repository disallows Actions from opening PRs. Review and merge to publish. Never edit the bot branch directly. Rate changes retain earlier observations for the same deployment in `src/data/price-history.json`.
 - Google lists introductory pricing through December 31 for [Gemini Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash). The calculator uses the January 2027 standard rates already supplied by models.dev and labels the transition.
 
 ## Deployment and actions
@@ -31,7 +31,11 @@ FROM registry_actions WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY blob1
 
 ## Benchmark research
 
-Benchmark, leaderboard, domain and dated model pages are indexed and included in the sitemap. Benchmark rankings ship as HTML with filters applied after hydration. The budget view considers exact price matches with recorded provider or verified scores. It excludes community runs and estimates. Ratings from different dates and test settings may not be comparable. Existing benchmark and model URLs remain available. Old score comparisons with `?models=` or `?category=` open `/archive/compare`. Links from research to current pricing require matching provider, name and normalized model ID. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
+Category rankings require three measured results per model, excluding estimates and family proxies. With fewer than two qualifying models the page and API show leaders for individual tests. The default global ranking is by coverage. The exported HTML and interactive table use the same initial rows.
+
+Benchmark pages with at least three scores are indexed and included in the sitemap. Smaller samples remain accessible with noindex and follow. Linked historical URLs redirect permanently to the deployment in `src/data/model-links.json`. Check version, provider and test configuration before adding an alias. When the deployment disappears from pricing, the original research URL is exported again.
+
+[Best coding model under $100/month](https://llm-registry.com/best-coding-model-under-100) applies the category eligibility rule and requires a standard price. The budget view considers exact price matches with recorded provider or verified scores. It excludes community runs and estimates. Ratings from different dates and test settings may not be comparable. Existing benchmark and model URLs remain available. Old score comparisons with `?models=` or `?category=` open `/archive/compare`. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
 
 ## Stack
 

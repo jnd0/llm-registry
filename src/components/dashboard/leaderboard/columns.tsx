@@ -1,5 +1,6 @@
 "use client";
 
+import { researchPath } from "@/lib/model-links";
 import { CellContext, ColumnDef, HeaderContext } from "@tanstack/react-table";
 import { Model, Benchmark } from "@/types";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ function getVerificationLabel(level?: string, verified?: boolean) {
 export interface ModelComputedMetrics {
   coverage: number;
   categoryAverages: Record<string, number | null>;
+  categoryCounts: Record<string, number>;
 }
 
 function getScorePillClass(normalizedScore: number) {
@@ -74,14 +76,14 @@ export function createColumns(
           </Button>
         </TooltipTrigger>
         <TooltipContent className="border-border bg-popover p-2 text-popover-foreground shadow-lg">
-          <p className="text-xs font-mono tracking-wide">Aggregate performance across all {category} evaluations.</p>
+          <p className="text-xs font-mono tracking-wide">Average of at least three measured {category} scores.</p>
         </TooltipContent>
       </Tooltip>
     ),
-    cell: ({ getValue }) => {
+    cell: ({ getValue, row }) => {
       const val = getValue() as number;
       if (val === -1) {
-        return <div className="select-none pl-2 font-mono text-sm text-muted-foreground/30">--.-</div>;
+        return <div className="pl-2 text-xs text-muted-foreground">Not enough data</div>;
       }
 
       return (
@@ -94,6 +96,7 @@ export function createColumns(
           >
             {val.toFixed(1)}%
           </span>
+          <span className="mt-1 block text-xs text-muted-foreground">{metricsByModel.get(row.original.id)?.categoryCounts[category]} tests</span>
         </div>
       );
     },
@@ -150,7 +153,7 @@ export function createColumns(
         return (
           <div className="group/name flex min-w-[220px] flex-col py-2">
             <Link
-              href={`/model/${row.original.id}`}
+              href={researchPath(row.original.id)}
                className="flex items-center gap-2 font-display text-base font-bold tracking-tight text-foreground transition-colors duration-200 hover:text-primary"
             >
               {row.original.name}

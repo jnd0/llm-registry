@@ -58,3 +58,9 @@ export function findModel(id: string): Model | undefined {
 export function findParentModel(variantId: string): Model | undefined {
   return models.find((m) => m.variants?.some((v) => v.id === variantId));
 }
+
+export function benchmarkCount(id: string) {
+  return flattenedModels.filter(model => model.scores[id]?.score != null).length;
+}
+
+export const hasRanking = (id: string) => benchmarkCount(id) >= 3;

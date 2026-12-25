@@ -1,7 +1,7 @@
-import prices from "@/data/prices.json";
-import { matchesBenchmark, rateKey, isOffPeak } from "@/lib/pricing";
+import { researchPath } from "@/lib/model-links";
+import { budgetCandidates } from "@/lib/benchmark-prices";
 import { BenchmarkBudget } from "@/components/benchmark/benchmark-budget";
-import { benchmarks, flattenedModels, variantIds } from "@/lib/registry-data";
+import { benchmarks, flattenedModels, variantIds, hasRanking } from "@/lib/registry-data";
 import { getDomainForBenchmark } from "@/lib/domains";
 import { categoryToSlug } from "@/lib/categories";
 import { notFound } from "next/navigation";
@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: BenchmarkPageProps): Promise<
   const title = hasScores ? `${benchmark.name} Leaderboard` : `${benchmark.name} benchmark`;
   return {
     title,
+    robots: { index: hasRanking(id), follow: true },
     description: benchmark.description,
     alternates: {
       canonical: `/benchmark/${benchmark.id}`,
@@ -96,16 +97,11 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
       return benchmark.higherIsBetter ? bScore - aScore : aScore - bScore;
     });
 
-  const candidates = modelsWithScores.flatMap(model => {
-    const entry = model.scores[id];
-    if (!entry.verified && entry.verificationLevel !== "provider") return [];
-    if (entry.verificationLevel === "estimated" || entry.verificationLevel === "community") return [];
-    const rate = prices.rates.find(rate => !isOffPeak(rate) && matchesBenchmark(rate, model));
-    return rate ? [{ key: rateKey(rate), score: String(entry.score) + (benchmark.unit ?? "%"), notes: entry.notes }] : [];
-  });
-
+  const candidates = budgetCandidates(modelsWithScores, id, benchmark.unit);
   const scores = modelsWithScores.map((m) => m.scores[benchmark.id]?.score ?? 0);
   const sotaScore = scores[0] ?? 0;
+  const margin = Number(Math.abs(sotaScore - scores[1]).toFixed(2));
+  const gapUnit = benchmark.unit && benchmark.unit !== "%" ? benchmark.unit : "percentage points";
   const middle = Math.floor(scores.length / 2);
   const medianScore = scores.length % 2
     ? scores[middle]
@@ -265,6 +261,17 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
         </div>
       </div>
 
+      {scores.length >= 3 && (
+        <section className="mb-5 text-sm leading-6 text-muted-foreground">
+          <h2 className="text-lg font-semibold text-foreground">How to read these results</h2>
+          <p>Across {scores.length} recorded results, the median is {Number(medianScore.toFixed(2))}{benchmark.unit ?? "%"}.{" "}
+            <Link className="text-primary" href={researchPath(modelsWithScores[0].id)}>{modelsWithScores[0].name}</Link>{" "}
+            recorded {sotaScore}{benchmark.unit ?? "%"}{modelsWithScores[0].scores[id].sourceId === "artificial-analysis" ? "*" : ""}{scores[1] === sotaScore ? ", tied for first" : ", ahead of " + modelsWithScores[1].name + " by " + margin + " " + gapUnit}.
+            {" "}{asOfRange && asOfRange.min !== asOfRange.max && <>Dated results span {asOfRange.min} to {asOfRange.max}. </>}
+            Compare source dates and test settings before treating small differences as meaningful.</p>
+          {benchmark.category === "Coding" && <Link className="text-primary font-medium" href="/best-coding-model-under-100">Compare coding models by monthly budget →</Link>}
+        </section>
+      )}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <div className="min-w-0 md:col-span-1 lg:col-span-2">
           {scores.length ? (

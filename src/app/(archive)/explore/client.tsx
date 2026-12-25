@@ -1,5 +1,6 @@
 "use client";
 
+import { researchPath } from "@/lib/model-links";
 import { Model } from "@/types";
 import { useState, useMemo } from "react";
 import { cn } from "@/lib/utils";
@@ -464,7 +465,7 @@ export function ExploreClient({
                     </div>
                   </div>
                   <Link
-                    href={`/model/${hoveredPoint.model.id}`}
+                    href={researchPath(hoveredPoint.model.id)}
                     className="block mt-2 text-xs text-primary hover:underline pointer-events-auto"
                   >
                     View Model →

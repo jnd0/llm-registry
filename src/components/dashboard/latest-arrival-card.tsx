@@ -1,3 +1,4 @@
+import { researchPath } from "@/lib/model-links";
 import Link from "next/link";
 import type { Model } from "@/types";
 import { getProviderTheme } from "@/lib/provider-identity";
@@ -48,7 +49,7 @@ export function LatestArrivalCard({ model }: LatestArrivalCardProps) {
         </div>
         
         <Link 
-          href={`/model/${model.id}`}
+          href={researchPath(model.id)}
           className="rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white/80 transition-all hover:bg-white/10 hover:text-white"
         >
           View

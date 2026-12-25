@@ -1,5 +1,5 @@
 import { ALL_CATEGORY_SLUG, benchmarkCategories, categoryToSlug, slugToCategory } from "@/lib/categories";
-import { calculateCoverage, normalizeScore } from "@/lib/stats";
+import { calculateCoverage, normalizeScore, categoryStandings, measured } from "@/lib/stats";
 import { apiAttribution, getLatestScoreDate, jsonWithCache } from "@/lib/api";
 import { benchmarks, models } from "@/lib/registry-data";
 
@@ -36,13 +36,14 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
     ? benchmarks.filter((benchmark) => benchmark.category === resolvedCategory)
     : benchmarks;
 
-  const entries = models
+  const standings = resolvedCategory ? categoryStandings(models, scopedBenchmarks) : null;
+  const entries = (standings ? standings.ranked.map(r => r.model) : models)
     .map((model) => {
       let scoreCount = 0;
       let totalNormalized = 0;
 
       for (const benchmark of scopedBenchmarks) {
-        const score = model.scores[benchmark.id]?.score;
+        const score = resolvedCategory ? measured(model, benchmark.id) : model.scores[benchmark.id]?.score;
         if (score === null || score === undefined) continue;
 
         scoreCount += 1;
@@ -69,7 +70,7 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
       const avgA = a.average ?? -1;
       const avgB = b.average ?? -1;
       if (avgB !== avgA) return avgB - avgA;
-      if (b.coverage !== a.coverage) return b.coverage - a.coverage;
+      if (!resolvedCategory && b.coverage !== a.coverage) return b.coverage - a.coverage;
       return a.modelName.localeCompare(b.modelName);
     })
     .slice(0, limit)
@@ -86,6 +87,10 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
       benchmarkCount: scopedBenchmarks.length,
       totalModelsRanked: entries.length,
       leaderboard: entries,
+      ...(standings && {
+        insufficient: standings.insufficient.map(({model,count}) => ({modelId:model.id,scoreCount:count})),
+        leaders: standings.leaders.map(({model,benchmark,score}) => ({modelId:model.id,benchmarkId:benchmark.id,score})),
+      }),
       attribution: apiAttribution,
     },
     {

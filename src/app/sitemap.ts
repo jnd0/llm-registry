@@ -1,5 +1,6 @@
+import { linkedRates } from "@/lib/model-links";
 import type { MetadataRoute } from "next";
-import { flattenedModels, benchmarks } from "@/lib/registry-data";
+import { flattenedModels, benchmarks, hasRanking } from "@/lib/registry-data";
 import { benchmarkCategories, categoryToSlug } from "@/lib/categories";
 import { domainDefinitions, domainToSlug } from "@/lib/domains";
 import prices from "@/data/prices.json";
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...prices.rates.map(modelPath),
   ];
   const research = [
+    "/best-coding-model-under-100",
     "/leaderboard",
     "/benchmarks",
     "/archive/compare",
@@ -24,8 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/api-docs",
     ...benchmarkCategories.map((category) => "/leaderboard/" + categoryToSlug(category)),
     ...domainDefinitions.map((domain) => "/domain/" + domainToSlug(domain.id)),
-    ...benchmarks.map((benchmark) => "/benchmark/" + benchmark.id),
-    ...flattenedModels.filter((model) => model.tier !== "discovered").map((model) => "/model/" + model.id),
+    ...benchmarks.filter(b => hasRanking(b.id)).map((benchmark) => "/benchmark/" + benchmark.id),
+    ...flattenedModels.filter((model) => model.tier !== "discovered" && !linkedRates.has(model.id)).map((model) => "/model/" + model.id),
   ];
   return [
     ...paths.map((path) => ({ url: siteUrl + path, lastModified: prices.checked })),

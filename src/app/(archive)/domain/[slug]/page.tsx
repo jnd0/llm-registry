@@ -1,3 +1,4 @@
+import { researchPath } from "@/lib/model-links";
 import { domainDefinitions, getBenchmarksForDomain, getBenchmarkIdsForDomain, domainToSlug } from "@/lib/domains";
 import { flattenedModels } from "@/lib/registry-data";
 import { normalizeScore } from "@/lib/stats";
@@ -172,7 +173,7 @@ export default async function DomainPage({ params }: DomainPageProps) {
               {topModels.map(({ model, avgScore, scoreCount }, idx) => (
                 <Link
                   key={model.id}
-                  href={`/model/${model.id}`}
+                  href={researchPath(model.id)}
                   className="flex items-center justify-between gap-4 p-2 rounded-lg hover:bg-muted/30 transition-colors group"
                 >
                   <div className="flex items-center gap-3">

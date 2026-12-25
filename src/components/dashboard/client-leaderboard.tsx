@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { RankingPreview } from "./ranking-preview";
+import { useMemo } from "react";
+import { useRankingQuery } from "@/hooks/use-ranking-query";
 import { DataTable } from "@/components/dashboard/leaderboard";
 import { parseLeaderboardQueryParams, queryLeaderboardModels } from "@/lib/leaderboard-query";
 import { Benchmark, Model } from "@/types";
@@ -12,8 +11,8 @@ interface ClientLeaderboardProps {
   benchmarks: Benchmark[];
 }
 
-function ClientLeaderboardInner({ models, benchmarks }: ClientLeaderboardProps) {
-  const searchParams = useSearchParams();
+export function ClientLeaderboard({ models, benchmarks }: ClientLeaderboardProps) {
+  const searchParams = useRankingQuery();
 
   // Convert URLSearchParams to plain object
   const params = useMemo(() => {
@@ -55,13 +54,5 @@ function ClientLeaderboardInner({ models, benchmarks }: ClientLeaderboardProps) 
       verificationFilter={leaderboard.verification}
       coverageMode={leaderboard.coverageMode}
     />
-  );
-}
-
-export function ClientLeaderboard({ models, benchmarks }: ClientLeaderboardProps) {
-  return (
-    <Suspense fallback={<RankingPreview models={models} benchmarks={benchmarks} />}>
-      <ClientLeaderboardInner models={models} benchmarks={benchmarks} />
-    </Suspense>
   );
 }

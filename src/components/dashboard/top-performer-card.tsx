@@ -1,3 +1,4 @@
+import { researchPath } from "@/lib/model-links";
 import Link from "next/link";
 import type { Model } from "@/types";
 
@@ -37,7 +38,7 @@ export function TopPerformerCard({ item }: TopPerformerCardProps) {
 
     return (
         <Link
-            href={`/model/${item.model.id}`}
+            href={researchPath(item.model.id)}
             className="group relative overflow-hidden rounded-xl border border-border/50 bg-muted/30 p-4 transition-all hover:-translate-y-1 hover:border-primary/30 hover:bg-muted/50 hover:shadow-lg hover:shadow-primary/5"
         >
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">{item.label}</p>

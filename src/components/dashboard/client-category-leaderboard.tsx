@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { RankingPreview } from "./ranking-preview";
+import { useMemo } from "react";
+import { useRankingQuery } from "@/hooks/use-ranking-query";
 import { DataTable } from "@/components/dashboard/leaderboard";
 import { parseLeaderboardQueryParams, queryLeaderboardModels } from "@/lib/leaderboard-query";
 import { Benchmark, BenchmarkCategory, Model } from "@/types";
@@ -14,13 +13,13 @@ interface ClientCategoryLeaderboardProps {
   activeCategorySlug: string;
 }
 
-function ClientCategoryLeaderboardInner({
+export function ClientCategoryLeaderboard({
   models,
   benchmarks,
   activeCategory,
   activeCategorySlug,
 }: ClientCategoryLeaderboardProps) {
-  const searchParams = useSearchParams();
+  const searchParams = useRankingQuery();
 
   // Convert URLSearchParams to plain object
   const params = useMemo(() => {
@@ -62,13 +61,5 @@ function ClientCategoryLeaderboardInner({
       verificationFilter={leaderboard.verification}
       coverageMode={leaderboard.coverageMode}
     />
-  );
-}
-
-export function ClientCategoryLeaderboard(props: ClientCategoryLeaderboardProps) {
-  return (
-    <Suspense fallback={<RankingPreview {...props} />}>
-      <ClientCategoryLeaderboardInner {...props} />
-    </Suspense>
   );
 }

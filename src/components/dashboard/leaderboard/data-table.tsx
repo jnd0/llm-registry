@@ -1,5 +1,6 @@
 "use client";
 
+import { researchPath } from "@/lib/model-links";
 import * as React from "react";
 import {
   SortingState,
@@ -12,7 +13,7 @@ import { GripVertical, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Model, Benchmark } from "@/types";
-import { useQueryState, parseAsArrayOf, parseAsString } from "nuqs";
+import { useRankingQuery, updateFilters } from "@/hooks/use-ranking-query";
 import { createColumns, ModelComputedMetrics } from "./columns";
 import { LeaderboardToolbar } from "./toolbar";
 import Link from "next/link";
@@ -24,8 +25,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { normalizeScore } from "@/lib/stats";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { categoryResult } from "@/lib/stats";
+
 import type { LeaderboardSortDirection, LicenseFilter, CoverageMode } from "@/lib/leaderboard-query";
 import type { CapabilityDomain } from "@/lib/domains";
 import { getBenchmarkIdsForDomain, domainDefinitions } from "@/lib/domains";
@@ -87,29 +88,17 @@ export function DataTable({
 }: DataTableProps) {
   const benchmarkWindowSize = 24;
 
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
+  const searchParams = useRankingQuery();
   const [sorting, setSorting] = React.useState<SortingState>(() =>
     sortBy ? [{ id: sortBy, desc: sortDir === "desc" }] : []
   );
-  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>(() => ({
-    inputPrice: false,
-    outputPrice: false,
-  }));
   const [rowSelection, setRowSelection] = React.useState({});
-  const [columnOrder, setColumnOrder] = React.useState<string[]>([]);
+
   const [draggedColumn, setDraggedColumn] = React.useState<string | null>(null);
   const [summaryView, setSummaryView] = React.useState(() => !activeCategory);
   const [benchmarkWindowPage, setBenchmarkWindowPage] = React.useState(0);
   const [queuedParamUpdates, setQueuedParamUpdates] = React.useState<Record<string, string | null> | null>(null);
   const { isMaximized, isAnimatingOut, toggleMaximized, exitMaximized } = useMaximizedView();
-  const [isDesktopViewport, setIsDesktopViewport] = React.useState(() => {
-    if (typeof window === "undefined") return true;
-    return window.matchMedia("(min-width: 768px)").matches;
-  });
-
   const setColumnOrderSafely = React.useCallback((nextOrder: string[]) => {
     setColumnOrder((prev) => (areStringArraysEqual(prev, nextOrder) ? prev : nextOrder));
   }, []);
@@ -122,42 +111,11 @@ export function DataTable({
     setQueuedParamUpdates((prev) => ({ ...(prev ?? {}), ...updates }));
   }, []);
 
-  const updateSearchParamState = React.useCallback(
-    (updates: Record<string, string | null>) => {
-      const nextParams = new URLSearchParams(searchParams.toString());
-
-      Object.entries(updates).forEach(([key, value]) => {
-        if (value === null || value === "") {
-          nextParams.delete(key);
-        } else {
-          nextParams.set(key, value);
-        }
-      });
-
-      const currentQuery = searchParams.toString();
-      const query = nextParams.toString();
-      if (query === currentQuery) return;
-      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-    },
-    [pathname, router, searchParams]
-  );
-
   React.useEffect(() => {
     if (!queuedParamUpdates) return;
-    updateSearchParamState(queuedParamUpdates);
+    updateFilters(queuedParamUpdates);
     setQueuedParamUpdates(null);
-  }, [queuedParamUpdates, updateSearchParamState]);
-
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const media = window.matchMedia("(min-width: 768px)");
-    const handleChange = () => setIsDesktopViewport(media.matches);
-
-    handleChange();
-    media.addEventListener("change", handleChange);
-    return () => media.removeEventListener("change", handleChange);
-  }, []);
+  }, [queuedParamUpdates]);
 
   const setSortingSafely = React.useCallback((nextId: string, desc = true, syncUrl = true) => {
     const current = sorting[0];
@@ -196,11 +154,11 @@ export function DataTable({
 
   const summaryAvgColumnIds = React.useMemo(() => {
     const preferred = [
-      "avg-knowledge",
+      "avg-agentic",
       "avg-coding",
       "avg-math",
-      "avg-reasoning",
-      "avg-multimodal",
+      "avg-science",
+      "avg-vision",
     ];
     const preferredAvailable = preferred.filter((columnId) => avgColumnIds.includes(columnId));
     const fallback = avgColumnIds.filter((columnId) => !preferredAvailable.includes(columnId));
@@ -260,22 +218,23 @@ export function DataTable({
     [benchmarks]
   );
 
-  const [compareIds, setCompareIds] = useQueryState(
-    "compare",
-    parseAsArrayOf(parseAsString).withDefault([])
+  const compareIds = React.useMemo(() => searchParams.get("compare")?.split(",").filter(Boolean).slice(0, 3) ?? [], [searchParams]);
+  const firstColumns = activeCategory
+    ? [...coreColumnIds, "avg-" + activeCategory.toLowerCase().replace(/\s+/g, "-"), ...(categoryBenchmarksMap.get(activeCategory) ?? []).map(b => b.id)]
+    : [...coreColumnIds, ...summaryAvgColumnIds];
+  const [columnOrder, setColumnOrder] = React.useState<string[]>(() => activeCategory ? firstColumns : defaultColumnOrder);
+  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>(() =>
+    Object.fromEntries(allColumnIds.map(id => [id, firstColumns.includes(id)]))
   );
 
   const compareSetRef = React.useRef<Set<string>>(new Set(compareIds || []));
   compareSetRef.current = new Set(compareIds || []);
 
   const toggleCompare = React.useCallback((id: string) => {
-    setCompareIds((prev) => {
-      const current = prev || [];
-      if (current.includes(id)) return current.filter((i) => i !== id);
-      if (current.length >= 3) return current; // Max 3
-      return [...current, id];
-    });
-  }, [setCompareIds]);
+    const ids = new Set(compareSetRef.current);
+    if (!ids.delete(id) && ids.size < 3) ids.add(id);
+    updateFilters({ compare: [...ids].join(",") });
+  }, []);
 
   const isCompared = React.useCallback((id: string) => compareSetRef.current.has(id), []);
 
@@ -285,28 +244,21 @@ export function DataTable({
 
     data.forEach((model) => {
       let coveredBenchmarks = 0;
+      const categoryCounts: Record<string, number> = {};
       const categoryAverages: Record<string, number | null> = {};
 
       categories.forEach((category) => {
         const categoryBenchmarks = categoryBenchmarksMap.get(category) ?? [];
-        let sum = 0;
-        let count = 0;
-
-        categoryBenchmarks.forEach((benchmark) => {
-          const score = model.scores[benchmark.id]?.score;
-          if (score === null || score === undefined) return;
-
-          coveredBenchmarks += 1;
-          sum += normalizeScore(score, benchmark);
-          count += 1;
-        });
-
-        categoryAverages[category] = count > 0 ? Number((sum / count).toFixed(1)) : null;
+        coveredBenchmarks += categoryBenchmarks.filter(b => model.scores[b.id]?.score != null).length;
+        const result = categoryResult(model, categoryBenchmarks);
+        categoryAverages[category] = result.average;
+        categoryCounts[category] = result.count;
       });
 
       metrics.set(model.id, {
         coverage: Number(((coveredBenchmarks / totalBenchmarks) * 100).toFixed(1)),
         categoryAverages,
+        categoryCounts,
       });
     });
 
@@ -419,6 +371,7 @@ export function DataTable({
       setSummaryView(true);
     }
 
+    if (activeCategory) return;
     const savedOrder = localStorage.getItem("columnOrder");
     if (savedOrder) {
       try {
@@ -451,10 +404,10 @@ export function DataTable({
 
   // Persist column order
   React.useEffect(() => {
-    if (columnOrder.length > 0) {
+    if (!activeCategory && columnOrder.length > 0) {
       localStorage.setItem("columnOrder", JSON.stringify(columnOrder));
     }
-  }, [columnOrder]);
+  }, [columnOrder, activeCategory]);
 
   const handleDragStart = (columnId: string) => {
     if (columnId === "select") return;
@@ -659,7 +612,7 @@ export function DataTable({
     [enqueueSearchParamUpdates, pageSize]
   );
 
-  const pageSizeOptions = [10, 25, 50, 100];
+  const pageSizeOptions = [10, 20, 25, 50, 100];
 
   return (
     <div className="space-y-6 pb-20 w-full">
@@ -697,8 +650,7 @@ export function DataTable({
         </p>
       )}
 
-      {!isDesktopViewport && (
-        <div className="space-y-3">
+      <div className="space-y-3 md:hidden">
           {table.getRowModel().rows.length === 0 ? (
             <div className="surface-card rounded-lg p-6 text-center text-xs font-mono uppercase tracking-[0.14em] text-muted-foreground">
               No systems match current filters
@@ -711,7 +663,7 @@ export function DataTable({
                 <div key={row.id} className="surface-card rounded-lg p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <Link href={`/model/${model.id}`} className="font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-primary">
+                      <Link href={researchPath(model.id)} className="font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-primary">
                         {model.name}
                       </Link>
                       <p className="mt-1 text-xs font-mono tracking-wide text-muted-foreground">
@@ -733,6 +685,7 @@ export function DataTable({
                     </button>
                   </div>
 
+                  {activeCategory && <p className="mt-2 text-sm">{metricsByModel.get(model.id)?.categoryAverages[activeCategory]}% · {metricsByModel.get(model.id)?.categoryCounts[activeCategory]} tests</p>}
                   <div className="mt-4 grid grid-cols-2 gap-2">
                     {mobileHighlightIds.map((benchmarkId) => {
                       const benchmark = benchmarkById.get(benchmarkId);
@@ -758,10 +711,8 @@ export function DataTable({
             })
           )}
         </div>
-      )}
-      
       {/* Maximized Overlay with Animations */}
-      {isDesktopViewport && (isMaximized || isAnimatingOut) && (
+      {(isMaximized || isAnimatingOut) && (
         <div 
           className={cn(
             "fixed inset-0 z-[9999] bg-background flex flex-col",
@@ -1022,8 +973,7 @@ export function DataTable({
       )}
 
       {/* Normal Table Container - Hidden when maximized */}
-      {isDesktopViewport && (
-        <div className={cn(
+      <div className={cn(
           "relative hidden max-h-[70vh] overflow-auto rounded-2xl border border-border bg-card md:block shadow-sm",
           (isMaximized || isAnimatingOut) && "md:hidden"
         )}>
@@ -1109,11 +1059,9 @@ export function DataTable({
           </TableBody>
         </Table>
         </div>
-      )}
 
       {/* Normal Pagination - Hidden when maximized */}
-      {isDesktopViewport && (
-        <div className={cn(
+      <div className={cn(
           "flex flex-wrap items-center justify-between gap-4 px-2 py-2",
           (isMaximized || isAnimatingOut) && "md:hidden"
         )}>
@@ -1171,7 +1119,6 @@ export function DataTable({
           </Button>
         </div>
         </div>
-      )}
 
       {compareIds.length > 0 && (
         <div className="fixed bottom-4 inset-x-4 z-50 md:hidden">

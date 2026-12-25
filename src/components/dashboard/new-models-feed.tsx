@@ -1,3 +1,4 @@
+import { researchPath } from "@/lib/model-links";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { getProviderTheme } from "@/lib/provider-identity";
@@ -53,7 +54,7 @@ export function NewModelsFeed({ models, days = 30, minCount = 4 }: NewModelsFeed
           return (
             <Link
               key={model.id}
-              href={`/model/${model.id}`}
+              href={researchPath(model.id)}
               className="group surface-card rounded-xl border border-border/40 p-4 transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
             >
               <div className="space-y-2">

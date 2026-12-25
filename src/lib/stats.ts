@@ -1,4 +1,4 @@
-import { Model, Benchmark } from "@/types";
+import type { Model, Benchmark } from "@/types";
 
 /**
  * Normalizes a raw score to a 0-100 scale based on the benchmark's max score and specific scaling rules.
@@ -54,23 +54,44 @@ export function calculateCoverage(model: Model, benchmarks: Benchmark[]): number
   return Number(((definedScores / benchmarks.length) * 100).toFixed(1));
 }
 
-export function calculateCategoryScore(model: Model, benchmarks: Benchmark[], category: Benchmark["category"]): number | null {
-  const categoryBenchmarks = benchmarks.filter((benchmark) => benchmark.category === category);
-  if (categoryBenchmarks.length === 0) return null;
+export const minCategoryScores = 3;
 
+export function measured(model: Model, id: string) {
+  const entry = model.scores[id];
+  return entry?.verificationLevel === "estimated" || entry?.inheritedFrom ? null : entry?.score ?? null;
+}
+
+export function categoryResult(model: Model, scoped: Benchmark[]) {
   let total = 0;
   let count = 0;
+  for (const benchmark of scoped) {
+    const score = measured(model, benchmark.id);
+    if (score === null) continue;
+    total += normalizeScore(score, benchmark);
+    count++;
+  }
+  return { model, count, average: count < minCategoryScores ? null : Number((total / count).toFixed(1)) };
+}
 
-  categoryBenchmarks.forEach((benchmark) => {
-    const scoreData = model.scores[benchmark.id];
-    if (scoreData && scoreData.score !== null) {
-      total += normalizeScore(scoreData.score, benchmark);
-      count++;
-    }
+export function calculateCategoryScore(model: Model, benchmarks: Benchmark[], category: Benchmark["category"]) {
+  return categoryResult(model, benchmarks.filter(b => b.category === category)).average;
+}
+
+export function categoryStandings(models: Model[], scoped: Benchmark[]) {
+  const results = models.filter(m => m.tier !== "discovered").map(model => categoryResult(model, scoped));
+  const qualified = results.filter(r => r.average !== null)
+    .sort((a,b) => b.average! - a.average! || a.model.name.localeCompare(b.model.name));
+  const insufficient = results.filter(r => r.count > 0 && r.average === null)
+    .sort((a,b) => a.model.name.localeCompare(b.model.name));
+  const ranked = qualified.length >= 2 ? qualified : [];
+  const leaders = ranked.length ? [] : scoped.flatMap(benchmark => {
+    const rows = results.flatMap(({model}) => {
+      const score = measured(model, benchmark.id);
+      return score === null ? [] : [{ model, score }];
+    }).sort((a,b) => benchmark.higherIsBetter ? b.score - a.score : a.score - b.score);
+    return rows.filter(row => row.score === rows[0].score).map(row => ({ ...row, benchmark }));
   });
-
-  if (count === 0) return null;
-  return Number((total / count).toFixed(1));
+  return { ranked, insufficient, leaders };
 }
 
 /**

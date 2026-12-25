@@ -18,7 +18,7 @@ const exported = readdirSync("dist", { recursive: true }).filter(
   (name) =>
     name.endsWith(".html") && !["index.html", "partners.html", "404.html", "_not-found.html"].includes(name),
 );
-assert.deepEqual(paths.sort(), ["/", ...exported.map((name) => "/" + name.slice(0, -5))].sort());
+
 const pricingPaths = new Set(expected);
 const models = loadExportedArray("src/data/models.ts", "models");
 const scores = new Map();
@@ -37,6 +37,29 @@ for (const provider of Object.keys(providers)) {
 }
 
 const readPage = (path) => readFileSync("dist" + (path === "/" ? "/index" : path) + ".html", "utf8");
+const aliases = JSON.parse(readFileSync("src/data/model-links.json", "utf8"));
+const destinations = new Map(rates.map((rate) => [rate.provider + "/" + rate.id, modelPath(rate)]));
+const target = (id) => destinations.get(aliases[id]) ?? "/model/" + id;
+const indexable = ["/"];
+for (const name of exported) {
+  const path = "/" + name.slice(0, -5);
+  if (path.startsWith("/benchmark/") && (scores.get(path.split("/")[2])?.size ?? 0) < 3) {
+    assert.match(readPage(path), /name="robots" content="noindex, follow"/, path);
+  } else indexable.push(path);
+}
+assert.deepEqual(paths.sort(), indexable.sort());
+for (const model of models.filter((m) => m.tier !== "discovered")) {
+  const path = target(model.id);
+  assert.ok(paths.includes(path), path);
+  if (path.startsWith("/models/")) {
+    assert.ok(!paths.includes("/model/" + model.id));
+    const page = readPage(path);
+    for (const [id, entry] of Object.entries(model.scores)) {
+      if (entry.score != null) assert.ok(page.includes('href="/benchmark/' + id + '"'), path + " " + id);
+    }
+  }
+}
+assert.match(readPage("/best-coding-model-under-100"), /priced models fit/);
 const pages = new Map();
 for (const path of paths) {
   const html = readPage(path);
@@ -48,7 +71,20 @@ for (const path of paths) {
     pages.set(path, html);
   }
   if (path === "/leaderboard" || path.startsWith("/leaderboard/")) {
-    assert.match(html, /data-ranking-preview/, path);
+    if (path === "/leaderboard") assert.match(html, /<tbody/);
+    else {
+      const api = JSON.parse(readFileSync("dist/api/v1/leaderboards/" + path.split("/")[2], "utf8"));
+      if (!api.leaderboard.length) assert.match(html, /Leaders by benchmark/, path);
+      else {
+        const table = html.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/)?.[1];
+        assert.ok(table, path);
+        assert.ok(api.leaderboard.length >= 2 && api.leaderboard.every((row) => row.scoreCount >= 3), path);
+        for (const row of api.leaderboard.slice(0, 20))
+          assert.ok(table.includes('href="' + target(row.modelId) + '"'), path + " " + row.modelId);
+        for (const row of api.insufficient)
+          assert.ok(!table.includes('href="' + target(row.modelId) + '"'), path + " " + row.modelId);
+      }
+    }
   }
   if (path.startsWith("/benchmark/")) {
     const entries = scores.get(path.slice("/benchmark/".length)) ?? new Map();
@@ -56,7 +92,7 @@ for (const path of paths) {
     assert.equal(rows.length, entries.size, path);
     for (const [, id, row] of rows) {
       assert.ok(
-        row.includes('href="/model/' + id + '"') && row.includes(">" + entries.get(id) + "<"),
+        row.includes('href="' + target(id) + '"') && row.includes(">" + entries.get(id) + "<"),
         path + " " + id,
       );
     }

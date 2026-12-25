@@ -106,7 +106,7 @@ export function parseLeaderboardQueryParams(
 
   const sortDir: LeaderboardSortDirection = requestedDir === "asc" ? "asc" : "desc";
   const page = parseIntParam(readParam(searchParams, "page"), 1, 1, 10_000);
-  const pageSize = parseIntParam(readParam(searchParams, "pageSize"), 10, 5, 100);
+  const pageSize = parseIntParam(readParam(searchParams, "pageSize"), 20, 5, 100);
   
   const license: LicenseFilter = 
     requestedLicense === "open" || requestedLicense === "proprietary" 
@@ -288,13 +288,7 @@ function matchesDomain(model: Model, domain: CapabilityDomain | null): boolean {
 
 function matchesCategory(model: Model, category: BenchmarkCategory | null, benchmarks: Benchmark[]): boolean {
   if (!category) return true;
-  const categoryBenchmarkIds = benchmarks
-    .filter((b) => b.category === category)
-    .map((b) => b.id);
-  return categoryBenchmarkIds.some((id) => {
-    const score = model.scores[id]?.score;
-    return score !== null && score !== undefined;
-  });
+  return calculateCategoryScore(model, benchmarks, category) !== null;
 }
 
 function getScopedBenchmarkIds(

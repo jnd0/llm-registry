@@ -195,15 +195,6 @@ export function pricingCsv(rows: CostRow[], input: string, output: string, check
     .join("\r\n");
 }
 
-// Only bridge the two snapshots when the deployment, display name and catalog ID agree.
-export function matchesBenchmark(rate: Rate, model: { id: string; name: string; provider: string }) {
-  return (
-    (providers[rate.provider].name === model.provider || (rate.provider === "google" && model.provider === "Google DeepMind")) &&
-    rate.name === model.name &&
-    rate.id.replaceAll(".", "-") === model.id
-  );
-}
-
 export function modelPath(rate: Rate) {
   return "/models/" + rateKey(rate).split("/").map(encodeURIComponent).join("/");
 }
