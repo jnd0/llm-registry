@@ -91,14 +91,14 @@ export const reports: Report[] = [
 
   // Coding.
   {
-    ...opus56, benchmark: "frontiercode-2", notes: "Best effort level for each model.",
+    ...opus56, benchmark: "frontiercode-2", independent: true, notes: "Run by Cognition, listed in Anthropic's card. Best effort level for each model.",
     scores: { "claude-opus-5-6": 57.6, "claude-sonnet-5-6": 52.1, "claude-opus-5-5": 47.3, "claude-sonnet-5-5": 42.2, "claude-fable-5-2": 50.2 },
   },
   {
-    ...opus56, benchmark: "frontiercode-2", notes: inAnthropic,
+    ...opus56, benchmark: "frontiercode-2", independent: true, notes: "Run by Cognition, listed in Anthropic's card. Best effort level for each model.",
     scores: { "gpt-6-3-astra": 44.1, "gpt-6-2-sol": 43.8, "gemini-helium": 37 },
   },
-  { ...neon, benchmark: "frontiercode-2", independent: true, notes: "Official leaderboard result at high effort, listed in Google's model card.", scores: { "gemini-4-neon": 46.2 } },
+  { ...neon, benchmark: "frontiercode-2", independent: true, notes: "Run by Cognition at high effort, listed in Google's model card.", scores: { "gemini-4-neon": 46.2 } },
   { ...fable52, benchmark: "deepswe", notes: "Anthropic evaluation, five trials.", scores: { "claude-fable-5-2": 74.3 } },
   { ...opus55, benchmark: "deepswe", notes: "Anthropic evaluation, five trials.", scores: { "claude-opus-5-5": 74.2 } },
   { ...sonnet55, benchmark: "deepswe", notes: "Anthropic evaluation, five trials.", scores: { "claude-sonnet-5-5": 71 } },

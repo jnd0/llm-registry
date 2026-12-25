@@ -44,6 +44,8 @@ test("boards from one evaluator do not mix in other runs", () => {
     ["hle-diamond", "Run by Artificial Analysis"],
     ["healthbench-professional", "Run by Artificial Analysis"],
     ["automationbench-1-5", "Run by Zapier"],
+    ["frontiercode-2", "Run by Cognition"],
+    ["harvey-lab-2", "Harvey rating"],
   ]) {
     const rows = reports.filter((r) => r.benchmark === benchmark);
     assert.ok(rows.length && rows.every((r) => r.independent && r.notes.startsWith(evaluator)), benchmark);
