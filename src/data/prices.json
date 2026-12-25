@@ -1,6 +1,6 @@
 {
   "source": "https://models.dev/api.json",
-  "checked": "2026-12-12",
+  "checked": "2026-12-25",
   "rates": [
     {
       "id": "claude-fable-5",
@@ -124,6 +124,17 @@
       "tools": true
     },
     {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "input": 4,
+      "output": 20,
+      "context": 1000000,
+      "provider": "anthropic",
+      "open": false,
+      "vision": true,
+      "tools": true
+    },
+    {
       "id": "claude-sonnet-4-6",
       "name": "Claude Sonnet 4.6",
       "input": 3,
@@ -157,8 +168,19 @@
       "tools": true
     },
     {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "input": 2,
+      "output": 10,
+      "context": 1000000,
+      "provider": "anthropic",
+      "open": false,
+      "vision": true,
+      "tools": true
+    },
+    {
       "id": "deepseek-flash",
-      "name": "DeepSeek V4.1 Flash 1017",
+      "name": "DeepSeek V4.1 Flash 1214",
       "input": 0.15,
       "output": 0.6,
       "context": 1048576,
@@ -201,6 +223,17 @@
       "tools": true
     },
     {
+      "id": "gemini-3.1-flash-lite",
+      "name": "Gemini 3.1 Flash Lite",
+      "input": 0.25,
+      "output": 1.5,
+      "context": 1048576,
+      "provider": "google",
+      "open": false,
+      "vision": true,
+      "tools": true
+    },
+    {
       "id": "gemini-3.1-pro-preview",
       "name": "Gemini 3.1 Pro Preview",
       "input": 2,
@@ -236,8 +269,8 @@
     {
       "id": "gemini-3.6-flash",
       "name": "Gemini 3.6 Flash",
-      "input": 0.75,
-      "output": 3.75,
+      "input": 1.5,
+      "output": 7.5,
       "context": 1048576,
       "provider": "google",
       "open": false,
@@ -247,8 +280,8 @@
     {
       "id": "gemini-3.8-flash",
       "name": "Gemini 3.8 Flash",
-      "input": 0.75,
-      "output": 3.75,
+      "input": 1.5,
+      "output": 7.5,
       "context": 1048576,
       "provider": "google",
       "open": false,
@@ -291,8 +324,8 @@
     {
       "id": "gemini-flash-latest",
       "name": "Gemini Flash Latest",
-      "input": 0.75,
-      "output": 3.75,
+      "input": 1.5,
+      "output": 7.5,
       "context": 1048576,
       "provider": "google",
       "open": false,
@@ -304,6 +337,17 @@
       "name": "Gemini Flash-Lite Latest",
       "input": 0.3,
       "output": 2.5,
+      "context": 1048576,
+      "provider": "google",
+      "open": false,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "input": 1.5,
+      "output": 7.5,
       "context": 1048576,
       "provider": "google",
       "open": false,
@@ -465,6 +509,28 @@
       "tools": true
     },
     {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "input": 0.21,
+      "output": 0.6,
+      "context": 1048576,
+      "provider": "mistral",
+      "open": true,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "input": 0.105,
+      "output": 0.3,
+      "context": 1048576,
+      "provider": "mistral",
+      "open": true,
+      "vision": true,
+      "tools": true
+    },
+    {
       "id": "mistral-large-4",
       "name": "Mistral Large 4",
       "input": 0.7,
@@ -559,7 +625,7 @@
       "output": 4.4,
       "context": 1048576,
       "provider": "mistral",
-      "open": false,
+      "open": true,
       "vision": true,
       "tools": true
     },
