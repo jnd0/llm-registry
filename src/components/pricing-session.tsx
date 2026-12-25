@@ -7,7 +7,7 @@ import { maxModels, monthlyCost, rateKey, readComparison, validVolume, type Rate
 
 const examples = [
   "openai/gpt-6.3-astra",
-  "anthropic/claude-opus-5-5",
+  "anthropic/claude-opus-5-6",
   "google/gemini-4-neon",
   "xai/grok-4.7",
   "deepseek/deepseek-v4-pro",
