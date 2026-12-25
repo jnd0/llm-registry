@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency: calculator-prices
 jobs:
@@ -29,6 +30,7 @@ jobs:
         run: node scripts/verify-pricing-pages.mjs
       # This repository disallows PR creation by GITHUB_TOKEN.
       - name: Publish validated data for review
+        id: publish
         if: github.ref_name == github.event.repository.default_branch
         env:
           BASE: ${{ github.event.repository.default_branch }}
@@ -51,6 +53,13 @@ jobs:
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$branch?expand=1"
           echo "### [Review prices and open a pull request]($url)" >> "$GITHUB_STEP_SUMMARY"
           echo "::notice::Validated price changes are ready for review at $url"
+          echo "published=true" >> "$GITHUB_OUTPUT"
+      - name: Notify maintainers of pending prices
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: node scripts/price-issue.mjs
       - name: Save review files
         if: always() && hashFiles('src/data/price-history.json') != ''
         uses: actions/upload-artifact@v4
