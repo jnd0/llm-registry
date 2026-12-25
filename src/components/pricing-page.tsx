@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Gift } from "lucide-react";
 import prices from "@/data/prices.json";
 import { RegistryWave } from "./registry-wave";
+import { guidePath, useCases } from "@/lib/use-cases";
 
 export function PricingPage({ provider }: { provider?: string }) {
   const company = provider ? providers[provider] : null;
@@ -49,6 +50,23 @@ export function PricingPage({ provider }: { provider?: string }) {
         <div className="mt-2.5">
           <RateSource flash={!provider || provider === "google"} />
         </div>
+        {!company && (
+          <nav aria-label="Best models by use case" className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+            <Link href="/best-for" className="mr-1 font-medium hover:text-primary">
+              Find the best model for
+            </Link>
+            {useCases.map((useCase) => (
+              <Link
+                key={useCase.slug}
+                href={guidePath(useCase.slug)}
+                prefetch={false}
+                className="rounded-lg border bg-card px-2.5 py-1.5 hover:border-primary hover:text-primary"
+              >
+                {useCase.name}
+              </Link>
+            ))}
+          </nav>
+        )}
       </header>
       <CostExplorer
         key={provider ?? "all"}

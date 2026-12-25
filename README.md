@@ -10,20 +10,28 @@ Estimate monthly API bills and compare language model prices, features and limit
 - Monthly USD estimates multiply input and output millions by their separate base rates. No cached rates, tier adjustments, media, tools or taxes. Positive rates only. Model keys include the provider to avoid mixing deployments. Provider marks are from Iconify Logos and belong to their owners.
 - The homepage counts models using the canonical ID from models.dev. Listings without a canonical ID are counted separately. Each API retains its own price, limits and share link. Where several listings share a canonical ID, a model page shows prices for the same workload across hosts and service tiers.
 
+## Best model by use case
+
+- `/best-for` compares picks for frontend, coding agents, everyday work, business agents, legal, biotech, healthcare, finance, long documents and writing. Each guide recalculates its picks for the visitor's volume and budget. Model pages show where a model is a pick.
+- Ratings come from [Arena's open dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (CC BY 4.0, attribution required). Run `npm run sync:arena` to refresh `src/data/arena.json`. The daily price workflow also runs it, and proposes an update when a pick changes or the snapshot is a week old.
+- `src/lib/picks.ts` holds the ranking rules and `src/lib/use-cases.ts` the copy. Keep commercial input out of both.
+- `src/data/arena-models.json` links an Arena model name, without its effort level, to one price. Add a link only after checking the version and provider, and prefer a dated deployment over a rolling alias. Use `null` for a model its provider has retired, even if a price is still listed elsewhere. The sync lists models that have none if they rate highly or their name matches a listed price.
+- The Vals results under "A second opinion" are dated and maintained by hand. Vals does not publish reuse terms, so link to its pages and do not copy its tables.
+
 ## Following releases
 
 - The homepage highlights recent releases from four different providers. **View all** sorts the directory by release date. Subscribe at [releases.xml](https://llm-registry.com/releases.xml) for the latest 50 distinct dated releases. A partial date is treated as unknown.
 - The price workflow checks models.dev daily at 02:17 UTC after it reaches the default branch. It checks the providers in `src/lib/pricing.ts`, with Alibaba Cloud limited to Qwen. Only non-deprecated text APIs with positive input and output prices are eligible.
 - Changes produce a summary of additions, removals, price changes and other updates. A single review branch is updated. Unchanged data only needs a date refresh after seven days. To force a check locally, run `npm run sync:prices`.
-- The workflow pushes validated changes to the bot-owned `chore/price-snapshot` branch and opens a GitHub issue with the diff summary and a PR link for material changes. Date-only updates skip the issue. Changed proposals update that issue and add a notification comment. Close it once published. The repository disallows Actions from opening PRs. Review and merge to publish. Never edit the bot branch directly. Rate changes retain earlier observations for the same deployment in `src/data/price-history.json`.
-- A separate health workflow checks after refresh runs, on pushes to main and daily at 09:43 UTC. It opens one issue for failed runs, a missing successful schedule for 48 hours or a snapshot at least 14 days old, and closes it on recovery. Both schedules rely on GitHub Actions. An independent monitor can run `node scripts/price-health.mjs` outside Actions without a token on this public repository. It exits nonzero on problems and never writes to GitHub without `--notify`.
+- The workflow pushes validated changes to the bot-owned `chore/price-snapshot` branch and opens a GitHub issue with the diff summary and a PR link for material price changes or a changed use-case pick. Date-only and rating-only updates skip the issue. Changed proposals update that issue and add a notification comment. Close it once published. The repository disallows Actions from opening PRs. Review and merge to publish. Never edit the bot branch directly. Rate changes retain earlier observations for the same deployment in `src/data/price-history.json`.
+- A separate health workflow checks after refresh runs, on pushes to main and daily at 09:43 UTC. It opens one issue for failed runs, a missing successful schedule for 48 hours or a price or Arena snapshot at least 14 days old, and closes it on recovery. Both schedules rely on GitHub Actions. An independent monitor can run `node scripts/price-health.mjs` outside Actions without a token on this public repository. It exits nonzero on problems and never writes to GitHub without `--notify`.
 - Google lists introductory pricing through December 31 for [Gemini Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash). The calculator uses the January 2027 standard rates already supplied by models.dev and labels the transition.
 
 ## Deployment and actions
 
 Cloudflare Pages routes the production pages.dev and www aliases to the apex with permanent redirects. Attach www to Pages and point its proxied CNAME at llm-registry.pages.dev. Previews keep their own origin.
 
-Sponsorship enquiries are paused. No campaign runs by default. Calculator shares, benchmark shares, CSV downloads and optional sponsor clicks send a fixed event name to the same origin. The Analytics Engine dataset stores the action and a count, without URLs, selections or identifiers. Events measure interactions, not unique visitors. To review totals for the last week, query the Workers Analytics Engine SQL API.
+Sponsorship enquiries are paused. No campaign runs by default. To sell one labelled placement per use-case guide, set `USE_CASE_SPONSORS` at build time, for example `{"legal":{"name":"Brand","url":"https://example.org"}}`. An unknown guide or a non-HTTPS link fails the build. Calculator shares, benchmark shares, CSV downloads and optional sponsor clicks send a fixed event name to the same origin. The Analytics Engine dataset stores the action and a count, without URLs, selections or identifiers. Events measure interactions, not unique visitors. To review totals for the last week, query the Workers Analytics Engine SQL API.
 
 ```sql
 SELECT blob1 AS action, SUM(_sample_interval * double1) AS events
@@ -136,6 +144,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 ## Data Attribution
 
 - [Artificial Analysis](https://artificialanalysis.ai/) — Imported score overrides with explicit attribution
+- [Arena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) — Use-case ratings and agent task costs (CC BY 4.0)
 - [models.dev](https://models.dev) — Model metadata (MIT License)
 - Provider-reported scores and third-party evaluation results
 

@@ -4,6 +4,7 @@ import { gzipSync } from "node:zlib";
 import { loadExportedArray } from "./load-ts-data.cjs";
 import { readFileSync, readdirSync } from "node:fs";
 import { hasMeasuredResult } from "../src/lib/stats.ts";
+import { useCases } from "../src/lib/use-cases.ts";
 import { formatRate, modelPath, money, providers, newestReleases, sameModel } from "../src/lib/pricing.ts";
 
 const { rates, checked } = JSON.parse(readFileSync("src/data/prices.json", "utf8"));
@@ -143,6 +144,22 @@ console.log(
   new Set(expectedLeaders.map((r) => r.benchmarkId)).size,
   "competitions",
 );
+for (const { slug, name } of useCases) {
+  const path = "/best-for/" + slug;
+  const page = readPage(path);
+  assert.ok(readPage("/best-for").includes('href="' + path + '"') && readPage("/").includes('href="' + path + '"'), path);
+  const picks = [...page.matchAll(/<li[^>]*data-pick="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+  const labels = picks.flatMap(([, kinds]) => kinds.split(" "));
+  assert.equal(new Set(labels).size, labels.length, path);
+  assert.ok(labels.includes("top") && labels.includes("value"), path);
+  for (const [, , pick] of picks) {
+    const model = pick.match(/href="(\/models\/[^"]+)"/)?.[1];
+    // Each pick must be named as one on the model's own page.
+    assert.ok(model && readPage(model).includes('href="' + path + '"'), path + " " + model + " " + name);
+  }
+  assert.ok(page.includes("creativecommons.org/licenses/by/4.0"), path + " needs the Arena licence");
+  if (!process.env.USE_CASE_SPONSORS) assert.doesNotMatch(page, /Sponsored by/, path);
+}
 const pages = new Map();
 for (const path of paths) {
   const html = readPage(path);

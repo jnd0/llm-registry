@@ -1,0 +1,6619 @@
+{
+ "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "checked": "2026-12-25",
+ "boards": {
+  "webdev": {
+   "url": "https://arena.ai/leaderboard/code/webdev",
+   "published": "2026-12-23",
+   "agent": false,
+   "rows": [
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1938.4,
+     "lower": 1920.2,
+     "upper": 1956.6,
+     "votes": 2226
+    },
+    {
+     "model": "Claude Opus 5.6 (High)",
+     "rating": 1852.9,
+     "lower": 1832.2,
+     "upper": 1873.6,
+     "votes": 1374
+    },
+    {
+     "model": "Claude Opus 5.5 (Max)",
+     "rating": 1819.5,
+     "lower": 1810.1,
+     "upper": 1828.9,
+     "votes": 6724
+    },
+    {
+     "model": "Claude Fable 5.2 (xHigh)",
+     "rating": 1815.1,
+     "lower": 1803.3,
+     "upper": 1826.9,
+     "votes": 3696
+    },
+    {
+     "model": "Kimi K3.2 Flash (Max)",
+     "rating": 1779.8,
+     "lower": 1761.1,
+     "upper": 1798.5,
+     "votes": 1421
+    },
+    {
+     "model": "GPT-6.2 Astra (Max)",
+     "rating": 1779.4,
+     "lower": 1768.9,
+     "upper": 1789.9,
+     "votes": 4516
+    },
+    {
+     "model": "Claude Sonnet 5.5 (xHigh)",
+     "rating": 1770.9,
+     "lower": 1762.8,
+     "upper": 1779.1,
+     "votes": 8872
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1765.9,
+     "lower": 1758.5,
+     "upper": 1773.4,
+     "votes": 11357
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1761.7,
+     "lower": 1752.2,
+     "upper": 1771.2,
+     "votes": 5166
+    },
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1758.4,
+     "lower": 1748.8,
+     "upper": 1768,
+     "votes": 5538
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1755.9,
+     "lower": 1742.1,
+     "upper": 1769.7,
+     "votes": 3114
+    },
+    {
+     "model": "GPT-6.2 Sol (Max)",
+     "rating": 1755.6,
+     "lower": 1745.3,
+     "upper": 1766,
+     "votes": 4559
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1750.1,
+     "lower": 1741.9,
+     "upper": 1758.2,
+     "votes": 8429
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1742.3,
+     "lower": 1735.3,
+     "upper": 1749.3,
+     "votes": 12397
+    },
+    {
+     "model": "MAI-Code-2.1",
+     "rating": 1741.6,
+     "lower": 1722.1,
+     "upper": 1761.1,
+     "votes": 1089
+    },
+    {
+     "model": "Qwen4-Max (xHigh)",
+     "rating": 1735.9,
+     "lower": 1724.3,
+     "upper": 1747.4,
+     "votes": 3251
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1731.7,
+     "lower": 1719.8,
+     "upper": 1743.5,
+     "votes": 3070
+    },
+    {
+     "model": "Muse Wonder Full (Max)",
+     "rating": 1722.2,
+     "lower": 1707.7,
+     "upper": 1736.7,
+     "votes": 2021
+    },
+    {
+     "model": "Claude Sonnet 5.5 (High)",
+     "rating": 1710,
+     "lower": 1702.7,
+     "upper": 1717.2,
+     "votes": 10997
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+     "rating": 1700.8,
+     "lower": 1690.5,
+     "upper": 1711.2,
+     "votes": 5538
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1696.7,
+     "lower": 1687,
+     "upper": 1706.4,
+     "votes": 4712
+    },
+    {
+     "model": "GPT-6.1 Terra (Max)",
+     "rating": 1693.9,
+     "lower": 1685.7,
+     "upper": 1702.1,
+     "votes": 7547
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1691.9,
+     "lower": 1685.8,
+     "upper": 1698,
+     "votes": 19297
+    },
+    {
+     "model": "GLM-5.4 (Max)",
+     "rating": 1691.7,
+     "lower": 1681.4,
+     "upper": 1702,
+     "votes": 3872
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1684.1,
+     "lower": 1676.2,
+     "upper": 1692.1,
+     "votes": 7960
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1681.6,
+     "lower": 1673.6,
+     "upper": 1689.5,
+     "votes": 8149
+    },
+    {
+     "model": "GPT-6 Sol (Max)",
+     "rating": 1673.8,
+     "lower": 1666.6,
+     "upper": 1680.9,
+     "votes": 10368
+    },
+    {
+     "model": "Seed-2.2-turbo",
+     "rating": 1671.2,
+     "lower": 1656.9,
+     "upper": 1685.5,
+     "votes": 1905
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1670.7,
+     "lower": 1658.5,
+     "upper": 1682.8,
+     "votes": 3334
+    },
+    {
+     "model": "Qwen3.8-Max (0902)",
+     "rating": 1667.3,
+     "lower": 1662.2,
+     "upper": 1672.3,
+     "votes": 35485
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1659.4,
+     "lower": 1654.1,
+     "upper": 1664.8,
+     "votes": 25287
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+     "rating": 1656.9,
+     "lower": 1651.3,
+     "upper": 1662.4,
+     "votes": 25621
+    },
+    {
+     "model": "Mistral 5 Flash (max)",
+     "rating": 1656.7,
+     "lower": 1642.5,
+     "upper": 1670.9,
+     "votes": 2290
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1656.7,
+     "lower": 1651.4,
+     "upper": 1661.9,
+     "votes": 26490
+    },
+    {
+     "model": "Muse Ember 1.1 (Max)",
+     "rating": 1652.5,
+     "lower": 1641.3,
+     "upper": 1663.6,
+     "votes": 3378
+    },
+    {
+     "model": "Hy4",
+     "rating": 1651.9,
+     "lower": 1643.3,
+     "upper": 1660.5,
+     "votes": 6232
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1650.9,
+     "lower": 1644.7,
+     "upper": 1657.1,
+     "votes": 15806
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1644.1,
+     "lower": 1636.6,
+     "upper": 1651.7,
+     "votes": 9007
+    },
+    {
+     "model": "Grok 4.7 (xHigh)",
+     "rating": 1640.7,
+     "lower": 1633.8,
+     "upper": 1647.7,
+     "votes": 11396
+    },
+    {
+     "model": "Inkling 2 Small",
+     "rating": 1638.7,
+     "lower": 1621.1,
+     "upper": 1656.2,
+     "votes": 1224
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1635.7,
+     "lower": 1628.8,
+     "upper": 1642.5,
+     "votes": 11915
+    },
+    {
+     "model": "Hy4 preview",
+     "rating": 1631,
+     "lower": 1621.2,
+     "upper": 1640.8,
+     "votes": 4527
+    },
+    {
+     "model": "Qwen3.8-Flash-Next",
+     "rating": 1627.6,
+     "lower": 1621.2,
+     "upper": 1634,
+     "votes": 14337
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1625.4,
+     "lower": 1619.4,
+     "upper": 1631.4,
+     "votes": 16693
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1624.6,
+     "lower": 1618,
+     "upper": 1631.2,
+     "votes": 13389
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1620,
+     "lower": 1613.8,
+     "upper": 1626.1,
+     "votes": 16099
+    },
+    {
+     "model": "Grok 4.6 (High)",
+     "rating": 1618.8,
+     "lower": 1611.8,
+     "upper": 1625.7,
+     "votes": 11965
+    },
+    {
+     "model": "Ernie 5.5 Flash Preview",
+     "rating": 1617,
+     "lower": 1600,
+     "upper": 1633.9,
+     "votes": 1345
+    },
+    {
+     "model": "Muse Spark 1.3 (xHigh)",
+     "rating": 1616.9,
+     "lower": 1610.6,
+     "upper": 1623.1,
+     "votes": 15193
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh, Codex Harness)",
+     "rating": 1615.4,
+     "lower": 1609.7,
+     "upper": 1621.1,
+     "votes": 18619
+    },
+    {
+     "model": "Ergo",
+     "rating": 1614.1,
+     "lower": 1601.6,
+     "upper": 1626.5,
+     "votes": 2549
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1612.3,
+     "lower": 1606.6,
+     "upper": 1618,
+     "votes": 27635
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1608.1,
+     "lower": 1602.2,
+     "upper": 1614,
+     "votes": 17701
+    },
+    {
+     "model": "Mistral 5 Nano (max)",
+     "rating": 1607.1,
+     "lower": 1592.9,
+     "upper": 1621.2,
+     "votes": 2320
+    },
+    {
+     "model": "U2 Flash",
+     "rating": 1603.6,
+     "lower": 1587.1,
+     "upper": 1620.1,
+     "votes": 1475
+    },
+    {
+     "model": "Claude Haiku 5.5 (High)",
+     "rating": 1594.8,
+     "lower": 1588.3,
+     "upper": 1601.3,
+     "votes": 13828
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1590.5,
+     "lower": 1584.8,
+     "upper": 1596.3,
+     "votes": 23192
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1589.5,
+     "lower": 1583,
+     "upper": 1595.9,
+     "votes": 14328
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1585.2,
+     "lower": 1579.2,
+     "upper": 1591.2,
+     "votes": 17487
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1584,
+     "lower": 1578.2,
+     "upper": 1589.7,
+     "votes": 20570
+    },
+    {
+     "model": "DeepSeek-V4-Flash (High)",
+     "rating": 1582,
+     "lower": 1572.6,
+     "upper": 1591.4,
+     "votes": 4775
+    },
+    {
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "rating": 1581.7,
+     "lower": 1572.1,
+     "upper": 1591.2,
+     "votes": 4570
+    },
+    {
+     "model": "MiniMax-M3.1-Flash",
+     "rating": 1581.6,
+     "lower": 1573.8,
+     "upper": 1589.4,
+     "votes": 8233
+    },
+    {
+     "model": "Step 5 Preview (High)",
+     "rating": 1581.3,
+     "lower": 1573.9,
+     "upper": 1588.6,
+     "votes": 9906
+    },
+    {
+     "model": "GPT-6 Luna (Max)",
+     "rating": 1580.7,
+     "lower": 1575.3,
+     "upper": 1586,
+     "votes": 37163
+    },
+    {
+     "model": "Hy4 Flash",
+     "rating": 1577.8,
+     "lower": 1567.3,
+     "upper": 1588.4,
+     "votes": 3986
+    },
+    {
+     "model": "Mistral Large 4",
+     "rating": 1571.5,
+     "lower": 1561.8,
+     "upper": 1581.2,
+     "votes": 5011
+    },
+    {
+     "model": "Qwen4-35B-A3B",
+     "rating": 1563.6,
+     "lower": 1544.6,
+     "upper": 1582.5,
+     "votes": 1056
+    },
+    {
+     "model": "Inkling 2 Mini",
+     "rating": 1559.4,
+     "lower": 1548.4,
+     "upper": 1570.4,
+     "votes": 3626
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1557.5,
+     "lower": 1551.7,
+     "upper": 1563.3,
+     "votes": 17439
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1555.8,
+     "lower": 1550.1,
+     "upper": 1561.4,
+     "votes": 17773
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1555.6,
+     "lower": 1549.8,
+     "upper": 1561.4,
+     "votes": 17806
+    },
+    {
+     "model": "Grok 4.5",
+     "rating": 1552.8,
+     "lower": 1546.1,
+     "upper": 1559.6,
+     "votes": 10662
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1546.5,
+     "lower": 1540.9,
+     "upper": 1552,
+     "votes": 18897
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1541.2,
+     "lower": 1533.5,
+     "upper": 1548.9,
+     "votes": 7734
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1540.1,
+     "lower": 1534.3,
+     "upper": 1545.9,
+     "votes": 16529
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1538.2,
+     "lower": 1530.6,
+     "upper": 1545.8,
+     "votes": 8401
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1536.8,
+     "lower": 1531,
+     "upper": 1542.5,
+     "votes": 16752
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1536.7,
+     "lower": 1531.3,
+     "upper": 1542.1,
+     "votes": 20238
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 1533.5,
+     "lower": 1519.6,
+     "upper": 1547.3,
+     "votes": 2097
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1522.1,
+     "lower": 1516.9,
+     "upper": 1527.4,
+     "votes": 22398
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh, Codex Harness)",
+     "rating": 1520.9,
+     "lower": 1514.8,
+     "upper": 1527,
+     "votes": 15203
+    },
+    {
+     "model": "Muse Spark Open (Max)",
+     "rating": 1520.9,
+     "lower": 1507.9,
+     "upper": 1534,
+     "votes": 2399
+    },
+    {
+     "model": "GPT-5.6 Luna (xHigh, Codex Harness)",
+     "rating": 1519.7,
+     "lower": 1513.2,
+     "upper": 1526.2,
+     "votes": 12042
+    },
+    {
+     "model": "Seed2.1 Pro Preview",
+     "rating": 1517.6,
+     "lower": 1512.3,
+     "upper": 1522.8,
+     "votes": 20380
+    },
+    {
+     "model": "Qwen3.7-Max (20260517)",
+     "rating": 1516.3,
+     "lower": 1508.9,
+     "upper": 1523.7,
+     "votes": 8674
+    },
+    {
+     "model": "GPT-5.5 (xHigh, Codex Harness)",
+     "rating": 1512.4,
+     "lower": 1506.3,
+     "upper": 1518.4,
+     "votes": 15273
+    },
+    {
+     "model": "GLM-5.1",
+     "rating": 1508.8,
+     "lower": 1501.9,
+     "upper": 1515.6,
+     "votes": 10439
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1508.6,
+     "lower": 1501.3,
+     "upper": 1515.9,
+     "votes": 9948
+    },
+    {
+     "model": "Hy3",
+     "rating": 1507.6,
+     "lower": 1500.1,
+     "upper": 1515.1,
+     "votes": 8153
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1499.5,
+     "lower": 1492.2,
+     "upper": 1506.8,
+     "votes": 9063
+    },
+    {
+     "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+     "rating": 1494.2,
+     "lower": 1485.8,
+     "upper": 1502.6,
+     "votes": 10926
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1490.7,
+     "lower": 1484,
+     "upper": 1497.4,
+     "votes": 11791
+    },
+    {
+     "model": "GPT-5.5 (High, Codex Harness)",
+     "rating": 1487.8,
+     "lower": 1481.8,
+     "upper": 1493.8,
+     "votes": 17485
+    },
+    {
+     "model": "Spark-X2.6",
+     "rating": 1486.6,
+     "lower": 1467.4,
+     "upper": 1505.8,
+     "votes": 1161
+    },
+    {
+     "model": "MiniMax-M3",
+     "rating": 1484.2,
+     "lower": 1478.7,
+     "upper": 1489.6,
+     "votes": 20736
+    },
+    {
+     "model": "Qwen3.6-Max-Preview",
+     "rating": 1481.5,
+     "lower": 1468.9,
+     "upper": 1494.1,
+     "votes": 2673
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1479.6,
+     "lower": 1474.3,
+     "upper": 1484.8,
+     "votes": 21784
+    },
+    {
+     "model": "Kimi K2.7 Code",
+     "rating": 1474.9,
+     "lower": 1465.4,
+     "upper": 1484.3,
+     "votes": 4843
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1468.6,
+     "lower": 1461.2,
+     "upper": 1475.9,
+     "votes": 13270
+    }
+   ]
+  },
+  "agent-code": {
+   "url": "https://arena.ai/leaderboard/agent/code",
+   "published": "2026-12-23",
+   "agent": true,
+   "rows": [
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1489.2,
+     "lower": 1453.2,
+     "upper": 1525.2,
+     "votes": 4902,
+     "taskCost": 11.023708
+    },
+    {
+     "model": "Claude Opus 5.6 (High)",
+     "rating": 1440.6,
+     "lower": 1404.4,
+     "upper": 1476.8,
+     "votes": 4661,
+     "taskCost": 2.656836
+    },
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1427,
+     "lower": 1384.9,
+     "upper": 1469,
+     "votes": 2971,
+     "taskCost": 3.949733
+    },
+    {
+     "model": "Claude Opus 5.5 (Max)",
+     "rating": 1421.3,
+     "lower": 1378.9,
+     "upper": 1463.8,
+     "votes": 3624,
+     "taskCost": 7.49032
+    },
+    {
+     "model": "Claude Sonnet 5.6 (Max)",
+     "rating": 1385.3,
+     "lower": 1348.1,
+     "upper": 1422.5,
+     "votes": 3954,
+     "taskCost": 2.855599
+    },
+    {
+     "model": "GPT-6.3 Astra (Medium)",
+     "rating": 1366.5,
+     "lower": 1330.6,
+     "upper": 1402.5,
+     "votes": 1918,
+     "taskCost": 0.787392
+    },
+    {
+     "model": "Claude Sonnet 5.5 (Max)",
+     "rating": 1341.7,
+     "lower": 1280.2,
+     "upper": 1403.1,
+     "votes": 2171,
+     "taskCost": 4.33719
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1333.7,
+     "lower": 1310.7,
+     "upper": 1356.7,
+     "votes": 5469,
+     "taskCost": 2.553897
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1315.6,
+     "lower": 1294.5,
+     "upper": 1336.7,
+     "votes": 7731,
+     "taskCost": 2.362351
+    },
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1303.5,
+     "lower": 1292.1,
+     "upper": 1314.9,
+     "votes": 22077,
+     "taskCost": 2.095647
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1290.1,
+     "lower": 1243.4,
+     "upper": 1336.8,
+     "votes": 3864,
+     "taskCost": 7.939133
+    },
+    {
+     "model": "Claude Sonnet 5.5 (High)",
+     "rating": 1287,
+     "lower": 1248.8,
+     "upper": 1325.3,
+     "votes": 3593,
+     "taskCost": 0.945411
+    },
+    {
+     "model": "GPT-6.2 Astra (Max)",
+     "rating": 1275.3,
+     "lower": 1249.3,
+     "upper": 1301.3,
+     "votes": 4736,
+     "taskCost": 3.600726
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1270.1,
+     "lower": 1227.7,
+     "upper": 1312.5,
+     "votes": 4342,
+     "taskCost": 7.021342
+    },
+    {
+     "model": "GPT-6.2 Sol (Max)",
+     "rating": 1267.2,
+     "lower": 1238.4,
+     "upper": 1295.9,
+     "votes": 4253,
+     "taskCost": 1.058524
+    },
+    {
+     "model": "GPT-6.1 Terra (Max)",
+     "rating": 1261.2,
+     "lower": 1245.6,
+     "upper": 1276.8,
+     "votes": 13073,
+     "taskCost": 0.966683
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1249.4,
+     "lower": 1229.7,
+     "upper": 1269.2,
+     "votes": 9777,
+     "taskCost": 1.202158
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1244.9,
+     "lower": 1223.6,
+     "upper": 1266.2,
+     "votes": 6072,
+     "taskCost": 1.510221
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1242.5,
+     "lower": 1209.2,
+     "upper": 1275.7,
+     "votes": 2464,
+     "taskCost": 1.128894
+    },
+    {
+     "model": "Kimi K3.2 Flash (Max)",
+     "rating": 1236.9,
+     "lower": 1196.8,
+     "upper": 1276.9,
+     "votes": 2049,
+     "taskCost": 0.326656
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1230.9,
+     "lower": 1205.4,
+     "upper": 1256.3,
+     "votes": 7363,
+     "taskCost": 0.661023
+    },
+    {
+     "model": "GPT-6.1 Sol (Medium)",
+     "rating": 1228,
+     "lower": 1211.3,
+     "upper": 1244.7,
+     "votes": 10868,
+     "taskCost": 0.426355
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1220.4,
+     "lower": 1204.8,
+     "upper": 1236.1,
+     "votes": 15381,
+     "taskCost": 1.061458
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1213.9,
+     "lower": 1180.1,
+     "upper": 1247.7,
+     "votes": 6406,
+     "taskCost": 6.268235
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1213.6,
+     "lower": 1184.5,
+     "upper": 1242.6,
+     "votes": 10277,
+     "taskCost": 4.409043
+    },
+    {
+     "model": "GPT-6 Sol (Max)",
+     "rating": 1204.3,
+     "lower": 1172,
+     "upper": 1236.6,
+     "votes": 4112,
+     "taskCost": 2.018344
+    },
+    {
+     "model": "GPT-6.1 Terra (Medium)",
+     "rating": 1191.8,
+     "lower": 1183.4,
+     "upper": 1200.1,
+     "votes": 40273,
+     "taskCost": 0.180911
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+     "rating": 1187.8,
+     "lower": 1164.5,
+     "upper": 1211.2,
+     "votes": 5002,
+     "taskCost": 0.156485
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1186.8,
+     "lower": 1169.6,
+     "upper": 1203.9,
+     "votes": 8229,
+     "taskCost": 1.43119
+    },
+    {
+     "model": "Mistral 5 Flash (max)",
+     "rating": 1182.3,
+     "lower": 1152.8,
+     "upper": 1211.8,
+     "votes": 3146,
+     "taskCost": 0.234538
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1167.9,
+     "lower": 1143.6,
+     "upper": 1192.3,
+     "votes": 9753,
+     "taskCost": 1.926518
+    },
+    {
+     "model": "Qwen4-Max (xHigh)",
+     "rating": 1165.3,
+     "lower": 1143.8,
+     "upper": 1186.9,
+     "votes": 5553,
+     "taskCost": 1.911399
+    },
+    {
+     "model": "Hy4",
+     "rating": 1163.1,
+     "lower": 1148.1,
+     "upper": 1178,
+     "votes": 13678,
+     "taskCost": 0.573027
+    },
+    {
+     "model": "Claude Haiku 5.5 (High)",
+     "rating": 1158,
+     "lower": 1140,
+     "upper": 1176,
+     "votes": 11876,
+     "taskCost": 0.11503
+    },
+    {
+     "model": "GLM-5.4 (Max)",
+     "rating": 1149.2,
+     "lower": 1120.8,
+     "upper": 1177.5,
+     "votes": 3233,
+     "taskCost": 1.006235
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1135.3,
+     "lower": 1113.8,
+     "upper": 1156.8,
+     "votes": 5588,
+     "taskCost": 1.442484
+    },
+    {
+     "model": "Ergo",
+     "rating": 1134,
+     "lower": 1109.3,
+     "upper": 1158.6,
+     "votes": 6054,
+     "taskCost": 0.319752
+    },
+    {
+     "model": "Grok 4.7 (xHigh)",
+     "rating": 1128.1,
+     "lower": 1099.8,
+     "upper": 1156.4,
+     "votes": 5406,
+     "taskCost": 3.575676
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1124.8,
+     "lower": 1110.1,
+     "upper": 1139.5,
+     "votes": 21912,
+     "taskCost": 0.571337
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1123.7,
+     "lower": 1104.2,
+     "upper": 1143.3,
+     "votes": 23125,
+     "taskCost": 1.176823
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+     "rating": 1123.2,
+     "lower": 1116.1,
+     "upper": 1130.4,
+     "votes": 61286,
+     "taskCost": 0.15315
+    },
+    {
+     "model": "Inkling 2 Small",
+     "rating": 1118.7,
+     "lower": 1106.8,
+     "upper": 1130.6,
+     "votes": 18685,
+     "taskCost": 0.249129
+    },
+    {
+     "model": "GPT-6 Luna (Max)",
+     "rating": 1116.4,
+     "lower": 1109.7,
+     "upper": 1123.1,
+     "votes": 99973,
+     "taskCost": 0.099279
+    },
+    {
+     "model": "Mistral 5 Nano (max)",
+     "rating": 1113.7,
+     "lower": 1090.7,
+     "upper": 1136.7,
+     "votes": 4706,
+     "taskCost": 0.119164
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1112.8,
+     "lower": 1102.6,
+     "upper": 1123,
+     "votes": 31180,
+     "taskCost": 0.170723
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1111.5,
+     "lower": 1104,
+     "upper": 1119,
+     "votes": 59155,
+     "taskCost": 0.071307
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1105.3,
+     "lower": 1091,
+     "upper": 1119.6,
+     "votes": 36516,
+     "taskCost": 1.251753
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1103,
+     "lower": 1082.1,
+     "upper": 1123.9,
+     "votes": 19281,
+     "taskCost": 1.111889
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1102.4,
+     "lower": 1070.9,
+     "upper": 1133.9,
+     "votes": 7859,
+     "taskCost": 1.311987
+    },
+    {
+     "model": "Qwen4-35B-A3B",
+     "rating": 1100.1,
+     "lower": 1072.1,
+     "upper": 1128,
+     "votes": 3165,
+     "taskCost": 0.072789
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1100.1,
+     "lower": 1085.5,
+     "upper": 1114.6,
+     "votes": 22753,
+     "taskCost": 1.58809
+    },
+    {
+     "model": "Muse Ember 1.1 (Max)",
+     "rating": 1098.8,
+     "lower": 1084.7,
+     "upper": 1112.9,
+     "votes": 14680,
+     "taskCost": 0.052185
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1090.1,
+     "lower": 1082,
+     "upper": 1098.2,
+     "votes": 96306,
+     "taskCost": 0.019594
+    },
+    {
+     "model": "MiniMax-M3.1-Flash",
+     "rating": 1090,
+     "lower": 1067.6,
+     "upper": 1112.3,
+     "votes": 5683,
+     "taskCost": 0.273111
+    },
+    {
+     "model": "Qwen3.8-Flash-Next",
+     "rating": 1088.5,
+     "lower": 1074.1,
+     "upper": 1102.9,
+     "votes": 26767,
+     "taskCost": 0.2737
+    },
+    {
+     "model": "Grok 4.6 (xHigh)",
+     "rating": 1082.3,
+     "lower": 1054.2,
+     "upper": 1110.3,
+     "votes": 7775,
+     "taskCost": 1.822666
+    },
+    {
+     "model": "Hy4 Flash",
+     "rating": 1077.7,
+     "lower": 1055.7,
+     "upper": 1099.8,
+     "votes": 4844,
+     "taskCost": 0.02697
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1076.9,
+     "lower": 1059.6,
+     "upper": 1094.1,
+     "votes": 13719,
+     "taskCost": 0.836716
+    },
+    {
+     "model": "Step 5 Preview",
+     "rating": 1075.9,
+     "lower": 1044.8,
+     "upper": 1106.9,
+     "votes": 4619,
+     "taskCost": 0.812525
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1074.3,
+     "lower": 1056.1,
+     "upper": 1092.6,
+     "votes": 11571,
+     "taskCost": 0.700076
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1072.7,
+     "lower": 1058.1,
+     "upper": 1087.2,
+     "votes": 27548,
+     "taskCost": 0.180722
+    },
+    {
+     "model": "GPT-6 Luna (Medium)",
+     "rating": 1072.3,
+     "lower": 1066.2,
+     "upper": 1078.3,
+     "votes": 96235,
+     "taskCost": 0.029054
+    },
+    {
+     "model": "Inkling 2 Mini",
+     "rating": 1056.3,
+     "lower": 1032.3,
+     "upper": 1080.3,
+     "votes": 4491,
+     "taskCost": 0.125306
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1054.1,
+     "lower": 1037.6,
+     "upper": 1070.7,
+     "votes": 16454,
+     "taskCost": 0.518572
+    },
+    {
+     "model": "Mistral Large 4",
+     "rating": 1051.4,
+     "lower": 1021.4,
+     "upper": 1081.4,
+     "votes": 2741,
+     "taskCost": 0.40428
+    },
+    {
+     "model": "Hy3",
+     "rating": 1046.1,
+     "lower": 1024.6,
+     "upper": 1067.6,
+     "votes": 13046,
+     "taskCost": 0.055788
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1039,
+     "lower": 1017.8,
+     "upper": 1060.3,
+     "votes": 16720,
+     "taskCost": 0.545695
+    },
+    {
+     "model": "GPT-6 Luna (Low)",
+     "rating": 1034.8,
+     "lower": 1027,
+     "upper": 1042.6,
+     "votes": 52775,
+     "taskCost": 0.010444
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 991.1,
+     "lower": 951.5,
+     "upper": 1030.7,
+     "votes": 12791,
+     "taskCost": 0.586527
+    },
+    {
+     "model": "MiniMax-M3",
+     "rating": 991,
+     "lower": 958.9,
+     "upper": 1023.1,
+     "votes": 8953,
+     "taskCost": 0.518846
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 984.2,
+     "lower": 965.7,
+     "upper": 1002.7,
+     "votes": 14900,
+     "taskCost": 0.518651
+    },
+    {
+     "model": "Qwen3.7-Max",
+     "rating": 963.8,
+     "lower": 931.4,
+     "upper": 996.2,
+     "votes": 9090,
+     "taskCost": 0.360309
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 961.9,
+     "lower": 924.8,
+     "upper": 998.9,
+     "votes": 5260,
+     "taskCost": 0.178846
+    },
+    {
+     "model": "Spark-X2.6",
+     "rating": 954.4,
+     "lower": 937.7,
+     "upper": 971.2,
+     "votes": 8504,
+     "taskCost": 0.109882
+    },
+    {
+     "model": "Mistral Medium 3.5",
+     "rating": 897.1,
+     "lower": 851.4,
+     "upper": 942.8,
+     "votes": 3230,
+     "taskCost": 0.481367
+    },
+    {
+     "model": "Nemotron 3 Ultra",
+     "rating": 891.4,
+     "lower": 837.2,
+     "upper": 945.5,
+     "votes": 1522,
+     "taskCost": 0.161553
+    },
+    {
+     "model": "Inkling",
+     "rating": 808.6,
+     "lower": 771,
+     "upper": 846.2,
+     "votes": 7712,
+     "taskCost": 0.333624
+    },
+    {
+     "model": "Solar Pro 4",
+     "rating": 804.2,
+     "lower": 756.8,
+     "upper": 851.7,
+     "votes": 3173,
+     "taskCost": 0.049807
+    },
+    {
+     "model": "Inkling-Small",
+     "rating": 790,
+     "lower": 737.9,
+     "upper": 842.1,
+     "votes": 3484,
+     "taskCost": 0.1709
+    }
+   ]
+  },
+  "agent-work": {
+   "url": "https://arena.ai/leaderboard/agent/work",
+   "published": "2026-12-23",
+   "agent": true,
+   "rows": [
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1443.5,
+     "lower": 1415,
+     "upper": 1472.1,
+     "votes": 9843,
+     "taskCost": 11.023708
+    },
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1393,
+     "lower": 1359,
+     "upper": 1427,
+     "votes": 5062,
+     "taskCost": 3.949733
+    },
+    {
+     "model": "Claude Opus 5.6 (High)",
+     "rating": 1365.1,
+     "lower": 1336.3,
+     "upper": 1393.9,
+     "votes": 8219,
+     "taskCost": 2.656836
+    },
+    {
+     "model": "Claude Opus 5.5 (Max)",
+     "rating": 1356.4,
+     "lower": 1323.6,
+     "upper": 1389.2,
+     "votes": 6545,
+     "taskCost": 7.49032
+    },
+    {
+     "model": "Claude Sonnet 5.6 (Max)",
+     "rating": 1344.3,
+     "lower": 1314.6,
+     "upper": 1374,
+     "votes": 7202,
+     "taskCost": 2.855599
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1324.6,
+     "lower": 1305.1,
+     "upper": 1344.1,
+     "votes": 9778,
+     "taskCost": 2.553897
+    },
+    {
+     "model": "GPT-6.3 Astra (Medium)",
+     "rating": 1314.2,
+     "lower": 1284,
+     "upper": 1344.4,
+     "votes": 3349,
+     "taskCost": 0.787392
+    },
+    {
+     "model": "Claude Sonnet 5.5 (Max)",
+     "rating": 1309.4,
+     "lower": 1262.4,
+     "upper": 1356.4,
+     "votes": 3929,
+     "taskCost": 4.33719
+    },
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1299.3,
+     "lower": 1289.8,
+     "upper": 1308.9,
+     "votes": 38649,
+     "taskCost": 2.095647
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1282.9,
+     "lower": 1265.1,
+     "upper": 1300.8,
+     "votes": 13774,
+     "taskCost": 2.362351
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1260.8,
+     "lower": 1233.3,
+     "upper": 1288.3,
+     "votes": 4779,
+     "taskCost": 1.128894
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1257.3,
+     "lower": 1222.7,
+     "upper": 1291.9,
+     "votes": 7384,
+     "taskCost": 7.021342
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1249.1,
+     "lower": 1231.2,
+     "upper": 1266.9,
+     "votes": 11002,
+     "taskCost": 1.510221
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1243.3,
+     "lower": 1208.1,
+     "upper": 1278.5,
+     "votes": 7035,
+     "taskCost": 7.939133
+    },
+    {
+     "model": "GPT-6.2 Astra (Max)",
+     "rating": 1236.5,
+     "lower": 1215.4,
+     "upper": 1257.6,
+     "votes": 8522,
+     "taskCost": 3.600726
+    },
+    {
+     "model": "Claude Sonnet 5.5 (High)",
+     "rating": 1235.1,
+     "lower": 1202.7,
+     "upper": 1267.4,
+     "votes": 6171,
+     "taskCost": 0.945411
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1230.4,
+     "lower": 1213.8,
+     "upper": 1246.9,
+     "votes": 17301,
+     "taskCost": 1.202158
+    },
+    {
+     "model": "GPT-6.1 Terra (Max)",
+     "rating": 1228.8,
+     "lower": 1215.9,
+     "upper": 1241.7,
+     "votes": 22161,
+     "taskCost": 0.966683
+    },
+    {
+     "model": "GPT-6.2 Sol (Max)",
+     "rating": 1225.6,
+     "lower": 1202.3,
+     "upper": 1249,
+     "votes": 7832,
+     "taskCost": 1.058524
+    },
+    {
+     "model": "Kimi K3.2 Flash (Max)",
+     "rating": 1214.8,
+     "lower": 1179.9,
+     "upper": 1249.6,
+     "votes": 3467,
+     "taskCost": 0.326656
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1213.1,
+     "lower": 1200.2,
+     "upper": 1226.1,
+     "votes": 26174,
+     "taskCost": 1.061458
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1211.8,
+     "lower": 1191.2,
+     "upper": 1232.4,
+     "votes": 13494,
+     "taskCost": 0.661023
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1197,
+     "lower": 1174.3,
+     "upper": 1219.7,
+     "votes": 18167,
+     "taskCost": 4.409043
+    },
+    {
+     "model": "GPT-6.1 Sol (Medium)",
+     "rating": 1196.9,
+     "lower": 1183.2,
+     "upper": 1210.6,
+     "votes": 18456,
+     "taskCost": 0.426355
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1180.3,
+     "lower": 1153.3,
+     "upper": 1207.3,
+     "votes": 11048,
+     "taskCost": 6.268235
+    },
+    {
+     "model": "GPT-6 Sol (Max)",
+     "rating": 1170.6,
+     "lower": 1143.2,
+     "upper": 1198,
+     "votes": 6975,
+     "taskCost": 2.018344
+    },
+    {
+     "model": "Qwen4-Max (xHigh)",
+     "rating": 1168.1,
+     "lower": 1150.2,
+     "upper": 1185.9,
+     "votes": 9652,
+     "taskCost": 1.911399
+    },
+    {
+     "model": "GPT-6.1 Terra (Medium)",
+     "rating": 1166.8,
+     "lower": 1159.8,
+     "upper": 1173.8,
+     "votes": 68371,
+     "taskCost": 0.180911
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1160,
+     "lower": 1145.7,
+     "upper": 1174.3,
+     "votes": 14209,
+     "taskCost": 1.43119
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+     "rating": 1159.8,
+     "lower": 1141.1,
+     "upper": 1178.4,
+     "votes": 9685,
+     "taskCost": 0.156485
+    },
+    {
+     "model": "Mistral 5 Flash (max)",
+     "rating": 1156.8,
+     "lower": 1133.1,
+     "upper": 1180.5,
+     "votes": 5636,
+     "taskCost": 0.234538
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1153.7,
+     "lower": 1132.3,
+     "upper": 1175.2,
+     "votes": 16811,
+     "taskCost": 1.926518
+    },
+    {
+     "model": "Hy4",
+     "rating": 1145.3,
+     "lower": 1133.1,
+     "upper": 1157.5,
+     "votes": 24483,
+     "taskCost": 0.573027
+    },
+    {
+     "model": "GLM-5.4 (Max)",
+     "rating": 1142.6,
+     "lower": 1119.2,
+     "upper": 1166,
+     "votes": 5906,
+     "taskCost": 1.006235
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1138.6,
+     "lower": 1119.8,
+     "upper": 1157.4,
+     "votes": 9354,
+     "taskCost": 1.442484
+    },
+    {
+     "model": "Claude Haiku 5.5 (High)",
+     "rating": 1124,
+     "lower": 1109.5,
+     "upper": 1138.6,
+     "votes": 20312,
+     "taskCost": 0.11503
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1109.3,
+     "lower": 1097.1,
+     "upper": 1121.5,
+     "votes": 37872,
+     "taskCost": 0.571337
+    },
+    {
+     "model": "Ergo",
+     "rating": 1108.9,
+     "lower": 1088.4,
+     "upper": 1129.3,
+     "votes": 10873,
+     "taskCost": 0.319752
+    },
+    {
+     "model": "DeepSeek-V4.1-Flash-20261017 (Max)",
+     "rating": 1108.7,
+     "lower": 1102.8,
+     "upper": 1114.6,
+     "votes": 104192,
+     "taskCost": 0.15315
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1107.8,
+     "lower": 1099.2,
+     "upper": 1116.3,
+     "votes": 52394,
+     "taskCost": 0.170723
+    },
+    {
+     "model": "Grok 4.7 (xHigh)",
+     "rating": 1105.9,
+     "lower": 1081.6,
+     "upper": 1130.2,
+     "votes": 8947,
+     "taskCost": 3.575676
+    },
+    {
+     "model": "Inkling 2 Small",
+     "rating": 1104.8,
+     "lower": 1094.9,
+     "upper": 1114.7,
+     "votes": 31257,
+     "taskCost": 0.249129
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1104.3,
+     "lower": 1088,
+     "upper": 1120.7,
+     "votes": 38892,
+     "taskCost": 1.176823
+    },
+    {
+     "model": "Qwen4-35B-A3B",
+     "rating": 1104.2,
+     "lower": 1081,
+     "upper": 1127.4,
+     "votes": 6014,
+     "taskCost": 0.072789
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1104,
+     "lower": 1097.9,
+     "upper": 1110.2,
+     "votes": 171336,
+     "taskCost": 0.019594
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1101.7,
+     "lower": 1090,
+     "upper": 1113.4,
+     "votes": 62104,
+     "taskCost": 1.251753
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1099.3,
+     "lower": 1093.1,
+     "upper": 1105.5,
+     "votes": 101299,
+     "taskCost": 0.071307
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1098.1,
+     "lower": 1072.6,
+     "upper": 1123.5,
+     "votes": 13931,
+     "taskCost": 1.311987
+    },
+    {
+     "model": "Muse Ember 1.1 (Max)",
+     "rating": 1095.8,
+     "lower": 1084.1,
+     "upper": 1107.5,
+     "votes": 25357,
+     "taskCost": 0.052185
+    },
+    {
+     "model": "GPT-6 Luna (Max)",
+     "rating": 1094.6,
+     "lower": 1089.1,
+     "upper": 1100,
+     "votes": 174567,
+     "taskCost": 0.099279
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1094.4,
+     "lower": 1082.2,
+     "upper": 1106.6,
+     "votes": 38001,
+     "taskCost": 1.58809
+    },
+    {
+     "model": "Mistral 5 Nano (max)",
+     "rating": 1091.3,
+     "lower": 1072.2,
+     "upper": 1110.4,
+     "votes": 7774,
+     "taskCost": 0.119164
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1085.3,
+     "lower": 1071.2,
+     "upper": 1099.5,
+     "votes": 23937,
+     "taskCost": 0.836716
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1083,
+     "lower": 1065.7,
+     "upper": 1100.4,
+     "votes": 32730,
+     "taskCost": 1.111889
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1065.1,
+     "lower": 1050,
+     "upper": 1080.2,
+     "votes": 20337,
+     "taskCost": 0.700076
+    },
+    {
+     "model": "Grok 4.6 (xHigh)",
+     "rating": 1063.8,
+     "lower": 1038.5,
+     "upper": 1089,
+     "votes": 13338,
+     "taskCost": 1.822666
+    },
+    {
+     "model": "Qwen3.8-Flash-Next",
+     "rating": 1061.1,
+     "lower": 1048.9,
+     "upper": 1073.3,
+     "votes": 45230,
+     "taskCost": 0.2737
+    },
+    {
+     "model": "Hy4 Flash",
+     "rating": 1060,
+     "lower": 1041.8,
+     "upper": 1078.1,
+     "votes": 8770,
+     "taskCost": 0.02697
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1059.5,
+     "lower": 1047.4,
+     "upper": 1071.7,
+     "votes": 45470,
+     "taskCost": 0.180722
+    },
+    {
+     "model": "Step 5 Preview",
+     "rating": 1054.9,
+     "lower": 1029.9,
+     "upper": 1079.8,
+     "votes": 7825,
+     "taskCost": 0.812525
+    },
+    {
+     "model": "GPT-6 Luna (Medium)",
+     "rating": 1053.8,
+     "lower": 1048.9,
+     "upper": 1058.7,
+     "votes": 168391,
+     "taskCost": 0.029054
+    },
+    {
+     "model": "MiniMax-M3.1-Flash",
+     "rating": 1050.2,
+     "lower": 1031.9,
+     "upper": 1068.5,
+     "votes": 9300,
+     "taskCost": 0.273111
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1039.5,
+     "lower": 1022.7,
+     "upper": 1056.3,
+     "votes": 28168,
+     "taskCost": 0.545695
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1038.1,
+     "lower": 1024,
+     "upper": 1052.2,
+     "votes": 27524,
+     "taskCost": 0.518572
+    },
+    {
+     "model": "Inkling 2 Mini",
+     "rating": 1024.7,
+     "lower": 1004.8,
+     "upper": 1044.6,
+     "votes": 7715,
+     "taskCost": 0.125306
+    },
+    {
+     "model": "Hy3",
+     "rating": 1022.1,
+     "lower": 1005.2,
+     "upper": 1039,
+     "votes": 23100,
+     "taskCost": 0.055788
+    },
+    {
+     "model": "Mistral Large 4",
+     "rating": 1020.8,
+     "lower": 997.2,
+     "upper": 1044.4,
+     "votes": 4733,
+     "taskCost": 0.40428
+    },
+    {
+     "model": "GPT-6 Luna (Low)",
+     "rating": 1012.2,
+     "lower": 1005.9,
+     "upper": 1018.4,
+     "votes": 91758,
+     "taskCost": 0.010444
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 976.9,
+     "lower": 943.6,
+     "upper": 1010.2,
+     "votes": 22626,
+     "taskCost": 0.586527
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 974.5,
+     "lower": 958.4,
+     "upper": 990.6,
+     "votes": 25192,
+     "taskCost": 0.518651
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 967.1,
+     "lower": 936.4,
+     "upper": 997.7,
+     "votes": 9037,
+     "taskCost": 0.178846
+    },
+    {
+     "model": "MiniMax-M3",
+     "rating": 955.8,
+     "lower": 930.4,
+     "upper": 981.2,
+     "votes": 15419,
+     "taskCost": 0.518846
+    },
+    {
+     "model": "Qwen3.7-Max",
+     "rating": 949.4,
+     "lower": 923.8,
+     "upper": 975.1,
+     "votes": 15041,
+     "taskCost": 0.360309
+    },
+    {
+     "model": "Spark-X2.6",
+     "rating": 939.2,
+     "lower": 925.7,
+     "upper": 952.8,
+     "votes": 14154,
+     "taskCost": 0.109882
+    },
+    {
+     "model": "Mistral Medium 3.5",
+     "rating": 880.7,
+     "lower": 844.4,
+     "upper": 916.9,
+     "votes": 5716,
+     "taskCost": 0.481367
+    },
+    {
+     "model": "Nemotron 3 Ultra",
+     "rating": 846.2,
+     "lower": 798.6,
+     "upper": 893.7,
+     "votes": 2951,
+     "taskCost": 0.161553
+    },
+    {
+     "model": "Solar Pro 4",
+     "rating": 810.3,
+     "lower": 772.2,
+     "upper": 848.5,
+     "votes": 5392,
+     "taskCost": 0.049807
+    },
+    {
+     "model": "Inkling",
+     "rating": 794.9,
+     "lower": 762.3,
+     "upper": 827.5,
+     "votes": 13310,
+     "taskCost": 0.333624
+    },
+    {
+     "model": "Inkling-Small",
+     "rating": 784.8,
+     "lower": 742.4,
+     "upper": 827.2,
+     "votes": 6184,
+     "taskCost": 0.1709
+    }
+   ]
+  },
+  "text": {
+   "url": "https://arena.ai/leaderboard/chat/text",
+   "published": "2026-12-24",
+   "agent": false,
+   "rows": [
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1547.5,
+     "lower": 1537.6,
+     "upper": 1557.4,
+     "votes": 5330
+    },
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1539.1,
+     "lower": 1532.8,
+     "upper": 1545.5,
+     "votes": 14039
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1531.5,
+     "lower": 1526.9,
+     "upper": 1536,
+     "votes": 44244
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1527.9,
+     "lower": 1521.6,
+     "upper": 1534.2,
+     "votes": 16030
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1511.1,
+     "lower": 1506.1,
+     "upper": 1516,
+     "votes": 27829
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1509.9,
+     "lower": 1504.7,
+     "upper": 1515.1,
+     "votes": 25067
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1506.7,
+     "lower": 1501.6,
+     "upper": 1511.8,
+     "votes": 26825
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1506.3,
+     "lower": 1500.1,
+     "upper": 1512.5,
+     "votes": 15203
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1506.1,
+     "lower": 1501.4,
+     "upper": 1510.8,
+     "votes": 35251
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1503.9,
+     "lower": 1494.4,
+     "upper": 1513.5,
+     "votes": 5512
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1502.3,
+     "lower": 1498.7,
+     "upper": 1505.9,
+     "votes": 72670
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1501.5,
+     "lower": 1498.3,
+     "upper": 1504.8,
+     "votes": 83631
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1501,
+     "lower": 1497.5,
+     "upper": 1504.5,
+     "votes": 126343
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1496.5,
+     "lower": 1493.4,
+     "upper": 1499.7,
+     "votes": 88422
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1492.4,
+     "lower": 1482.9,
+     "upper": 1501.8,
+     "votes": 4021
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1492.1,
+     "lower": 1487.6,
+     "upper": 1496.5,
+     "votes": 40757
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1491.7,
+     "lower": 1487.6,
+     "upper": 1495.9,
+     "votes": 44919
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1489.9,
+     "lower": 1486.2,
+     "upper": 1493.7,
+     "votes": 63679
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1489.9,
+     "lower": 1485.2,
+     "upper": 1494.6,
+     "votes": 32723
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1486.9,
+     "lower": 1482.8,
+     "upper": 1491.1,
+     "votes": 50856
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 1484.4,
+     "lower": 1479.4,
+     "upper": 1489.5,
+     "votes": 25473
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1483.2,
+     "lower": 1479.5,
+     "upper": 1487,
+     "votes": 64707
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1482.7,
+     "lower": 1478.8,
+     "upper": 1486.6,
+     "votes": 47039
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1480.2,
+     "lower": 1477.3,
+     "upper": 1483.1,
+     "votes": 130983
+    },
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1479.7,
+     "lower": 1472.8,
+     "upper": 1486.6,
+     "votes": 11116
+    },
+    {
+     "model": "Gemini 3 Pro",
+     "rating": 1479.6,
+     "lower": 1475.8,
+     "upper": 1483.3,
+     "votes": 41700
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1479.4,
+     "lower": 1475,
+     "upper": 1483.9,
+     "votes": 34945
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1479.3,
+     "lower": 1475.1,
+     "upper": 1483.4,
+     "votes": 44968
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1477.8,
+     "lower": 1473.7,
+     "upper": 1482,
+     "votes": 45785
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1476.5,
+     "lower": 1472.3,
+     "upper": 1480.8,
+     "votes": 44463
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1475,
+     "lower": 1471.1,
+     "upper": 1479,
+     "votes": 53579
+    },
+    {
+     "model": "Muse Spark",
+     "rating": 1474.6,
+     "lower": 1468.8,
+     "upper": 1480.3,
+     "votes": 13915
+    },
+    {
+     "model": "Qwen3.7-Max-Preview",
+     "rating": 1474.3,
+     "lower": 1464.5,
+     "upper": 1484,
+     "votes": 3877
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1471.2,
+     "lower": 1467.5,
+     "upper": 1474.9,
+     "votes": 67610
+    },
+    {
+     "model": "Qwen3.5-Max-Preview",
+     "rating": 1471.1,
+     "lower": 1466.2,
+     "upper": 1475.9,
+     "votes": 22276
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1470.4,
+     "lower": 1466.6,
+     "upper": 1474.3,
+     "votes": 79285
+    },
+    {
+     "model": "Claude Sonnet 5.5 (xHigh)",
+     "rating": 1469.8,
+     "lower": 1464.6,
+     "upper": 1475,
+     "votes": 23734
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1469.7,
+     "lower": 1465.6,
+     "upper": 1473.7,
+     "votes": 53469
+    },
+    {
+     "model": "GPT-5.4 (High)",
+     "rating": 1468.9,
+     "lower": 1465.2,
+     "upper": 1472.7,
+     "votes": 63579
+    },
+    {
+     "model": "Claude Opus 5.6 (Medium)",
+     "rating": 1467.9,
+     "lower": 1456.3,
+     "upper": 1479.5,
+     "votes": 3081
+    },
+    {
+     "model": "ERNIE 5.1",
+     "rating": 1467.7,
+     "lower": 1463.2,
+     "upper": 1472.2,
+     "votes": 38739
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1466.3,
+     "lower": 1462.6,
+     "upper": 1470,
+     "votes": 69204
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1466.2,
+     "lower": 1461.8,
+     "upper": 1470.5,
+     "votes": 31049
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1466.1,
+     "lower": 1459.8,
+     "upper": 1472.3,
+     "votes": 15537
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1463.7,
+     "lower": 1460.2,
+     "upper": 1467.2,
+     "votes": 75964
+    },
+    {
+     "model": "GLM-5.1",
+     "rating": 1462.7,
+     "lower": 1459.2,
+     "upper": 1466.2,
+     "votes": 66314
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1461.8,
+     "lower": 1457.9,
+     "upper": 1465.7,
+     "votes": 62508
+    },
+    {
+     "model": "Kimi K3.2 Flash (Max)",
+     "rating": 1460.3,
+     "lower": 1447.3,
+     "upper": 1473.3,
+     "votes": 2414
+    },
+    {
+     "model": "Claude Sonnet 5.6 (Medium)",
+     "rating": 1458.4,
+     "lower": 1446.7,
+     "upper": 1470.1,
+     "votes": 3078
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1458,
+     "lower": 1454.5,
+     "upper": 1461.5,
+     "votes": 69471
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "rating": 1457.8,
+     "lower": 1455.4,
+     "upper": 1460.2,
+     "votes": 124399
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1457.5,
+     "lower": 1453.3,
+     "upper": 1461.8,
+     "votes": 43353
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1456.8,
+     "lower": 1450.5,
+     "upper": 1463.1,
+     "votes": 15559
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1456,
+     "lower": 1451.6,
+     "upper": 1460.4,
+     "votes": 39265
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1454,
+     "lower": 1449.6,
+     "upper": 1458.3,
+     "votes": 40875
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1453.3,
+     "lower": 1449.5,
+     "upper": 1457.2,
+     "votes": 63455
+    },
+    {
+     "model": "GPT-5.4",
+     "rating": 1452.4,
+     "lower": 1448.8,
+     "upper": 1456.1,
+     "votes": 66614
+    },
+    {
+     "model": "DeepSeek-V4-Pro",
+     "rating": 1451.7,
+     "lower": 1447.8,
+     "upper": 1455.6,
+     "votes": 56349
+    },
+    {
+     "model": "Grok 4.20 Beta (Reasoning, 0309)",
+     "rating": 1451.5,
+     "lower": 1447.8,
+     "upper": 1455.2,
+     "votes": 65107
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1451.3,
+     "lower": 1447.1,
+     "upper": 1455.5,
+     "votes": 54011
+    },
+    {
+     "model": "Grok 4.20 Multi-Agent Beta (0309)",
+     "rating": 1451.3,
+     "lower": 1447.6,
+     "upper": 1455,
+     "votes": 63723
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1450.8,
+     "lower": 1447.7,
+     "upper": 1453.9,
+     "votes": 71915
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1449.2,
+     "lower": 1445.1,
+     "upper": 1453.4,
+     "votes": 48101
+    },
+    {
+     "model": "amazon-nova-experimental-chat (26-02-10)",
+     "rating": 1449,
+     "lower": 1439.3,
+     "upper": 1458.6,
+     "votes": 3489
+    },
+    {
+     "model": "Dola Seed 2.0 Pro",
+     "rating": 1448.8,
+     "lower": 1445.4,
+     "upper": 1452.1,
+     "votes": 77578
+    },
+    {
+     "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+     "rating": 1448.1,
+     "lower": 1444.3,
+     "upper": 1452,
+     "votes": 37156
+    },
+    {
+     "model": "Grok 4.5",
+     "rating": 1447.8,
+     "lower": 1443.5,
+     "upper": 1452.2,
+     "votes": 38684
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1446.2,
+     "lower": 1440.8,
+     "upper": 1451.6,
+     "votes": 21789
+    },
+    {
+     "model": "Qwen3.6-Max-Preview",
+     "rating": 1446,
+     "lower": 1437.8,
+     "upper": 1454.2,
+     "votes": 5341
+    },
+    {
+     "model": "GLM-5",
+     "rating": 1445.8,
+     "lower": 1441.6,
+     "upper": 1450,
+     "votes": 28852
+    },
+    {
+     "model": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+     "rating": 1445.4,
+     "lower": 1438.5,
+     "upper": 1452.3,
+     "votes": 11310
+    },
+    {
+     "model": "DeepSeek-V4-Pro Preview (High)",
+     "rating": 1445,
+     "lower": 1441.1,
+     "upper": 1449,
+     "votes": 53764
+    },
+    {
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "rating": 1444.9,
+     "lower": 1438.3,
+     "upper": 1451.5,
+     "votes": 9449
+    },
+    {
+     "model": "Grok 4.20 Beta 1",
+     "rating": 1444.8,
+     "lower": 1440.3,
+     "upper": 1449.4,
+     "votes": 27446
+    },
+    {
+     "model": "Kimi K2.5 (Thinking)",
+     "rating": 1444.4,
+     "lower": 1441.1,
+     "upper": 1447.7,
+     "votes": 73359
+    },
+    {
+     "model": "ERNIE 5.0 (0110)",
+     "rating": 1444.2,
+     "lower": 1440.3,
+     "upper": 1448,
+     "votes": 35983
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1443.4,
+     "lower": 1438.4,
+     "upper": 1448.3,
+     "votes": 26903
+    },
+    {
+     "model": "Gemma 4 31B",
+     "rating": 1443.1,
+     "lower": 1435.7,
+     "upper": 1450.5,
+     "votes": 6097
+    },
+    {
+     "model": "Inkling",
+     "rating": 1443,
+     "lower": 1439.3,
+     "upper": 1446.8,
+     "votes": 62048
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1442.8,
+     "lower": 1418.1,
+     "upper": 1467.5,
+     "votes": 559
+    },
+    {
+     "model": "Step 5 Preview",
+     "rating": 1442.7,
+     "lower": 1436.4,
+     "upper": 1449,
+     "votes": 12125
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1203)",
+     "rating": 1442.5,
+     "lower": 1436,
+     "upper": 1449,
+     "votes": 9713
+    },
+    {
+     "model": "GPT-5.1 (High)",
+     "rating": 1442.4,
+     "lower": 1438.7,
+     "upper": 1446.1,
+     "votes": 41277
+    },
+    {
+     "model": "Gemini 3 Flash (Minimal)",
+     "rating": 1442.3,
+     "lower": 1439.3,
+     "upper": 1445.3,
+     "votes": 89497
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1442,
+     "lower": 1437.9,
+     "upper": 1446,
+     "votes": 52249
+    },
+    {
+     "model": "Hy3",
+     "rating": 1441.3,
+     "lower": 1436.1,
+     "upper": 1446.5,
+     "votes": 18784
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1440.3,
+     "lower": 1431.1,
+     "upper": 1449.6,
+     "votes": 5232
+    },
+    {
+     "model": "GLM-4.6",
+     "rating": 1440.1,
+     "lower": 1436.2,
+     "upper": 1444,
+     "votes": 35548
+    },
+    {
+     "model": "Qwen3-Max-Preview",
+     "rating": 1439.1,
+     "lower": 1434.6,
+     "upper": 1443.7,
+     "votes": 27203
+    },
+    {
+     "model": "Claude Sonnet 4.5 (20250929)",
+     "rating": 1438.4,
+     "lower": 1435.5,
+     "upper": 1441.2,
+     "votes": 81707
+    },
+    {
+     "model": "GPT-5.2 Chat (20260210)",
+     "rating": 1438.2,
+     "lower": 1434.2,
+     "upper": 1442.2,
+     "votes": 35435
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1437.9,
+     "lower": 1433.6,
+     "upper": 1442.2,
+     "votes": 40955
+    },
+    {
+     "model": "Qwen3.5-397B-A17B",
+     "rating": 1437.5,
+     "lower": 1434.4,
+     "upper": 1440.5,
+     "votes": 96669
+    },
+    {
+     "model": "Grok 4.1 (Thinking)",
+     "rating": 1436.7,
+     "lower": 1433.5,
+     "upper": 1439.8,
+     "votes": 65716
+    },
+    {
+     "model": "Grok 4.1",
+     "rating": 1436.3,
+     "lower": 1433.2,
+     "upper": 1439.4,
+     "votes": 67870
+    },
+    {
+     "model": "Qwen3.6-Plus",
+     "rating": 1436.2,
+     "lower": 1432.1,
+     "upper": 1440.3,
+     "votes": 47234
+    },
+    {
+     "model": "MiMo-V2-Pro",
+     "rating": 1436.1,
+     "lower": 1431.5,
+     "upper": 1440.8,
+     "votes": 25039
+    },
+    {
+     "model": "GLM-4.7",
+     "rating": 1435.6,
+     "lower": 1429.6,
+     "upper": 1441.7,
+     "votes": 12126
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "rating": 1435.2,
+     "lower": 1430.7,
+     "upper": 1439.7,
+     "votes": 34679
+    },
+    {
+     "model": "Gemma 4 26B A4B",
+     "rating": 1434.7,
+     "lower": 1427.3,
+     "upper": 1442.2,
+     "votes": 6045
+    }
+   ]
+  },
+  "legal": {
+   "url": "https://arena.ai/leaderboard/chat/text",
+   "published": "2026-12-24",
+   "agent": false,
+   "rows": [
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1556.8,
+     "lower": 1536.2,
+     "upper": 1577.5,
+     "votes": 892
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1546.3,
+     "lower": 1534.7,
+     "upper": 1558,
+     "votes": 3320
+    },
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1541.7,
+     "lower": 1503.1,
+     "upper": 1580.3,
+     "votes": 231
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1526.9,
+     "lower": 1515.3,
+     "upper": 1538.4,
+     "votes": 2982
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1524.6,
+     "lower": 1505.5,
+     "upper": 1543.8,
+     "votes": 1033
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1524.1,
+     "lower": 1510.3,
+     "upper": 1538,
+     "votes": 2133
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1523.4,
+     "lower": 1508.4,
+     "upper": 1538.5,
+     "votes": 1877
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1522.7,
+     "lower": 1502.8,
+     "upper": 1542.6,
+     "votes": 956
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1521.9,
+     "lower": 1507.1,
+     "upper": 1536.7,
+     "votes": 1878
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1521,
+     "lower": 1512.5,
+     "upper": 1529.6,
+     "votes": 6163
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1511.9,
+     "lower": 1503.9,
+     "upper": 1519.9,
+     "votes": 6800
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1510.1,
+     "lower": 1502.1,
+     "upper": 1518,
+     "votes": 8880
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1509.5,
+     "lower": 1501.6,
+     "upper": 1517.3,
+     "votes": 7042
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1505.5,
+     "lower": 1496.4,
+     "upper": 1514.5,
+     "votes": 5146
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1504.3,
+     "lower": 1493.4,
+     "upper": 1515.1,
+     "votes": 3525
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 1503,
+     "lower": 1488.3,
+     "upper": 1517.6,
+     "votes": 1863
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1499.5,
+     "lower": 1487.3,
+     "upper": 1511.7,
+     "votes": 2692
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1499.1,
+     "lower": 1488.7,
+     "upper": 1509.5,
+     "votes": 3724
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1497,
+     "lower": 1485.5,
+     "upper": 1508.4,
+     "votes": 3122
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1494,
+     "lower": 1483.9,
+     "upper": 1504.2,
+     "votes": 3903
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1492.7,
+     "lower": 1484,
+     "upper": 1501.5,
+     "votes": 5466
+    },
+    {
+     "model": "Gemini 3 Pro",
+     "rating": 1491.3,
+     "lower": 1480.4,
+     "upper": 1502.2,
+     "votes": 3011
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1488.7,
+     "lower": 1479,
+     "upper": 1498.3,
+     "votes": 4284
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1488.7,
+     "lower": 1479.8,
+     "upper": 1497.5,
+     "votes": 5317
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1487.1,
+     "lower": 1480.5,
+     "upper": 1493.7,
+     "votes": 10716
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1486.3,
+     "lower": 1476.3,
+     "upper": 1496.2,
+     "votes": 3942
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1486,
+     "lower": 1475.6,
+     "upper": 1496.3,
+     "votes": 3701
+    },
+    {
+     "model": "Qwen3.5-Max-Preview",
+     "rating": 1485.9,
+     "lower": 1471.6,
+     "upper": 1500.3,
+     "votes": 1710
+    },
+    {
+     "model": "GPT-5.4 (High)",
+     "rating": 1485.7,
+     "lower": 1476.7,
+     "upper": 1494.7,
+     "votes": 5129
+    },
+    {
+     "model": "Muse Spark",
+     "rating": 1485.3,
+     "lower": 1466.2,
+     "upper": 1504.4,
+     "votes": 1012
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1484.8,
+     "lower": 1451.5,
+     "upper": 1518.2,
+     "votes": 324
+    },
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1484,
+     "lower": 1462.9,
+     "upper": 1505.1,
+     "votes": 803
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1481.6,
+     "lower": 1473.1,
+     "upper": 1490.1,
+     "votes": 5763
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1481.4,
+     "lower": 1471.3,
+     "upper": 1491.6,
+     "votes": 3838
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1481.1,
+     "lower": 1470.1,
+     "upper": 1492.1,
+     "votes": 3426
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "rating": 1480.6,
+     "lower": 1473.8,
+     "upper": 1487.3,
+     "votes": 8866
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1479.7,
+     "lower": 1468.3,
+     "upper": 1491,
+     "votes": 2904
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1478,
+     "lower": 1468.9,
+     "upper": 1487.1,
+     "votes": 5491
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1477.6,
+     "lower": 1468.8,
+     "upper": 1486.4,
+     "votes": 5357
+    },
+    {
+     "model": "Claude Sonnet 5.5 (xHigh)",
+     "rating": 1476.4,
+     "lower": 1461.3,
+     "upper": 1491.5,
+     "votes": 1766
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1475.6,
+     "lower": 1466.8,
+     "upper": 1484.4,
+     "votes": 5280
+    },
+    {
+     "model": "Qwen3.7-Max-Preview",
+     "rating": 1475.2,
+     "lower": 1441.4,
+     "upper": 1509,
+     "votes": 304
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1474.9,
+     "lower": 1466.7,
+     "upper": 1483.2,
+     "votes": 6098
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1474.4,
+     "lower": 1463.9,
+     "upper": 1484.9,
+     "votes": 3603
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1473.5,
+     "lower": 1461.4,
+     "upper": 1485.5,
+     "votes": 2397
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1470.8,
+     "lower": 1455.2,
+     "upper": 1486.5,
+     "votes": 1630
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1469.3,
+     "lower": 1460.7,
+     "upper": 1477.9,
+     "votes": 5570
+    },
+    {
+     "model": "ERNIE 5.1",
+     "rating": 1468.2,
+     "lower": 1456.9,
+     "upper": 1479.4,
+     "votes": 3068
+    },
+    {
+     "model": "GLM-5.1",
+     "rating": 1467,
+     "lower": 1458.3,
+     "upper": 1475.7,
+     "votes": 5171
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1466.8,
+     "lower": 1447.4,
+     "upper": 1486.2,
+     "votes": 987
+    },
+    {
+     "model": "amazon-nova-experimental-chat (26-02-10)",
+     "rating": 1465.9,
+     "lower": 1430.7,
+     "upper": 1501,
+     "votes": 256
+    },
+    {
+     "model": "DeepSeek-V4-Pro",
+     "rating": 1463.9,
+     "lower": 1454.5,
+     "upper": 1473.4,
+     "votes": 4394
+    },
+    {
+     "model": "Grok 4.5",
+     "rating": 1463.5,
+     "lower": 1452.5,
+     "upper": 1474.6,
+     "votes": 3208
+    },
+    {
+     "model": "GPT-5.4",
+     "rating": 1463,
+     "lower": 1454.1,
+     "upper": 1471.9,
+     "votes": 5258
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1462.1,
+     "lower": 1452.1,
+     "upper": 1472,
+     "votes": 4000
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1461.6,
+     "lower": 1450.5,
+     "upper": 1472.8,
+     "votes": 2953
+    },
+    {
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "rating": 1461.6,
+     "lower": 1440.9,
+     "upper": 1482.2,
+     "votes": 797
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1460.9,
+     "lower": 1447.2,
+     "upper": 1474.6,
+     "votes": 2076
+    },
+    {
+     "model": "GPT-5.1 (High)",
+     "rating": 1460.1,
+     "lower": 1449.2,
+     "upper": 1471,
+     "votes": 3047
+    },
+    {
+     "model": "Gemma 4 26B A4B",
+     "rating": 1459.4,
+     "lower": 1432,
+     "upper": 1486.8,
+     "votes": 410
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1022)",
+     "rating": 1459.3,
+     "lower": 1429.6,
+     "upper": 1489,
+     "votes": 322
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1459,
+     "lower": 1450.5,
+     "upper": 1467.5,
+     "votes": 5364
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1458.9,
+     "lower": 1439.2,
+     "upper": 1478.6,
+     "votes": 953
+    },
+    {
+     "model": "DeepSeek-V3.1-Terminus (Thinking)",
+     "rating": 1458,
+     "lower": 1422.4,
+     "upper": 1493.6,
+     "votes": 257
+    },
+    {
+     "model": "DeepSeek-V4-Pro Preview (High)",
+     "rating": 1457.3,
+     "lower": 1447.7,
+     "upper": 1466.9,
+     "votes": 4212
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1455,
+     "lower": 1419.7,
+     "upper": 1490.3,
+     "votes": 275
+    },
+    {
+     "model": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+     "rating": 1455,
+     "lower": 1435.4,
+     "upper": 1474.5,
+     "votes": 940
+    },
+    {
+     "model": "Grok 4.20 Beta (Reasoning, 0309)",
+     "rating": 1454.5,
+     "lower": 1445.6,
+     "upper": 1463.4,
+     "votes": 5213
+    },
+    {
+     "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+     "rating": 1453.8,
+     "lower": 1442.5,
+     "upper": 1465,
+     "votes": 2760
+    },
+    {
+     "model": "GLM-5",
+     "rating": 1453.1,
+     "lower": 1440.5,
+     "upper": 1465.6,
+     "votes": 2257
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1451.5,
+     "lower": 1441.2,
+     "upper": 1461.9,
+     "votes": 3454
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1450.7,
+     "lower": 1441.2,
+     "upper": 1460.2,
+     "votes": 4442
+    },
+    {
+     "model": "Claude Sonnet 4.5 (20250929)",
+     "rating": 1449.8,
+     "lower": 1441.8,
+     "upper": 1457.7,
+     "votes": 5918
+    },
+    {
+     "model": "Qwen3.6-Max-Preview",
+     "rating": 1449.7,
+     "lower": 1419.7,
+     "upper": 1479.7,
+     "votes": 396
+    },
+    {
+     "model": "Dola Seed 2.0 Pro",
+     "rating": 1449.1,
+     "lower": 1440.8,
+     "upper": 1457.4,
+     "votes": 6019
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1449.1,
+     "lower": 1437.8,
+     "upper": 1460.4,
+     "votes": 3489
+    },
+    {
+     "model": "Inkling",
+     "rating": 1449,
+     "lower": 1439.7,
+     "upper": 1458.2,
+     "votes": 4930
+    },
+    {
+     "model": "MiMo-V2-Pro",
+     "rating": 1448.6,
+     "lower": 1434.5,
+     "upper": 1462.7,
+     "votes": 1836
+    },
+    {
+     "model": "Grok 4.20 Multi-Agent Beta (0309)",
+     "rating": 1448.6,
+     "lower": 1439.7,
+     "upper": 1457.4,
+     "votes": 5081
+    },
+    {
+     "model": "GLM-4.6",
+     "rating": 1448.4,
+     "lower": 1436.6,
+     "upper": 1460.2,
+     "votes": 2435
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1203)",
+     "rating": 1448.1,
+     "lower": 1427.5,
+     "upper": 1468.8,
+     "votes": 767
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1446.7,
+     "lower": 1435.3,
+     "upper": 1458.1,
+     "votes": 3124
+    },
+    {
+     "model": "Gemini 3 Flash (Minimal)",
+     "rating": 1445.3,
+     "lower": 1437.8,
+     "upper": 1452.9,
+     "votes": 7105
+    },
+    {
+     "model": "GLM-4.7",
+     "rating": 1445.3,
+     "lower": 1426.6,
+     "upper": 1463.9,
+     "votes": 958
+    },
+    {
+     "model": "Grok 4.1",
+     "rating": 1445.2,
+     "lower": 1436.3,
+     "upper": 1454,
+     "votes": 4974
+    },
+    {
+     "model": "ChatGPT-4o Latest (20250326)",
+     "rating": 1445.1,
+     "lower": 1436.8,
+     "upper": 1453.4,
+     "votes": 5276
+    },
+    {
+     "model": "Grok 3 Preview (02-24)",
+     "rating": 1445.1,
+     "lower": 1430.9,
+     "upper": 1459.3,
+     "votes": 1870
+    },
+    {
+     "model": "GPT-5.6 Luna (xHigh)",
+     "rating": 1445.1,
+     "lower": 1434.3,
+     "upper": 1455.8,
+     "votes": 3375
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1444.6,
+     "lower": 1400.9,
+     "upper": 1488.3,
+     "votes": 186
+    },
+    {
+     "model": "Qwen3.5-397B-A17B",
+     "rating": 1442.6,
+     "lower": 1435.2,
+     "upper": 1450,
+     "votes": 7400
+    },
+    {
+     "model": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+     "rating": 1442,
+     "lower": 1433.9,
+     "upper": 1450,
+     "votes": 5805
+    },
+    {
+     "model": "Mistral Large 3",
+     "rating": 1441.2,
+     "lower": 1433.6,
+     "upper": 1448.7,
+     "votes": 6651
+    },
+    {
+     "model": "Kimi K2.5 (Thinking)",
+     "rating": 1440.6,
+     "lower": 1432.4,
+     "upper": 1448.9,
+     "votes": 5534
+    },
+    {
+     "model": "Mistral Medium 3.1 (2508)",
+     "rating": 1440.6,
+     "lower": 1433.1,
+     "upper": 1448.1,
+     "votes": 6621
+    },
+    {
+     "model": "GPT-5.1",
+     "rating": 1440.5,
+     "lower": 1430,
+     "upper": 1450.9,
+     "votes": 3158
+    },
+    {
+     "model": "DeepSeek-V4-Flash Preview (High)",
+     "rating": 1440.2,
+     "lower": 1430.3,
+     "upper": 1450.1,
+     "votes": 3998
+    },
+    {
+     "model": "Step 5 Preview",
+     "rating": 1439.5,
+     "lower": 1420.2,
+     "upper": 1458.9,
+     "votes": 967
+    },
+    {
+     "model": "Qwen3-VL-235B-A22B-Instruct",
+     "rating": 1438.7,
+     "lower": 1416.2,
+     "upper": 1461.2,
+     "votes": 735
+    },
+    {
+     "model": "Gemma 4 31B",
+     "rating": 1438.2,
+     "lower": 1412.2,
+     "upper": 1464.2,
+     "votes": 452
+    },
+    {
+     "model": "Grok 4.1 (Thinking)",
+     "rating": 1438.1,
+     "lower": 1429.3,
+     "upper": 1446.9,
+     "votes": 4880
+    }
+   ]
+  },
+  "science": {
+   "url": "https://arena.ai/leaderboard/chat/text",
+   "published": "2026-12-24",
+   "agent": false,
+   "rows": [
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1563.5,
+     "lower": 1532.5,
+     "upper": 1594.5,
+     "votes": 391
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1549.9,
+     "lower": 1541.1,
+     "upper": 1558.8,
+     "votes": 6271
+    },
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1545.9,
+     "lower": 1530.9,
+     "upper": 1560.9,
+     "votes": 1683
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1539.2,
+     "lower": 1529.3,
+     "upper": 1549.2,
+     "votes": 4254
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1537.5,
+     "lower": 1523,
+     "upper": 1551.9,
+     "votes": 1839
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1532.1,
+     "lower": 1523.6,
+     "upper": 1540.5,
+     "votes": 5819
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1530.3,
+     "lower": 1515.5,
+     "upper": 1545.2,
+     "votes": 1718
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1527.4,
+     "lower": 1500.2,
+     "upper": 1554.5,
+     "votes": 445
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1523.1,
+     "lower": 1512.2,
+     "upper": 1534,
+     "votes": 3696
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1521.3,
+     "lower": 1514.7,
+     "upper": 1527.9,
+     "votes": 12281
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1520.5,
+     "lower": 1514.3,
+     "upper": 1526.6,
+     "votes": 16659
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1518.8,
+     "lower": 1512.8,
+     "upper": 1524.8,
+     "votes": 13805
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1516.2,
+     "lower": 1508.4,
+     "upper": 1524.1,
+     "votes": 7078
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1513.3,
+     "lower": 1504.6,
+     "upper": 1522,
+     "votes": 5441
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1511.3,
+     "lower": 1505.5,
+     "upper": 1517.1,
+     "votes": 14646
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1511.2,
+     "lower": 1500.5,
+     "upper": 1521.9,
+     "votes": 3733
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1507.8,
+     "lower": 1501.1,
+     "upper": 1514.6,
+     "votes": 10762
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1506.4,
+     "lower": 1498.8,
+     "upper": 1514,
+     "votes": 7197
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1505.6,
+     "lower": 1481.8,
+     "upper": 1529.5,
+     "votes": 583
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1505.4,
+     "lower": 1496.8,
+     "upper": 1514,
+     "votes": 5912
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 1504.4,
+     "lower": 1493.7,
+     "upper": 1515.1,
+     "votes": 3618
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1501.4,
+     "lower": 1493.3,
+     "upper": 1509.5,
+     "votes": 6738
+    },
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1501.1,
+     "lower": 1485.5,
+     "upper": 1516.6,
+     "votes": 1534
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1499.2,
+     "lower": 1491.8,
+     "upper": 1506.7,
+     "votes": 7715
+    },
+    {
+     "model": "Qwen3.5-Max-Preview",
+     "rating": 1497.6,
+     "lower": 1487.6,
+     "upper": 1507.5,
+     "votes": 3670
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1497.5,
+     "lower": 1490.8,
+     "upper": 1504.3,
+     "votes": 10905
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1496.4,
+     "lower": 1491.3,
+     "upper": 1501.5,
+     "votes": 21680
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1495.8,
+     "lower": 1488.3,
+     "upper": 1503.2,
+     "votes": 7467
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1494,
+     "lower": 1486.7,
+     "upper": 1501.2,
+     "votes": 7748
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1490.5,
+     "lower": 1482.2,
+     "upper": 1498.8,
+     "votes": 5590
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1488.2,
+     "lower": 1481.3,
+     "upper": 1495.2,
+     "votes": 8834
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1486.8,
+     "lower": 1480,
+     "upper": 1493.6,
+     "votes": 11015
+    },
+    {
+     "model": "Gemini 3 Pro",
+     "rating": 1485,
+     "lower": 1477.4,
+     "upper": 1492.7,
+     "votes": 6901
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1484.5,
+     "lower": 1477.9,
+     "upper": 1491,
+     "votes": 11279
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1484.4,
+     "lower": 1477.9,
+     "upper": 1490.9,
+     "votes": 11461
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1484.3,
+     "lower": 1476.8,
+     "upper": 1491.8,
+     "votes": 7481
+    },
+    {
+     "model": "ERNIE 5.1",
+     "rating": 1484,
+     "lower": 1475.9,
+     "upper": 1492.2,
+     "votes": 6239
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1481.6,
+     "lower": 1475.4,
+     "upper": 1487.7,
+     "votes": 12409
+    },
+    {
+     "model": "Qwen3.7-Max-Preview",
+     "rating": 1480.5,
+     "lower": 1457.8,
+     "upper": 1503.3,
+     "votes": 687
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "rating": 1480.4,
+     "lower": 1475.7,
+     "upper": 1485,
+     "votes": 20720
+    },
+    {
+     "model": "GLM-5.1",
+     "rating": 1479.6,
+     "lower": 1473.2,
+     "upper": 1486,
+     "votes": 10776
+    },
+    {
+     "model": "GPT-5.4 (High)",
+     "rating": 1478.4,
+     "lower": 1471.7,
+     "upper": 1485.1,
+     "votes": 10419
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1477.3,
+     "lower": 1470.6,
+     "upper": 1484,
+     "votes": 10108
+    },
+    {
+     "model": "Claude Sonnet 5.5 (xHigh)",
+     "rating": 1477.2,
+     "lower": 1466.3,
+     "upper": 1488.1,
+     "votes": 3510
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1475.2,
+     "lower": 1468.7,
+     "upper": 1481.6,
+     "votes": 11386
+    },
+    {
+     "model": "Muse Spark",
+     "rating": 1474.7,
+     "lower": 1462.1,
+     "upper": 1487.2,
+     "votes": 2328
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1473.2,
+     "lower": 1464.6,
+     "upper": 1481.8,
+     "votes": 5019
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1471.6,
+     "lower": 1457.2,
+     "upper": 1486.1,
+     "votes": 1877
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1470.9,
+     "lower": 1464.2,
+     "upper": 1477.5,
+     "votes": 10352
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1469.3,
+     "lower": 1455,
+     "upper": 1483.5,
+     "votes": 1842
+    },
+    {
+     "model": "DeepSeek-V4-Pro",
+     "rating": 1468.5,
+     "lower": 1461.4,
+     "upper": 1475.6,
+     "votes": 8915
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1203)",
+     "rating": 1467.9,
+     "lower": 1453.5,
+     "upper": 1482.4,
+     "votes": 1632
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1467.5,
+     "lower": 1459.7,
+     "upper": 1475.4,
+     "votes": 6555
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1465.8,
+     "lower": 1457.5,
+     "upper": 1474,
+     "votes": 6245
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1465.7,
+     "lower": 1436.1,
+     "upper": 1495.2,
+     "votes": 392
+    },
+    {
+     "model": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+     "rating": 1465.6,
+     "lower": 1451.7,
+     "upper": 1479.6,
+     "votes": 1833
+    },
+    {
+     "model": "Qwen3.6-Max-Preview",
+     "rating": 1464.8,
+     "lower": 1445.4,
+     "upper": 1484.2,
+     "votes": 917
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1464.5,
+     "lower": 1456.8,
+     "upper": 1472.3,
+     "votes": 6518
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1464.2,
+     "lower": 1455.7,
+     "upper": 1472.7,
+     "votes": 6675
+    },
+    {
+     "model": "DeepSeek-V4-Pro Preview (High)",
+     "rating": 1464,
+     "lower": 1456.8,
+     "upper": 1471.2,
+     "votes": 8571
+    },
+    {
+     "model": "Grok 4.5",
+     "rating": 1463.6,
+     "lower": 1455.7,
+     "upper": 1471.5,
+     "votes": 6320
+    },
+    {
+     "model": "Grok 4.20 Beta (Reasoning, 0309)",
+     "rating": 1462.8,
+     "lower": 1456.1,
+     "upper": 1469.4,
+     "votes": 10611
+    },
+    {
+     "model": "GPT-5.4",
+     "rating": 1462.5,
+     "lower": 1455.9,
+     "upper": 1469.2,
+     "votes": 10879
+    },
+    {
+     "model": "Step 5 Preview",
+     "rating": 1462.4,
+     "lower": 1448.6,
+     "upper": 1476.1,
+     "votes": 1928
+    },
+    {
+     "model": "Inkling",
+     "rating": 1462,
+     "lower": 1455.2,
+     "upper": 1468.9,
+     "votes": 9694
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1459.8,
+     "lower": 1452.7,
+     "upper": 1466.9,
+     "votes": 8541
+    },
+    {
+     "model": "MiMo-V2-Pro",
+     "rating": 1459.2,
+     "lower": 1449.7,
+     "upper": 1468.7,
+     "votes": 4037
+    },
+    {
+     "model": "GLM-5",
+     "rating": 1458.8,
+     "lower": 1450.1,
+     "upper": 1467.6,
+     "votes": 4648
+    },
+    {
+     "model": "GPT-5.1 (High)",
+     "rating": 1458.7,
+     "lower": 1451.1,
+     "upper": 1466.3,
+     "votes": 6808
+    },
+    {
+     "model": "Hy3",
+     "rating": 1458.1,
+     "lower": 1446.7,
+     "upper": 1469.5,
+     "votes": 2735
+    },
+    {
+     "model": "GLM-4.7",
+     "rating": 1457.8,
+     "lower": 1445.2,
+     "upper": 1470.4,
+     "votes": 2122
+    },
+    {
+     "model": "Kimi K2.5 (Thinking)",
+     "rating": 1457.8,
+     "lower": 1451.7,
+     "upper": 1463.8,
+     "votes": 11541
+    },
+    {
+     "model": "Qwen3-Max-Preview",
+     "rating": 1457,
+     "lower": 1447.6,
+     "upper": 1466.4,
+     "votes": 4193
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1456.9,
+     "lower": 1449.1,
+     "upper": 1464.6,
+     "votes": 6995
+    },
+    {
+     "model": "Qwen3.5-397B-A17B",
+     "rating": 1456.8,
+     "lower": 1451.4,
+     "upper": 1462.3,
+     "votes": 15747
+    },
+    {
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "rating": 1456.7,
+     "lower": 1441.4,
+     "upper": 1472.1,
+     "votes": 1475
+    },
+    {
+     "model": "GLM-4.6",
+     "rating": 1456.2,
+     "lower": 1448.3,
+     "upper": 1464.1,
+     "votes": 5899
+    },
+    {
+     "model": "Gemma 4 31B",
+     "rating": 1456,
+     "lower": 1437.2,
+     "upper": 1474.8,
+     "votes": 924
+    },
+    {
+     "model": "Grok 4.20 Multi-Agent Beta (0309)",
+     "rating": 1455,
+     "lower": 1448.4,
+     "upper": 1461.6,
+     "votes": 10455
+    },
+    {
+     "model": "Gemini 3 Flash (Minimal)",
+     "rating": 1454.7,
+     "lower": 1449.1,
+     "upper": 1460.3,
+     "votes": 14655
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1453.7,
+     "lower": 1447.5,
+     "upper": 1459.8,
+     "votes": 11400
+    },
+    {
+     "model": "amazon-nova-experimental-chat (26-02-10)",
+     "rating": 1453.6,
+     "lower": 1430.2,
+     "upper": 1477,
+     "votes": 547
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1453.3,
+     "lower": 1445.8,
+     "upper": 1460.8,
+     "votes": 7739
+    },
+    {
+     "model": "Dola Seed 2.0 Pro",
+     "rating": 1452.5,
+     "lower": 1446.4,
+     "upper": 1458.7,
+     "votes": 12455
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "rating": 1450.9,
+     "lower": 1442.5,
+     "upper": 1459.3,
+     "votes": 5625
+    },
+    {
+     "model": "DeepSeek-V3.1-Terminus",
+     "rating": 1450.5,
+     "lower": 1426.3,
+     "upper": 1474.7,
+     "votes": 569
+    },
+    {
+     "model": "ERNIE 5.0 (0110)",
+     "rating": 1450.4,
+     "lower": 1442.6,
+     "upper": 1458.2,
+     "votes": 5995
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1450,
+     "lower": 1438.9,
+     "upper": 1461.2,
+     "votes": 3327
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1449.3,
+     "lower": 1439.2,
+     "upper": 1459.3,
+     "votes": 4127
+    },
+    {
+     "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+     "rating": 1447.8,
+     "lower": 1439.8,
+     "upper": 1455.9,
+     "votes": 6000
+    },
+    {
+     "model": "Claude Sonnet 4.5 (20250929)",
+     "rating": 1446.6,
+     "lower": 1441,
+     "upper": 1452.3,
+     "votes": 13442
+    },
+    {
+     "model": "DeepSeek-V4-Flash",
+     "rating": 1446.6,
+     "lower": 1439.3,
+     "upper": 1454,
+     "votes": 8192
+    },
+    {
+     "model": "Gemma 4 26B A4B",
+     "rating": 1446.4,
+     "lower": 1427.9,
+     "upper": 1465,
+     "votes": 921
+    },
+    {
+     "model": "DeepSeek-V3.2",
+     "rating": 1446,
+     "lower": 1438.8,
+     "upper": 1453.2,
+     "votes": 7524
+    },
+    {
+     "model": "Mistral Large 3",
+     "rating": 1445.5,
+     "lower": 1440.2,
+     "upper": 1450.9,
+     "votes": 14281
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1022)",
+     "rating": 1445.3,
+     "lower": 1425.2,
+     "upper": 1465.4,
+     "votes": 787
+    },
+    {
+     "model": "Qwen3-VL-235B-A22B-Instruct",
+     "rating": 1444.6,
+     "lower": 1429.4,
+     "upper": 1459.9,
+     "votes": 1724
+    },
+    {
+     "model": "GLM-4.5",
+     "rating": 1444.4,
+     "lower": 1434.7,
+     "upper": 1454.1,
+     "votes": 3844
+    },
+    {
+     "model": "amazon-nova-experimental-chat (11-10)",
+     "rating": 1444.3,
+     "lower": 1435,
+     "upper": 1453.6,
+     "votes": 4028
+    },
+    {
+     "model": "Mistral Medium 3.1 (2508)",
+     "rating": 1444.1,
+     "lower": 1438.9,
+     "upper": 1449.3,
+     "votes": 15142
+    }
+   ]
+  },
+  "medicine": {
+   "url": "https://arena.ai/leaderboard/chat/text",
+   "published": "2026-12-24",
+   "agent": false,
+   "rows": [
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1544.1,
+     "lower": 1522.3,
+     "upper": 1566,
+     "votes": 799
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1542.4,
+     "lower": 1529.9,
+     "upper": 1555,
+     "votes": 2806
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1533.9,
+     "lower": 1519.5,
+     "upper": 1548.3,
+     "votes": 1990
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1524.4,
+     "lower": 1512.1,
+     "upper": 1536.7,
+     "votes": 2651
+    },
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1523.3,
+     "lower": 1485.6,
+     "upper": 1561,
+     "votes": 234
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1520.7,
+     "lower": 1504.5,
+     "upper": 1536.9,
+     "votes": 1601
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1520.3,
+     "lower": 1499.8,
+     "upper": 1540.9,
+     "votes": 897
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1511.1,
+     "lower": 1499.6,
+     "upper": 1522.7,
+     "votes": 3152
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1509.1,
+     "lower": 1500,
+     "upper": 1518.1,
+     "votes": 5429
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1508.2,
+     "lower": 1499.6,
+     "upper": 1516.8,
+     "votes": 7643
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1507.9,
+     "lower": 1492.3,
+     "upper": 1523.5,
+     "votes": 1616
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1503.5,
+     "lower": 1495.2,
+     "upper": 1511.7,
+     "votes": 6244
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1501.7,
+     "lower": 1480.5,
+     "upper": 1522.9,
+     "votes": 831
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1501.2,
+     "lower": 1488.2,
+     "upper": 1514.3,
+     "votes": 2366
+    },
+    {
+     "model": "Qwen3.5-Max-Preview",
+     "rating": 1498.1,
+     "lower": 1483.2,
+     "upper": 1513,
+     "votes": 1633
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1497.3,
+     "lower": 1489.2,
+     "upper": 1505.5,
+     "votes": 6536
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 1496.4,
+     "lower": 1480.4,
+     "upper": 1512.5,
+     "votes": 1584
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1496,
+     "lower": 1458.9,
+     "upper": 1533.2,
+     "votes": 254
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1495.4,
+     "lower": 1482.8,
+     "upper": 1508.1,
+     "votes": 2603
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1494.9,
+     "lower": 1485.6,
+     "upper": 1504.1,
+     "votes": 4827
+    },
+    {
+     "model": "Gemini 3 Pro",
+     "rating": 1492.3,
+     "lower": 1480.5,
+     "upper": 1504.1,
+     "votes": 2634
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1490,
+     "lower": 1480.7,
+     "upper": 1499.3,
+     "votes": 4871
+    },
+    {
+     "model": "ERNIE 5.1",
+     "rating": 1489.4,
+     "lower": 1477.7,
+     "upper": 1501.1,
+     "votes": 2845
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1486,
+     "lower": 1479,
+     "upper": 1493,
+     "votes": 9761
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1484.4,
+     "lower": 1472.7,
+     "upper": 1496.1,
+     "votes": 3088
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1484,
+     "lower": 1473.3,
+     "upper": 1494.7,
+     "votes": 3438
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1482.7,
+     "lower": 1471.8,
+     "upper": 1493.6,
+     "votes": 3334
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1482.2,
+     "lower": 1471.3,
+     "upper": 1493.2,
+     "votes": 3404
+    },
+    {
+     "model": "Qwen3.7-Max-Preview",
+     "rating": 1480.7,
+     "lower": 1446.7,
+     "upper": 1514.8,
+     "votes": 316
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1480.7,
+     "lower": 1469.9,
+     "upper": 1491.6,
+     "votes": 3318
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1480.7,
+     "lower": 1469.5,
+     "upper": 1491.9,
+     "votes": 3184
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1478.3,
+     "lower": 1468.6,
+     "upper": 1487.9,
+     "votes": 4951
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "rating": 1475.9,
+     "lower": 1468.7,
+     "upper": 1483.1,
+     "votes": 7919
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1475.4,
+     "lower": 1465.4,
+     "upper": 1485.5,
+     "votes": 3917
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1475.2,
+     "lower": 1435.7,
+     "upper": 1514.6,
+     "votes": 242
+    },
+    {
+     "model": "GLM-5.1",
+     "rating": 1473.9,
+     "lower": 1464.7,
+     "upper": 1483.1,
+     "votes": 4659
+    },
+    {
+     "model": "Muse Spark",
+     "rating": 1472.6,
+     "lower": 1453.3,
+     "upper": 1491.8,
+     "votes": 978
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1472.1,
+     "lower": 1463.3,
+     "upper": 1480.8,
+     "votes": 5339
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1203)",
+     "rating": 1470.6,
+     "lower": 1448.2,
+     "upper": 1493,
+     "votes": 689
+    },
+    {
+     "model": "Dola Seed 2.0 Pro",
+     "rating": 1470.2,
+     "lower": 1461.6,
+     "upper": 1478.8,
+     "votes": 5701
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1469.8,
+     "lower": 1457.5,
+     "upper": 1482.2,
+     "votes": 2472
+    },
+    {
+     "model": "GLM-4.7",
+     "rating": 1469.8,
+     "lower": 1449.6,
+     "upper": 1489.9,
+     "votes": 818
+    },
+    {
+     "model": "Grok 3 Preview (02-24)",
+     "rating": 1468.7,
+     "lower": 1453.4,
+     "upper": 1484,
+     "votes": 1617
+    },
+    {
+     "model": "Qwen3-Max-Preview",
+     "rating": 1468.5,
+     "lower": 1452.6,
+     "upper": 1484.4,
+     "votes": 1458
+    },
+    {
+     "model": "DeepSeek-V4-Pro Preview (High)",
+     "rating": 1468.2,
+     "lower": 1458.1,
+     "upper": 1478.4,
+     "votes": 3777
+    },
+    {
+     "model": "DeepSeek-V3.2-Exp (Thinking)",
+     "rating": 1467.7,
+     "lower": 1440.2,
+     "upper": 1495.3,
+     "votes": 438
+    },
+    {
+     "model": "DeepSeek-V3.1-Terminus (Thinking)",
+     "rating": 1467.1,
+     "lower": 1429.1,
+     "upper": 1505.1,
+     "votes": 225
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1466.1,
+     "lower": 1454.6,
+     "upper": 1477.6,
+     "votes": 2860
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1465,
+     "lower": 1455.7,
+     "upper": 1474.4,
+     "votes": 4651
+    },
+    {
+     "model": "DeepSeek-V4-Pro",
+     "rating": 1464.7,
+     "lower": 1454.7,
+     "upper": 1474.7,
+     "votes": 3969
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1464.4,
+     "lower": 1455.4,
+     "upper": 1473.4,
+     "votes": 5189
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1462.9,
+     "lower": 1450.1,
+     "upper": 1475.7,
+     "votes": 2131
+    },
+    {
+     "model": "Qwen3.6-Max-Preview",
+     "rating": 1460.7,
+     "lower": 1429.3,
+     "upper": 1492,
+     "votes": 366
+    },
+    {
+     "model": "ERNIE 5.0 (0110)",
+     "rating": 1460.4,
+     "lower": 1448.5,
+     "upper": 1472.4,
+     "votes": 2456
+    },
+    {
+     "model": "amazon-nova-experimental-chat (12-10)",
+     "rating": 1460.2,
+     "lower": 1422.6,
+     "upper": 1497.9,
+     "votes": 232
+    },
+    {
+     "model": "LongCat-Flash-Chat",
+     "rating": 1460.2,
+     "lower": 1436.9,
+     "upper": 1483.5,
+     "votes": 660
+    },
+    {
+     "model": "GPT-5.4 (High)",
+     "rating": 1458.3,
+     "lower": 1449,
+     "upper": 1467.6,
+     "votes": 4749
+    },
+    {
+     "model": "Qwen3-235B-A22B-Thinking (2507)",
+     "rating": 1457.8,
+     "lower": 1431.9,
+     "upper": 1483.7,
+     "votes": 507
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1457.7,
+     "lower": 1448.3,
+     "upper": 1467,
+     "votes": 4626
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1457,
+     "lower": 1448.1,
+     "upper": 1465.9,
+     "votes": 5094
+    },
+    {
+     "model": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+     "rating": 1456.9,
+     "lower": 1436.7,
+     "upper": 1477.1,
+     "votes": 837
+    },
+    {
+     "model": "Claude Sonnet 5.5 (xHigh)",
+     "rating": 1456.7,
+     "lower": 1440.8,
+     "upper": 1472.7,
+     "votes": 1563
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1456.4,
+     "lower": 1444.9,
+     "upper": 1467.9,
+     "votes": 2865
+    },
+    {
+     "model": "Qwen3-Next-80B-A3B-Instruct",
+     "rating": 1456.2,
+     "lower": 1439,
+     "upper": 1473.5,
+     "votes": 1175
+    },
+    {
+     "model": "Qwen3.5-397B-A17B",
+     "rating": 1456.1,
+     "lower": 1448.5,
+     "upper": 1463.8,
+     "votes": 7194
+    },
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1456.1,
+     "lower": 1433.4,
+     "upper": 1478.8,
+     "votes": 685
+    },
+    {
+     "model": "GPT-5.1 (High)",
+     "rating": 1455.5,
+     "lower": 1443.6,
+     "upper": 1467.3,
+     "votes": 2580
+    },
+    {
+     "model": "Inkling",
+     "rating": 1455.3,
+     "lower": 1445.2,
+     "upper": 1465.4,
+     "votes": 4107
+    },
+    {
+     "model": "Grok 4.20 Beta (Reasoning, 0309)",
+     "rating": 1455.2,
+     "lower": 1446,
+     "upper": 1464.3,
+     "votes": 4838
+    },
+    {
+     "model": "GLM-4.6",
+     "rating": 1454.9,
+     "lower": 1441.4,
+     "upper": 1468.4,
+     "votes": 1922
+    },
+    {
+     "model": "GLM-4.5",
+     "rating": 1454.5,
+     "lower": 1438.1,
+     "upper": 1470.8,
+     "votes": 1382
+    },
+    {
+     "model": "Grok 4.20 Multi-Agent Beta (0309)",
+     "rating": 1454.4,
+     "lower": 1445.2,
+     "upper": 1463.7,
+     "votes": 4718
+    },
+    {
+     "model": "ChatGPT-4o Latest (20250326)",
+     "rating": 1454.2,
+     "lower": 1445.1,
+     "upper": 1463.2,
+     "votes": 4576
+    },
+    {
+     "model": "GLM-5",
+     "rating": 1453.7,
+     "lower": 1440.7,
+     "upper": 1466.7,
+     "votes": 2100
+    },
+    {
+     "model": "Hunyuan T1 (20250711)",
+     "rating": 1453.6,
+     "lower": 1416.2,
+     "upper": 1491.1,
+     "votes": 262
+    },
+    {
+     "model": "Grok 4.20 Beta 1",
+     "rating": 1452.8,
+     "lower": 1439,
+     "upper": 1466.5,
+     "votes": 1990
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1451.3,
+     "lower": 1442.5,
+     "upper": 1460.1,
+     "votes": 5322
+    },
+    {
+     "model": "DeepSeek-V3.1-Terminus",
+     "rating": 1451.1,
+     "lower": 1414,
+     "upper": 1488.2,
+     "votes": 259
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1450.7,
+     "lower": 1438.6,
+     "upper": 1462.8,
+     "votes": 3015
+    },
+    {
+     "model": "Mistral Medium 3.1 (2508)",
+     "rating": 1450.3,
+     "lower": 1442.3,
+     "upper": 1458.3,
+     "votes": 5936
+    },
+    {
+     "model": "Grok 4.1 (Thinking)",
+     "rating": 1450.1,
+     "lower": 1440.7,
+     "upper": 1459.6,
+     "votes": 4401
+    },
+    {
+     "model": "Gemma 4 31B",
+     "rating": 1450,
+     "lower": 1422.1,
+     "upper": 1477.9,
+     "votes": 420
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1449.6,
+     "lower": 1429.5,
+     "upper": 1469.7,
+     "votes": 925
+    },
+    {
+     "model": "Kimi K2.5 (Thinking)",
+     "rating": 1449.4,
+     "lower": 1440.6,
+     "upper": 1458.1,
+     "votes": 5055
+    },
+    {
+     "model": "o3 (2025-04-16)",
+     "rating": 1447.7,
+     "lower": 1436.6,
+     "upper": 1458.8,
+     "votes": 3315
+    },
+    {
+     "model": "DeepSeek-V4-Flash",
+     "rating": 1447.5,
+     "lower": 1437,
+     "upper": 1458,
+     "votes": 3573
+    },
+    {
+     "model": "Gemini 3 Flash (Minimal)",
+     "rating": 1446.8,
+     "lower": 1438.9,
+     "upper": 1454.7,
+     "votes": 6527
+    },
+    {
+     "model": "Hy3",
+     "rating": 1446.6,
+     "lower": 1428.9,
+     "upper": 1464.3,
+     "votes": 1170
+    },
+    {
+     "model": "Mistral Large 3",
+     "rating": 1446.4,
+     "lower": 1438.5,
+     "upper": 1454.4,
+     "votes": 6171
+    },
+    {
+     "model": "amazon-nova-experimental-chat (11-10)",
+     "rating": 1445.9,
+     "lower": 1431.7,
+     "upper": 1460.2,
+     "votes": 1740
+    },
+    {
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "rating": 1445.9,
+     "lower": 1422.5,
+     "upper": 1469.3,
+     "votes": 607
+    },
+    {
+     "model": "GPT-5.1",
+     "rating": 1445.6,
+     "lower": 1434.2,
+     "upper": 1457,
+     "votes": 2714
+    },
+    {
+     "model": "Qwen3-235B-A22B-Instruct (2507)",
+     "rating": 1445.1,
+     "lower": 1437.1,
+     "upper": 1453,
+     "votes": 5858
+    },
+    {
+     "model": "DeepSeek-R1 (0528)",
+     "rating": 1445,
+     "lower": 1427.5,
+     "upper": 1462.5,
+     "votes": 1229
+    },
+    {
+     "model": "DeepSeek-V3.1 (Thinking)",
+     "rating": 1443.9,
+     "lower": 1421.3,
+     "upper": 1466.6,
+     "votes": 684
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1443.3,
+     "lower": 1434.5,
+     "upper": 1452.2,
+     "votes": 4844
+    },
+    {
+     "model": "Claude Sonnet 4.5 (20250929)",
+     "rating": 1443,
+     "lower": 1434.4,
+     "upper": 1451.6,
+     "votes": 5310
+    },
+    {
+     "model": "Grok 4.1",
+     "rating": 1442.6,
+     "lower": 1433.3,
+     "upper": 1451.8,
+     "votes": 4519
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1442.4,
+     "lower": 1432.1,
+     "upper": 1452.8,
+     "votes": 3761
+    },
+    {
+     "model": "Qwen3.6-Plus",
+     "rating": 1442.3,
+     "lower": 1431.6,
+     "upper": 1453,
+     "votes": 3376
+    }
+   ]
+  },
+  "business": {
+   "url": "https://arena.ai/leaderboard/chat/text",
+   "published": "2026-12-24",
+   "agent": false,
+   "rows": [
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1535.2,
+     "lower": 1509.2,
+     "upper": 1561.2,
+     "votes": 568
+    },
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1529.7,
+     "lower": 1515.8,
+     "upper": 1543.6,
+     "votes": 1944
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1517,
+     "lower": 1508.5,
+     "upper": 1525.5,
+     "votes": 6882
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1506.7,
+     "lower": 1493.5,
+     "upper": 1519.8,
+     "votes": 2240
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1498.5,
+     "lower": 1490.3,
+     "upper": 1506.7,
+     "votes": 6546
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1497.5,
+     "lower": 1491.1,
+     "upper": 1503.9,
+     "votes": 13619
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1496.7,
+     "lower": 1491.1,
+     "upper": 1502.4,
+     "votes": 16357
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1496.2,
+     "lower": 1490.6,
+     "upper": 1501.7,
+     "votes": 17423
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1495.6,
+     "lower": 1485.3,
+     "upper": 1505.8,
+     "votes": 4104
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1494.6,
+     "lower": 1485.3,
+     "upper": 1503.9,
+     "votes": 4701
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1492.7,
+     "lower": 1482.6,
+     "upper": 1502.9,
+     "votes": 4101
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1491.3,
+     "lower": 1477.9,
+     "upper": 1504.7,
+     "votes": 2131
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1491.1,
+     "lower": 1484.7,
+     "upper": 1497.5,
+     "votes": 12806
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1489.4,
+     "lower": 1481.3,
+     "upper": 1497.5,
+     "votes": 6765
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1487.5,
+     "lower": 1481.6,
+     "upper": 1493.4,
+     "votes": 18883
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 1483.4,
+     "lower": 1473.4,
+     "upper": 1493.5,
+     "votes": 4177
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1482.2,
+     "lower": 1473.8,
+     "upper": 1490.6,
+     "votes": 5929
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1482.1,
+     "lower": 1474.9,
+     "upper": 1489.4,
+     "votes": 8454
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1480.3,
+     "lower": 1473.2,
+     "upper": 1487.3,
+     "votes": 8863
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1478.1,
+     "lower": 1471.9,
+     "upper": 1484.4,
+     "votes": 13421
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1477.5,
+     "lower": 1471.1,
+     "upper": 1483.9,
+     "votes": 12958
+    },
+    {
+     "model": "GPT-5.4 (High)",
+     "rating": 1475.4,
+     "lower": 1469,
+     "upper": 1481.7,
+     "votes": 12902
+    },
+    {
+     "model": "ERNIE 5.1",
+     "rating": 1474.3,
+     "lower": 1466.6,
+     "upper": 1481.9,
+     "votes": 7677
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1472.9,
+     "lower": 1466.7,
+     "upper": 1479.2,
+     "votes": 13782
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1469.8,
+     "lower": 1462.8,
+     "upper": 1476.7,
+     "votes": 9234
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1469.6,
+     "lower": 1462.5,
+     "upper": 1476.8,
+     "votes": 8580
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1467.6,
+     "lower": 1443.9,
+     "upper": 1491.3,
+     "votes": 634
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1466.8,
+     "lower": 1459.9,
+     "upper": 1473.6,
+     "votes": 9123
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1466.6,
+     "lower": 1460.7,
+     "upper": 1472.5,
+     "votes": 14617
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1466,
+     "lower": 1458.2,
+     "upper": 1473.9,
+     "votes": 6611
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1465.8,
+     "lower": 1452.4,
+     "upper": 1479.2,
+     "votes": 2117
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1465,
+     "lower": 1442.6,
+     "upper": 1487.3,
+     "votes": 710
+    },
+    {
+     "model": "Qwen3.5-Max-Preview",
+     "rating": 1463.5,
+     "lower": 1454.4,
+     "upper": 1472.7,
+     "votes": 4461
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1463.5,
+     "lower": 1457.4,
+     "upper": 1469.6,
+     "votes": 13810
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1462.4,
+     "lower": 1448.9,
+     "upper": 1476,
+     "votes": 2126
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1462.2,
+     "lower": 1454.4,
+     "upper": 1470,
+     "votes": 7440
+    },
+    {
+     "model": "Claude Sonnet 5.5 (xHigh)",
+     "rating": 1461.7,
+     "lower": 1451.1,
+     "upper": 1472.3,
+     "votes": 3761
+    },
+    {
+     "model": "Muse Spark",
+     "rating": 1461.4,
+     "lower": 1450,
+     "upper": 1472.9,
+     "votes": 2833
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1459.6,
+     "lower": 1454.8,
+     "upper": 1464.5,
+     "votes": 25344
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1458.9,
+     "lower": 1451.9,
+     "upper": 1466,
+     "votes": 8855
+    },
+    {
+     "model": "Gemini 3 Pro",
+     "rating": 1458.4,
+     "lower": 1451.1,
+     "upper": 1465.7,
+     "votes": 7705
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1457.8,
+     "lower": 1451.4,
+     "upper": 1464.1,
+     "votes": 12481
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1457.7,
+     "lower": 1450.3,
+     "upper": 1465.1,
+     "votes": 7966
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1457.5,
+     "lower": 1451.1,
+     "upper": 1464,
+     "votes": 12739
+    },
+    {
+     "model": "GPT-5.4",
+     "rating": 1457.2,
+     "lower": 1450.9,
+     "upper": 1463.5,
+     "votes": 13641
+    },
+    {
+     "model": "GLM-5.1",
+     "rating": 1454,
+     "lower": 1447.9,
+     "upper": 1460,
+     "votes": 12725
+    },
+    {
+     "model": "MiMo-V2.6-Flash",
+     "rating": 1453.2,
+     "lower": 1445.2,
+     "upper": 1461.2,
+     "votes": 7820
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1453.1,
+     "lower": 1446.8,
+     "upper": 1459.4,
+     "votes": 12479
+    },
+    {
+     "model": "amazon-nova-experimental-chat (26-02-10)",
+     "rating": 1451,
+     "lower": 1428.9,
+     "upper": 1473,
+     "votes": 635
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1449.7,
+     "lower": 1443.1,
+     "upper": 1456.3,
+     "votes": 10179
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1448.5,
+     "lower": 1442.8,
+     "upper": 1454.2,
+     "votes": 13958
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1447.6,
+     "lower": 1439.5,
+     "upper": 1455.7,
+     "votes": 5717
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1447.4,
+     "lower": 1437.6,
+     "upper": 1457.1,
+     "votes": 4426
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1447.2,
+     "lower": 1440.1,
+     "upper": 1454.3,
+     "votes": 8922
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1445.7,
+     "lower": 1438.3,
+     "upper": 1453.2,
+     "votes": 7782
+    },
+    {
+     "model": "Qwen3.7-Max-Preview",
+     "rating": 1443.7,
+     "lower": 1423.3,
+     "upper": 1464.2,
+     "votes": 862
+    },
+    {
+     "model": "Step 5 Preview",
+     "rating": 1443.5,
+     "lower": 1430,
+     "upper": 1456.9,
+     "votes": 2117
+    },
+    {
+     "model": "DeepSeek-V4-Pro",
+     "rating": 1442.9,
+     "lower": 1436.3,
+     "upper": 1449.6,
+     "votes": 11163
+    },
+    {
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "rating": 1442.6,
+     "lower": 1428.4,
+     "upper": 1456.8,
+     "votes": 1756
+    },
+    {
+     "model": "Grok 4.5",
+     "rating": 1440.8,
+     "lower": 1433.3,
+     "upper": 1448.3,
+     "votes": 7432
+    },
+    {
+     "model": "Qwen3.8-27B",
+     "rating": 1440.5,
+     "lower": 1432.8,
+     "upper": 1448.2,
+     "votes": 7160
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "rating": 1439.9,
+     "lower": 1435.4,
+     "upper": 1444.4,
+     "votes": 22687
+    },
+    {
+     "model": "GPT-5.6 Luna (xHigh)",
+     "rating": 1439.7,
+     "lower": 1432.2,
+     "upper": 1447.2,
+     "votes": 7585
+    },
+    {
+     "model": "Claude Sonnet 4.5 (20250929)",
+     "rating": 1439.6,
+     "lower": 1434.3,
+     "upper": 1444.9,
+     "votes": 15679
+    },
+    {
+     "model": "MiMo-V2-Pro",
+     "rating": 1439.1,
+     "lower": 1430.3,
+     "upper": 1447.8,
+     "votes": 4957
+    },
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1438.4,
+     "lower": 1423.8,
+     "upper": 1453,
+     "votes": 1744
+    },
+    {
+     "model": "Dola Seed 2.0 Pro",
+     "rating": 1438.3,
+     "lower": 1432.6,
+     "upper": 1444.1,
+     "votes": 15247
+    },
+    {
+     "model": "Inkling",
+     "rating": 1438.2,
+     "lower": 1431.7,
+     "upper": 1444.7,
+     "votes": 11011
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1438.2,
+     "lower": 1427.1,
+     "upper": 1449.2,
+     "votes": 3423
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1437,
+     "lower": 1430.3,
+     "upper": 1443.8,
+     "votes": 10002
+    },
+    {
+     "model": "Qwen3-Max-Preview",
+     "rating": 1436.6,
+     "lower": 1428.1,
+     "upper": 1445.2,
+     "votes": 5112
+    },
+    {
+     "model": "Qwen3.5-397B-A17B",
+     "rating": 1435.5,
+     "lower": 1430.4,
+     "upper": 1440.7,
+     "votes": 19192
+    },
+    {
+     "model": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+     "rating": 1435.2,
+     "lower": 1422.4,
+     "upper": 1447.9,
+     "votes": 2242
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1433.8,
+     "lower": 1426.6,
+     "upper": 1441.1,
+     "votes": 8168
+    },
+    {
+     "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+     "rating": 1433.6,
+     "lower": 1426.1,
+     "upper": 1441.1,
+     "votes": 6990
+    },
+    {
+     "model": "GPT-5.2 Chat (20260210)",
+     "rating": 1433.5,
+     "lower": 1426,
+     "upper": 1441.1,
+     "votes": 6924
+    },
+    {
+     "model": "MiMo-V2.5",
+     "rating": 1433,
+     "lower": 1425.8,
+     "upper": 1440.1,
+     "votes": 9489
+    },
+    {
+     "model": "Qwen3-VL-235B-A22B-Instruct",
+     "rating": 1432.9,
+     "lower": 1419.2,
+     "upper": 1446.7,
+     "votes": 2217
+    },
+    {
+     "model": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+     "rating": 1432.4,
+     "lower": 1427.1,
+     "upper": 1437.7,
+     "votes": 15914
+    },
+    {
+     "model": "Grok 4.20 Beta (Reasoning, 0309)",
+     "rating": 1432.2,
+     "lower": 1426,
+     "upper": 1438.4,
+     "votes": 13145
+    },
+    {
+     "model": "Qwen3.6-Plus",
+     "rating": 1430.9,
+     "lower": 1423.9,
+     "upper": 1437.9,
+     "votes": 9867
+    },
+    {
+     "model": "GPT-5.1 (High)",
+     "rating": 1430.8,
+     "lower": 1423.6,
+     "upper": 1438,
+     "votes": 7700
+    },
+    {
+     "model": "Gemma 4 31B",
+     "rating": 1430.3,
+     "lower": 1413.6,
+     "upper": 1447.1,
+     "votes": 1173
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1430.1,
+     "lower": 1403.9,
+     "upper": 1456.2,
+     "votes": 501
+    },
+    {
+     "model": "Gemma 4 26B A4B",
+     "rating": 1429.8,
+     "lower": 1413,
+     "upper": 1446.7,
+     "votes": 1115
+    },
+    {
+     "model": "GLM-5",
+     "rating": 1429.8,
+     "lower": 1421.8,
+     "upper": 1437.8,
+     "votes": 5845
+    },
+    {
+     "model": "GLM-4.7",
+     "rating": 1429.6,
+     "lower": 1417.4,
+     "upper": 1441.8,
+     "votes": 2278
+    },
+    {
+     "model": "Hy3",
+     "rating": 1429.3,
+     "lower": 1418.7,
+     "upper": 1439.9,
+     "votes": 3268
+    },
+    {
+     "model": "LongCat-Flash-Chat",
+     "rating": 1428.9,
+     "lower": 1416.1,
+     "upper": 1441.7,
+     "votes": 2137
+    },
+    {
+     "model": "MiMo-V2-Omni",
+     "rating": 1428.6,
+     "lower": 1418.8,
+     "upper": 1438.4,
+     "votes": 4094
+    },
+    {
+     "model": "ERNIE 5.0 (0110)",
+     "rating": 1427.8,
+     "lower": 1420.6,
+     "upper": 1435.1,
+     "votes": 6957
+    },
+    {
+     "model": "Qwen3.6-Max-Preview",
+     "rating": 1427.7,
+     "lower": 1409.5,
+     "upper": 1446,
+     "votes": 1066
+    },
+    {
+     "model": "DeepSeek-V4-Pro Preview (High)",
+     "rating": 1427.1,
+     "lower": 1420.4,
+     "upper": 1433.9,
+     "votes": 10825
+    },
+    {
+     "model": "Kimi K2.5 (Thinking)",
+     "rating": 1426.5,
+     "lower": 1420.8,
+     "upper": 1432.2,
+     "votes": 14149
+    },
+    {
+     "model": "MiniMax-M3",
+     "rating": 1426.5,
+     "lower": 1420.7,
+     "upper": 1432.2,
+     "votes": 15834
+    },
+    {
+     "model": "ChatGPT-4o Latest (20250326)",
+     "rating": 1425.4,
+     "lower": 1419.9,
+     "upper": 1431,
+     "votes": 13528
+    },
+    {
+     "model": "Mistral Medium 3.5",
+     "rating": 1425.2,
+     "lower": 1412.4,
+     "upper": 1437.9,
+     "votes": 2232
+    },
+    {
+     "model": "DeepSeek-V4-Flash",
+     "rating": 1424.8,
+     "lower": 1417.9,
+     "upper": 1431.7,
+     "votes": 10218
+    },
+    {
+     "model": "Grok 4.20 Beta 1",
+     "rating": 1424.8,
+     "lower": 1416.3,
+     "upper": 1433.3,
+     "votes": 5292
+    },
+    {
+     "model": "amazon-nova-experimental-chat (12-10)",
+     "rating": 1424.4,
+     "lower": 1401.3,
+     "upper": 1447.5,
+     "votes": 600
+    }
+   ]
+  },
+  "document": {
+   "url": "https://arena.ai/leaderboard/chat/document",
+   "published": "2026-12-23",
+   "agent": false,
+   "rows": [
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1585.5,
+     "lower": 1556.6,
+     "upper": 1614.3,
+     "votes": 509
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1513,
+     "lower": 1497.7,
+     "upper": 1528.3,
+     "votes": 1437
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1508.7,
+     "lower": 1502.9,
+     "upper": 1514.4,
+     "votes": 15999
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1507.1,
+     "lower": 1500.6,
+     "upper": 1513.5,
+     "votes": 29264
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1506.8,
+     "lower": 1501.5,
+     "upper": 1512.2,
+     "votes": 46993
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1496.5,
+     "lower": 1489.8,
+     "upper": 1503.2,
+     "votes": 12276
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1495.3,
+     "lower": 1488.7,
+     "upper": 1501.8,
+     "votes": 23174
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1495.2,
+     "lower": 1488.7,
+     "upper": 1501.7,
+     "votes": 23501
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1484.8,
+     "lower": 1479.3,
+     "upper": 1490.2,
+     "votes": 27118
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1484.2,
+     "lower": 1477.3,
+     "upper": 1491.1,
+     "votes": 11832
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1482.3,
+     "lower": 1476.3,
+     "upper": 1488.3,
+     "votes": 60780
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1481.9,
+     "lower": 1474.9,
+     "upper": 1488.9,
+     "votes": 11230
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1480.6,
+     "lower": 1475.2,
+     "upper": 1486,
+     "votes": 27581
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1477.8,
+     "lower": 1471.4,
+     "upper": 1484.2,
+     "votes": 12462
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1474.3,
+     "lower": 1467.3,
+     "upper": 1481.3,
+     "votes": 11992
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1472.2,
+     "lower": 1467.2,
+     "upper": 1477.1,
+     "votes": 24709
+    },
+    {
+     "model": "GPT-5.4",
+     "rating": 1472.2,
+     "lower": 1466.1,
+     "upper": 1478.3,
+     "votes": 34977
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1469.6,
+     "lower": 1462.8,
+     "upper": 1476.5,
+     "votes": 11531
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1469.6,
+     "lower": 1461.8,
+     "upper": 1477.5,
+     "votes": 8095
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1467.2,
+     "lower": 1460.7,
+     "upper": 1473.7,
+     "votes": 11301
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1465.7,
+     "lower": 1455.4,
+     "upper": 1476,
+     "votes": 8302
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1464.7,
+     "lower": 1458.3,
+     "upper": 1471.2,
+     "votes": 14609
+    },
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1463.1,
+     "lower": 1450.3,
+     "upper": 1475.8,
+     "votes": 2795
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1462.7,
+     "lower": 1455.5,
+     "upper": 1469.8,
+     "votes": 8839
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1461.6,
+     "lower": 1452.3,
+     "upper": 1470.9,
+     "votes": 4183
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1461.1,
+     "lower": 1453.2,
+     "upper": 1469,
+     "votes": 6776
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1459.2,
+     "lower": 1452.6,
+     "upper": 1465.9,
+     "votes": 10941
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1455,
+     "lower": 1444.1,
+     "upper": 1465.8,
+     "votes": 2993
+    },
+    {
+     "model": "GPT-5.6 Luna (xHigh)",
+     "rating": 1454.1,
+     "lower": 1447,
+     "upper": 1461.2,
+     "votes": 8725
+    },
+    {
+     "model": "Grok 4.5",
+     "rating": 1451.8,
+     "lower": 1444.1,
+     "upper": 1459.5,
+     "votes": 7372
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1450.3,
+     "lower": 1442.7,
+     "upper": 1458,
+     "votes": 11784
+    },
+    {
+     "model": "Claude Sonnet 4.5 (20250929)",
+     "rating": 1449.5,
+     "lower": 1443.3,
+     "upper": 1455.7,
+     "votes": 32784
+    },
+    {
+     "model": "Muse Spark",
+     "rating": 1444.9,
+     "lower": 1426.7,
+     "upper": 1463,
+     "votes": 1115
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1442.8,
+     "lower": 1437.5,
+     "upper": 1448.2,
+     "votes": 51987
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1438.1,
+     "lower": 1431.3,
+     "upper": 1445,
+     "votes": 9713
+    },
+    {
+     "model": "MiniMax-M3",
+     "rating": 1436.9,
+     "lower": 1428.7,
+     "upper": 1445.1,
+     "votes": 6582
+    },
+    {
+     "model": "Grok 4.6 (High)",
+     "rating": 1436,
+     "lower": 1429,
+     "upper": 1442.9,
+     "votes": 11639
+    },
+    {
+     "model": "Gemma 4 31B",
+     "rating": 1434.6,
+     "lower": 1427.9,
+     "upper": 1441.3,
+     "votes": 15681
+    },
+    {
+     "model": "Gemini 3 Pro",
+     "rating": 1434.1,
+     "lower": 1425.3,
+     "upper": 1443,
+     "votes": 11315
+    },
+    {
+     "model": "Kimi K2.5 (Thinking)",
+     "rating": 1431.1,
+     "lower": 1424.3,
+     "upper": 1437.9,
+     "votes": 22464
+    },
+    {
+     "model": "GPT-6.2 Astra (Max)",
+     "rating": 1430.2,
+     "lower": 1416.8,
+     "upper": 1443.6,
+     "votes": 2703
+    },
+    {
+     "model": "Inkling 2 Small",
+     "rating": 1427.2,
+     "lower": 1414.9,
+     "upper": 1439.4,
+     "votes": 2849
+    },
+    {
+     "model": "Qwen3.5-397B-A17B",
+     "rating": 1424.2,
+     "lower": 1417.5,
+     "upper": 1431,
+     "votes": 20088
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "rating": 1422.9,
+     "lower": 1416.7,
+     "upper": 1429.2,
+     "votes": 26517
+    },
+    {
+     "model": "Claude Haiku 4.5 (20251001)",
+     "rating": 1420.2,
+     "lower": 1414.8,
+     "upper": 1425.7,
+     "votes": 39244
+    },
+    {
+     "model": "Grok 4.20 Beta (Reasoning, 0309)",
+     "rating": 1417.7,
+     "lower": 1410.6,
+     "upper": 1424.7,
+     "votes": 21801
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1414.9,
+     "lower": 1405.4,
+     "upper": 1424.3,
+     "votes": 7518
+    },
+    {
+     "model": "Mistral 5 Flash (max)",
+     "rating": 1413.6,
+     "lower": 1399.3,
+     "upper": 1428,
+     "votes": 2894
+    },
+    {
+     "model": "GPT-5.2 (High)",
+     "rating": 1404.7,
+     "lower": 1395.3,
+     "upper": 1414.1,
+     "votes": 7533
+    },
+    {
+     "model": "GPT-5.5 Instant",
+     "rating": 1403.6,
+     "lower": 1395.6,
+     "upper": 1411.5,
+     "votes": 8803
+    },
+    {
+     "model": "GPT-5.1",
+     "rating": 1403.2,
+     "lower": 1394,
+     "upper": 1412.5,
+     "votes": 8708
+    },
+    {
+     "model": "GPT-5.2",
+     "rating": 1402.4,
+     "lower": 1396.4,
+     "upper": 1408.4,
+     "votes": 29609
+    },
+    {
+     "model": "Mistral 5 Nano (max)",
+     "rating": 1384.4,
+     "lower": 1370.1,
+     "upper": 1398.7,
+     "votes": 3007
+    },
+    {
+     "model": "Inkling 2 Mini",
+     "rating": 1382.1,
+     "lower": 1369.7,
+     "upper": 1394.5,
+     "votes": 2951
+    }
+   ]
+  },
+  "writing": {
+   "url": "https://arena.ai/leaderboard/chat/text",
+   "published": "2026-12-24",
+   "agent": false,
+   "rows": [
+    {
+     "model": "Gemini 4 Carbon (High)",
+     "rating": 1560.7,
+     "lower": 1548.6,
+     "upper": 1572.8,
+     "votes": 3332
+    },
+    {
+     "model": "GPT-6.3 Astra (Max)",
+     "rating": 1550.1,
+     "lower": 1529.9,
+     "upper": 1570.3,
+     "votes": 1128
+    },
+    {
+     "model": "Gemini 4 Argon (High)",
+     "rating": 1537.5,
+     "lower": 1529.5,
+     "upper": 1545.5,
+     "votes": 10508
+    },
+    {
+     "model": "Gemini 4 Neon (xHigh)",
+     "rating": 1536.5,
+     "lower": 1525,
+     "upper": 1548.1,
+     "votes": 3607
+    },
+    {
+     "model": "Claude Opus 5.5 (High)",
+     "rating": 1528.8,
+     "lower": 1519.3,
+     "upper": 1538.3,
+     "votes": 5978
+    },
+    {
+     "model": "Gemini 4 Hydrogen (xHigh)",
+     "rating": 1518.9,
+     "lower": 1507.4,
+     "upper": 1530.4,
+     "votes": 3538
+    },
+    {
+     "model": "Gemini Helium (xHigh)",
+     "rating": 1517.8,
+     "lower": 1498.8,
+     "upper": 1536.8,
+     "votes": 1288
+    },
+    {
+     "model": "Claude Fable 5.1 (Max)",
+     "rating": 1515.7,
+     "lower": 1506.9,
+     "upper": 1524.5,
+     "votes": 6427
+    },
+    {
+     "model": "Claude Fable 5.2 (Max)",
+     "rating": 1512.1,
+     "lower": 1499,
+     "upper": 1525.2,
+     "votes": 2539
+    },
+    {
+     "model": "Claude Opus 4.6 (High)",
+     "rating": 1503.9,
+     "lower": 1497.9,
+     "upper": 1510,
+     "votes": 15425
+    },
+    {
+     "model": "Gemini 3.8 Flash (High)",
+     "rating": 1499.1,
+     "lower": 1493.5,
+     "upper": 1504.7,
+     "votes": 29431
+    },
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1495,
+     "lower": 1487.8,
+     "upper": 1502.2,
+     "votes": 9685
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1493.9,
+     "lower": 1486,
+     "upper": 1501.8,
+     "votes": 8083
+    },
+    {
+     "model": "Muse Wonder (Max)",
+     "rating": 1488.5,
+     "lower": 1479.3,
+     "upper": 1497.6,
+     "votes": 6167
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1487.2,
+     "lower": 1480.9,
+     "upper": 1493.6,
+     "votes": 16345
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1486.8,
+     "lower": 1479.9,
+     "upper": 1493.7,
+     "votes": 11457
+    },
+    {
+     "model": "Gemini 3.7 Flash (High)",
+     "rating": 1486.5,
+     "lower": 1478.4,
+     "upper": 1494.7,
+     "votes": 7293
+    },
+    {
+     "model": "Qwen3.8-Max",
+     "rating": 1484.3,
+     "lower": 1477.2,
+     "upper": 1491.4,
+     "votes": 10675
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1482.8,
+     "lower": 1476.9,
+     "upper": 1488.6,
+     "votes": 15677
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1482.5,
+     "lower": 1477.3,
+     "upper": 1487.7,
+     "votes": 24368
+    },
+    {
+     "model": "Gemini 3 Pro",
+     "rating": 1481.5,
+     "lower": 1473.4,
+     "upper": 1489.6,
+     "votes": 6454
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1479.2,
+     "lower": 1472.4,
+     "upper": 1486.1,
+     "votes": 11653
+    },
+    {
+     "model": "Claude Opus 5.6 (Medium)",
+     "rating": 1474.3,
+     "lower": 1452.3,
+     "upper": 1496.4,
+     "votes": 793
+    },
+    {
+     "model": "Claude Sonnet 5.6 (Medium)",
+     "rating": 1472.6,
+     "lower": 1451.4,
+     "upper": 1493.8,
+     "votes": 850
+    },
+    {
+     "model": "Muse Spark 1.3 (Max)",
+     "rating": 1470.8,
+     "lower": 1463.2,
+     "upper": 1478.4,
+     "votes": 9339
+    },
+    {
+     "model": "MiMo-V2.6-Pro",
+     "rating": 1470.7,
+     "lower": 1449.7,
+     "upper": 1491.8,
+     "votes": 802
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1470.5,
+     "lower": 1463.2,
+     "upper": 1477.8,
+     "votes": 9141
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1468.1,
+     "lower": 1460.9,
+     "upper": 1475.3,
+     "votes": 9152
+    },
+    {
+     "model": "Qwen3.5-Max-Preview",
+     "rating": 1466.7,
+     "lower": 1455.9,
+     "upper": 1477.5,
+     "votes": 3245
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1465.7,
+     "lower": 1457.7,
+     "upper": 1473.7,
+     "votes": 7265
+    },
+    {
+     "model": "Claude Sonnet 5.5 (xHigh)",
+     "rating": 1464.6,
+     "lower": 1455.2,
+     "upper": 1474.1,
+     "votes": 5581
+    },
+    {
+     "model": "GLM-5.2 (Max)",
+     "rating": 1459.5,
+     "lower": 1452.7,
+     "upper": 1466.3,
+     "votes": 10699
+    },
+    {
+     "model": "GLM-5.3 (Max)",
+     "rating": 1458.3,
+     "lower": 1451,
+     "upper": 1465.5,
+     "votes": 10191
+    },
+    {
+     "model": "Muse Spark",
+     "rating": 1458.1,
+     "lower": 1444.3,
+     "upper": 1471.9,
+     "votes": 1978
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1458,
+     "lower": 1451.2,
+     "upper": 1464.9,
+     "votes": 11215
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1456.3,
+     "lower": 1447.1,
+     "upper": 1465.6,
+     "votes": 4763
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1455.4,
+     "lower": 1448.8,
+     "upper": 1461.9,
+     "votes": 12399
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "rating": 1453.8,
+     "lower": 1448.7,
+     "upper": 1458.9,
+     "votes": 17510
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1453.6,
+     "lower": 1447.1,
+     "upper": 1460.1,
+     "votes": 12740
+    },
+    {
+     "model": "GLM-5.1",
+     "rating": 1453.4,
+     "lower": 1447.2,
+     "upper": 1459.6,
+     "votes": 13010
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1451.3,
+     "lower": 1444.8,
+     "upper": 1457.8,
+     "votes": 12997
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1450.8,
+     "lower": 1443.4,
+     "upper": 1458.2,
+     "votes": 9170
+    },
+    {
+     "model": "Qwen3.7-Max-Preview",
+     "rating": 1446.7,
+     "lower": 1419.6,
+     "upper": 1473.7,
+     "votes": 497
+    },
+    {
+     "model": "DeepSeek-V4-Pro",
+     "rating": 1446.6,
+     "lower": 1439.4,
+     "upper": 1453.8,
+     "votes": 9461
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1446.4,
+     "lower": 1439.9,
+     "upper": 1452.9,
+     "votes": 12399
+    },
+    {
+     "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+     "rating": 1444.3,
+     "lower": 1436,
+     "upper": 1452.6,
+     "votes": 5609
+    },
+    {
+     "model": "Kimi K3.2 Flash (Max)",
+     "rating": 1443.8,
+     "lower": 1418.2,
+     "upper": 1469.5,
+     "votes": 570
+    },
+    {
+     "model": "Muse Spark 1.2 (xHigh)",
+     "rating": 1443.8,
+     "lower": 1434.4,
+     "upper": 1453.1,
+     "votes": 5534
+    },
+    {
+     "model": "Claude Opus 4.5 (20251101)",
+     "rating": 1442.7,
+     "lower": 1436.4,
+     "upper": 1449.1,
+     "votes": 11185
+    },
+    {
+     "model": "Kimi K3.1 Pro (Max)",
+     "rating": 1442.6,
+     "lower": 1430.9,
+     "upper": 1454.2,
+     "votes": 3437
+    },
+    {
+     "model": "GLM-5.3-Flash",
+     "rating": 1442,
+     "lower": 1435.8,
+     "upper": 1448.2,
+     "votes": 17458
+    },
+    {
+     "model": "Claude Sonnet 4.5 (20250929)",
+     "rating": 1441.9,
+     "lower": 1435.9,
+     "upper": 1447.9,
+     "votes": 12204
+    },
+    {
+     "model": "DeepSeek-V4-Pro Preview (High)",
+     "rating": 1441.4,
+     "lower": 1434.1,
+     "upper": 1448.7,
+     "votes": 9145
+    },
+    {
+     "model": "Grok 4.5",
+     "rating": 1441.1,
+     "lower": 1433.4,
+     "upper": 1448.7,
+     "votes": 7974
+    },
+    {
+     "model": "ERNIE 5.1",
+     "rating": 1440.4,
+     "lower": 1432.1,
+     "upper": 1448.8,
+     "votes": 6298
+    },
+    {
+     "model": "Grok 4.20 Beta 1",
+     "rating": 1439,
+     "lower": 1429.3,
+     "upper": 1448.7,
+     "votes": 4077
+    },
+    {
+     "model": "DeepSeek-V4-Pro (High, 20260813)",
+     "rating": 1439,
+     "lower": 1424.9,
+     "upper": 1453,
+     "votes": 1905
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1438.3,
+     "lower": 1430.7,
+     "upper": 1445.9,
+     "votes": 7560
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1437.6,
+     "lower": 1431.5,
+     "upper": 1443.7,
+     "votes": 14176
+    },
+    {
+     "model": "GPT-5.4 (High)",
+     "rating": 1437,
+     "lower": 1430.2,
+     "upper": 1443.9,
+     "votes": 10852
+    },
+    {
+     "model": "GLM-5",
+     "rating": 1437,
+     "lower": 1428.1,
+     "upper": 1446,
+     "votes": 4788
+    },
+    {
+     "model": "Grok 4.20 Multi-Agent Beta (0309)",
+     "rating": 1436.5,
+     "lower": 1429.8,
+     "upper": 1443.2,
+     "votes": 10988
+    },
+    {
+     "model": "Muse Spark 1.1",
+     "rating": 1435.6,
+     "lower": 1428.5,
+     "upper": 1442.7,
+     "votes": 9545
+    },
+    {
+     "model": "Qwen3.6-Max-Preview",
+     "rating": 1435.1,
+     "lower": 1412.5,
+     "upper": 1457.6,
+     "votes": 742
+    },
+    {
+     "model": "Gemini 3 Flash (Minimal)",
+     "rating": 1434.9,
+     "lower": 1429.1,
+     "upper": 1440.7,
+     "votes": 14826
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1434.6,
+     "lower": 1428.1,
+     "upper": 1441.1,
+     "votes": 12044
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1433.2,
+     "lower": 1425,
+     "upper": 1441.5,
+     "votes": 6149
+    },
+    {
+     "model": "Grok 4.20 Beta (Reasoning, 0309)",
+     "rating": 1432.3,
+     "lower": 1425.6,
+     "upper": 1439,
+     "votes": 11154
+    },
+    {
+     "model": "Grok 4.6 (High)",
+     "rating": 1428.2,
+     "lower": 1420.3,
+     "upper": 1436.2,
+     "votes": 7631
+    },
+    {
+     "model": "Muse Ember 1.0 (Max)",
+     "rating": 1427.3,
+     "lower": 1415.8,
+     "upper": 1438.8,
+     "votes": 3557
+    },
+    {
+     "model": "GPT-5.1 (High)",
+     "rating": 1426.6,
+     "lower": 1418.6,
+     "upper": 1434.7,
+     "votes": 6165
+    },
+    {
+     "model": "ERNIE 5.0 (0110)",
+     "rating": 1426.3,
+     "lower": 1418.1,
+     "upper": 1434.5,
+     "votes": 5642
+    },
+    {
+     "model": "GPT-5.4",
+     "rating": 1425.9,
+     "lower": 1419.2,
+     "upper": 1432.7,
+     "votes": 11072
+    },
+    {
+     "model": "GPT-6 Astra (Max)",
+     "rating": 1425.4,
+     "lower": 1416.2,
+     "upper": 1434.5,
+     "votes": 5775
+    },
+    {
+     "model": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+     "rating": 1423.8,
+     "lower": 1417.9,
+     "upper": 1429.7,
+     "votes": 12476
+    },
+    {
+     "model": "MiniMax-M4",
+     "rating": 1422.6,
+     "lower": 1404.5,
+     "upper": 1440.6,
+     "votes": 1207
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "rating": 1421.9,
+     "lower": 1413.9,
+     "upper": 1429.8,
+     "votes": 7174
+    },
+    {
+     "model": "Kimi K2.5 (Thinking)",
+     "rating": 1421.2,
+     "lower": 1415.1,
+     "upper": 1427.4,
+     "votes": 11965
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1203)",
+     "rating": 1421.1,
+     "lower": 1406,
+     "upper": 1436.2,
+     "votes": 1553
+    },
+    {
+     "model": "GPT-6.1 Sol (Max)",
+     "rating": 1419.6,
+     "lower": 1409.5,
+     "upper": 1429.7,
+     "votes": 4739
+    },
+    {
+     "model": "GPT-5.5 Instant",
+     "rating": 1417.9,
+     "lower": 1408.2,
+     "upper": 1427.6,
+     "votes": 4233
+    },
+    {
+     "model": "ERNIE-5.0-Preview (1022)",
+     "rating": 1416.3,
+     "lower": 1394.5,
+     "upper": 1438.1,
+     "votes": 734
+    },
+    {
+     "model": "Gemma 4 31B",
+     "rating": 1416.1,
+     "lower": 1397.4,
+     "upper": 1434.8,
+     "votes": 967
+    },
+    {
+     "model": "Step 5 Preview",
+     "rating": 1415.8,
+     "lower": 1403.2,
+     "upper": 1428.3,
+     "votes": 2603
+    },
+    {
+     "model": "MiMo-V2-Pro",
+     "rating": 1415.8,
+     "lower": 1405.6,
+     "upper": 1425.9,
+     "votes": 3673
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1414.2,
+     "lower": 1407.2,
+     "upper": 1421.3,
+     "votes": 10350
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1414.1,
+     "lower": 1407.2,
+     "upper": 1420.9,
+     "votes": 10874
+    },
+    {
+     "model": "Grok 3 Preview (02-24)",
+     "rating": 1414,
+     "lower": 1404.8,
+     "upper": 1423.1,
+     "votes": 4706
+    },
+    {
+     "model": "GLM-4.6",
+     "rating": 1411.9,
+     "lower": 1403.4,
+     "upper": 1420.4,
+     "votes": 5080
+    },
+    {
+     "model": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+     "rating": 1411.6,
+     "lower": 1403.9,
+     "upper": 1419.3,
+     "votes": 6812
+    },
+    {
+     "model": "Grok 4.1",
+     "rating": 1411.2,
+     "lower": 1404.6,
+     "upper": 1417.8,
+     "votes": 9908
+    },
+    {
+     "model": "Claude Opus 4.1 (20250805)",
+     "rating": 1410,
+     "lower": 1403.8,
+     "upper": 1416.3,
+     "votes": 10766
+    },
+    {
+     "model": "Dola Seed 2.0 Pro",
+     "rating": 1407.5,
+     "lower": 1401.3,
+     "upper": 1413.7,
+     "votes": 12866
+    },
+    {
+     "model": "Hy3",
+     "rating": 1406,
+     "lower": 1395.8,
+     "upper": 1416.1,
+     "votes": 3854
+    },
+    {
+     "model": "DeepSeek-R1 (0528)",
+     "rating": 1405.1,
+     "lower": 1392.7,
+     "upper": 1417.5,
+     "votes": 2406
+    },
+    {
+     "model": "ChatGPT-4o Latest (20250326)",
+     "rating": 1404.5,
+     "lower": 1398.6,
+     "upper": 1410.4,
+     "votes": 11439
+    },
+    {
+     "model": "GPT-6.1 Terra (Max)",
+     "rating": 1404.5,
+     "lower": 1393,
+     "upper": 1415.9,
+     "votes": 3588
+    },
+    {
+     "model": "Grok 4.1 (Thinking)",
+     "rating": 1403.8,
+     "lower": 1397.3,
+     "upper": 1410.3,
+     "votes": 9971
+    },
+    {
+     "model": "Qwen3.6-Plus",
+     "rating": 1403.5,
+     "lower": 1395.7,
+     "upper": 1411.4,
+     "votes": 7021
+    },
+    {
+     "model": "GPT-6.2 Astra (Max)",
+     "rating": 1403.2,
+     "lower": 1392.8,
+     "upper": 1413.6,
+     "votes": 4189
+    }
+   ]
+  }
+ }
+}

@@ -17,7 +17,8 @@
     "import:models-dev": "bun scripts/import-models-dev.mjs",
     "extract-scores": "bun scripts/extract-scores.mjs",
     "generate:manifest": "bun scripts/generate-manifest.mjs",
-    "sync:prices": "node scripts/sync-prices.mjs"
+    "sync:prices": "node scripts/sync-prices.mjs",
+    "sync:arena": "node scripts/sync-arena.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
