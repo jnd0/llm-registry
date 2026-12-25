@@ -2,6 +2,118 @@ import { SourceRecord } from "@/types";
 
 export const sources: SourceRecord[] = [
   {
+    id: "anthropic-opus-56-card",
+    name: "Claude Opus 5.6 and Sonnet 5.6 system card, pp. 218–219",
+    url: "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=218",
+    publisher: "Anthropic",
+    updatedAt: "2026-12-21"
+  },
+  {
+    id: "anthropic-fable-52-card",
+    name: "Claude Fable 5.2 and Mythos 5.2 system card, pp. 207–208",
+    url: "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=207",
+    publisher: "Anthropic",
+    updatedAt: "2026-11-09"
+  },
+  {
+    id: "anthropic-sonnet-55-card",
+    name: "Claude Sonnet 5.5 system card, pp. 109–110",
+    url: "https://assets.claude.com/870c8f525702625d2c62fc6dd04c857e3250bec1.pdf#page=109",
+    publisher: "Anthropic",
+    updatedAt: "2026-09-28"
+  },
+  {
+    id: "anthropic-opus-55-card",
+    name: "Claude Opus 5.5 system card, pp. 174–175",
+    url: "https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf#page=174",
+    publisher: "Anthropic",
+    updatedAt: "2026-09-22"
+  },
+  {
+    id: "anthropic-fable-51-card",
+    name: "Claude Fable 5.1 and Mythos 5.1 system card, pp. 167–168",
+    url: "https://assets.claude.com/0339e6a7c5c7b87f5c07798616dc32c215d14235.pdf#page=167",
+    publisher: "Anthropic",
+    updatedAt: "2026-09-01"
+  },
+  {
+    id: "anthropic-opus-5-card",
+    name: "Claude Opus 5 system card, pp. 152–153",
+    url: "https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf#page=152",
+    publisher: "Anthropic",
+    updatedAt: "2026-07-24"
+  },
+  {
+    id: "openai-gpt63-announce",
+    name: "Introducing GPT-6.3 Astra",
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/",
+    publisher: "OpenAI",
+    updatedAt: "2026-12-11"
+  },
+  {
+    id: "openai-gpt63-safety",
+    name: "GPT-6.3 Astra safety evaluations",
+    url: "https://deploymentsafety.openai.com/gpt-6-3-astra",
+    publisher: "OpenAI",
+    updatedAt: "2026-12-11"
+  },
+  {
+    id: "gemini-helium-card",
+    name: "Gemini Helium model card",
+    url: "https://deepmind.google/models/model-cards/gemini-helium/",
+    publisher: "Google DeepMind",
+    updatedAt: "2026-12-18"
+  },
+  {
+    id: "gemini-4-neon-card",
+    name: "Gemini 4 Neon model card",
+    url: "https://deepmind.google/models/model-cards/gemini-4-neon/",
+    publisher: "Google DeepMind",
+    updatedAt: "2026-11-18"
+  },
+  {
+    id: "gemini-4-hydrogen-card",
+    name: "Gemini 4 Hydrogen model card",
+    url: "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+    publisher: "Google DeepMind",
+    updatedAt: "2026-11-12"
+  },
+  {
+    id: "gemini-4-carbon-card",
+    name: "Gemini 4 Carbon model card",
+    url: "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    publisher: "Google DeepMind",
+    updatedAt: "2026-11-10"
+  },
+  {
+    id: "gemini-38-card",
+    name: "Gemini 3.8 Flash model card",
+    url: "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+    publisher: "Google DeepMind",
+    updatedAt: "2026-09-02"
+  },
+  {
+    id: "mimo-v26-card",
+    name: "MiMo-V2.6-Pro-RL model card",
+    url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/73875d00b30a89ef8cc353a0b60b0e9f9561952d/README.md",
+    publisher: "Xiaomi",
+    updatedAt: "2026-09-22"
+  },
+  {
+    id: "deepseek-v41-1214-card",
+    name: "DeepSeek-V4.1-Flash-1214 model card",
+    url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md",
+    publisher: "DeepSeek",
+    updatedAt: "2026-12-14"
+  },
+  {
+    id: "deepseek-v41-card",
+    name: "DeepSeek-V4.1-Flash model card",
+    url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/df42c109f1defefcbfcedbe7d905718a12266e40/README.md",
+    publisher: "DeepSeek",
+    updatedAt: "2026-09-10"
+  },
+  {
     id: "kimi-k3-1-pro-card",
     name: "Kimi K3.1 Pro model card",
     publisher: "Moonshot AI",

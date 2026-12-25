@@ -21,6 +21,14 @@ const boards = {
   document: ["document", "overall", "chat/document"],
   writing: ["text", "creative_writing", "chat/text"],
 };
+// The same view as each arena.ai page: text and vision apply style control by default.
+const benchmarkBoards = {
+  "lmarena-elo": ["text_style_control", "overall"],
+  "lmarena-webdev-elo": ["webdev", "overall"],
+  "lmarena-vision-elo": ["vision_style_control", "overall"],
+  "lmarena-document-elo": ["document", "overall"],
+  "lmarena-search-elo": ["search", "overall"],
+};
 const row = z.object({
   model: z.string().min(1),
   rating: z.number().finite(),
@@ -30,7 +38,7 @@ const row = z.object({
   published: z.iso.date(),
 });
 
-async function fetchRows(config, category, order, attempts = 3) {
+async function fetchRows(config, category, order, attempts = 4) {
   const query = new URLSearchParams({
     dataset,
     config,
@@ -42,7 +50,7 @@ async function fetchRows(config, category, order, attempts = 3) {
   let rows;
   try {
     const response = await fetch("https://datasets-server.huggingface.co/filter?" + query, {
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(12000),
     });
     if (!response.ok) throw Error("status " + response.status);
     ({ rows } = await response.json());
@@ -62,7 +70,7 @@ const round = (n, digits = 1) => Number(n.toFixed(digits));
 async function importSnapshot() {
   const fetched = Object.fromEntries(
     await Promise.all(
-      [["costs", ["agent", "overall"]], ...Object.entries(boards)].map(async ([id, [config, category]]) => [
+      [["costs", ["agent", "overall"]], ...Object.entries(boards), ...Object.entries(benchmarkBoards)].map(async ([id, [config, category]]) => [
         id,
         await fetchRows(config, category, { agent: "score", agent_capability: "index_score" }[config] ?? "rating"),
       ]),
@@ -80,6 +88,7 @@ async function importSnapshot() {
     license: "https://creativecommons.org/licenses/by/4.0/",
     checked: new Date().toISOString().slice(0, 10),
     boards: {},
+    benchmarks: {},
   };
   for (const [id, [config, , path]] of Object.entries(boards)) {
     const agent = config === "agent_capability";
@@ -106,6 +115,17 @@ async function importSnapshot() {
         const taskCost = costs.get(r.model);
         return taskCost ? [{ ...r, taskCost }] : [];
       }),
+    };
+  }
+  for (const id of Object.keys(benchmarkBoards)) {
+    const published = fetched[id][0].leaderboard_publish_date;
+    if (fetched[id].some((r) => r.leaderboard_publish_date !== published)) throw Error("Mixed snapshot dates for " + id);
+    if (new Set(fetched[id].map((r) => r.model_name)).size < fetched[id].length) throw Error("Repeated model names for " + id);
+    next.benchmarks[id] = {
+      published,
+      ratings: Object.fromEntries(
+        fetched[id].map((r) => [z.string().min(1).parse(r.model_name), round(z.number().finite().parse(r.rating), 0)]),
+      ),
     };
   }
   return next;

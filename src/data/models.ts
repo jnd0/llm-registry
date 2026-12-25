@@ -1,4 +1,9 @@
+import arena from "./arena.json";
+import arenaLinks from "./arena-models.json";
+import { cardModels, cardScores } from "./card-results";
 import { decemberModels } from "./december-results";
+import modelLinks from "./model-links.json";
+import { arenaScores } from "@/lib/arena-benchmarks";
 import { Model } from "@/types";
 import { aaScoreOverrides } from "@/data/aa-overrides";
 import { modelMetadataOverrides, type ModelMetadataOverride } from "@/data/model-metadata-overrides";
@@ -120,6 +125,7 @@ function applyMetadataOverrides(input: Model[], overrides: Record<string, ModelM
 
 const rawModels: Model[] = [
   ...decemberModels,
+  ...cardModels,
   // --- OPENAI ---
   {
     id: "o1",
@@ -3926,7 +3932,9 @@ function addDefaultModelType(input: Model[]): Model[] {
 }
 
 const withMetadata = applyMetadataOverrides(rawModels, mergedMetadataOverrides);
-const withOverrides = applyScoreOverrides(withMetadata, modelScoreOverrides);
+const withCards = applyScoreOverrides(applyScoreOverrides(withMetadata, modelScoreOverrides), cardScores);
+// The daily Arena import wins over ratings typed in by hand.
+const withOverrides = applyScoreOverrides(withCards, arenaScores(arena.benchmarks, arenaLinks, modelLinks));
 const withModelType = addDefaultModelType(withOverrides);
 
 
