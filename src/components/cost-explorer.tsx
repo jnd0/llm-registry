@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/track-action";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ChartNoAxesColumn, Check, CircleHelp, Link2, Plus, Search, X } from "lucide-react";
@@ -121,6 +122,7 @@ export function Share({ input, output, selected }: { input: string; output: stri
     url.search = comparisonParams(input, output, selected).toString();
     try {
       await navigator.clipboard.writeText(url.href);
+      trackAction("share");
       setStatus("copied");
     } catch {
       setStatus(url.href);
@@ -286,7 +288,7 @@ export function CostExplorer({
       </div>
       {sponsor && (
         <div className={styles.sponsor}>
-          <a href={sponsor.url} rel="sponsored noopener" target="_blank">
+          <a onClick={() => trackAction("sponsor")} href={sponsor.url} rel="sponsored noopener" target="_blank">
             Sponsored by {sponsor.name}
             <ArrowUpRight size={15} />
           </a>

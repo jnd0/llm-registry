@@ -15,16 +15,23 @@ Estimate monthly API bills and compare language model prices, features and limit
 - The homepage highlights recent releases from four different providers. **View all** sorts the directory by release date. Subscribe at [releases.xml](https://llm-registry.com/releases.xml) for the latest 50 distinct dated releases. A partial date is treated as unknown.
 - The price workflow checks models.dev daily at 02:17 UTC after it reaches the default branch. It checks the providers in `src/lib/pricing.ts`, with Alibaba Cloud limited to Qwen. Only non-deprecated text APIs with positive input and output prices are eligible.
 - Changes produce a summary of additions, removals, price changes and other updates. A single review branch is updated. Unchanged data only needs a date refresh after seven days. To force a check locally, run `npm run sync:prices`.
-- GitHub Actions needs permission to open PRs for automatic proposals. If PR creation fails, the run saves the validated price file and summary as an artifact. Publication requires review, merge and deployment. The historical research data stays separate.
+- The workflow pushes validated changes to the bot-owned `chore/price-snapshot` branch and provides a PR link in the job summary. The repository disallows Actions from opening PRs. Review and merge to publish. Never edit the bot branch directly. Rate changes retain earlier observations for the same deployment in `src/data/price-history.json`.
+- Google lists introductory pricing through December 31 for [Gemini Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash). The calculator uses the January 2027 standard rates already supplied by models.dev and labels the transition.
 
-## Sponsorship
+## Deployment and actions
 
-- The sponsorship enquiry opens an email draft using the [maintainer’s public business contact](https://jnd0.dev/contact). Set `SPONSOR_CONTACT_EMAIL` at build time to use a dedicated public inbox. Confirm it accepts mail before switching. The site stores no enquiry details.
-- Set `CALCULATOR_SPONSOR_NAME` and `CALCULATOR_SPONSOR_URL` (HTTPS) at build time for one labelled placement with campaign tags. Remove both and rebuild when a campaign ends. The /partners enquiry link stays available in the navigation. The campaign covers the homepage and all provider calculators. The sponsor can split referrals by page using `utm_content` values such as `homepage` and `pricing-openai`. Neither sponsorship nor the related StartupPerks links affect directory ordering. No payment or click tracking service is required.
+Cloudflare Pages routes the production pages.dev and www aliases to the apex with permanent redirects. Attach www to Pages and point its proxied CNAME at llm-registry.pages.dev. Previews keep their own origin.
 
-## Historical research
+Sponsorship enquiries are paused. No campaign runs by default. Calculator shares, benchmark shares, CSV downloads and optional sponsor clicks send a fixed event name to the same origin. The Analytics Engine dataset stores the action and a count, without URLs, selections or identifiers. Events measure interactions, not unique visitors. To review totals for the last week, query the Workers Analytics Engine SQL API.
 
-The footer links to the dated research archive at `/leaderboard`. Archive pages stay out of the sitemap and carry a noindex directive. Existing benchmark and model URLs remain available. Old score comparisons with `?models=` or `?category=` open `/archive/compare`. Links from research to current pricing require matching provider, name and normalized model ID. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
+```sql
+SELECT blob1 AS action, SUM(_sample_interval * double1) AS events
+FROM registry_actions WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY blob1
+```
+
+## Benchmark research
+
+Benchmark, leaderboard, domain and dated model pages are indexed and included in the sitemap. Benchmark rankings ship as HTML with filters applied after hydration. The budget view considers exact price matches with recorded provider or verified scores. It excludes community runs and estimates. Ratings from different dates and test settings may not be comparable. Existing benchmark and model URLs remain available. Old score comparisons with `?models=` or `?category=` open `/archive/compare`. Links from research to current pricing require matching provider, name and normalized model ID. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
 
 ## Stack
 

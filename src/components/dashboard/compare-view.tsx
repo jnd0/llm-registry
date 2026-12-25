@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/track-action";
 import { useQueryState, parseAsArrayOf, parseAsString } from "nuqs";
 import { Model, Benchmark } from "@/types";
 import { Button } from "@/components/ui/button";
@@ -413,6 +414,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
 
     try {
       await navigator.clipboard.writeText(shareUrl);
+      trackAction("share");
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {

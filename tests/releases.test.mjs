@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { matchesPrice, modelKey, sameModel, newestReleases } from "../src/lib/pricing.ts";
-import { shouldRefresh, reviewSummary } from "../scripts/price-review.mjs";
+import { shouldRefresh, reviewSummary, priceHistory } from "../scripts/price-review.mjs";
 
 const first = {
   provider: "host",
@@ -72,4 +72,14 @@ test("search accepts readable names, spacing and exact provider IDs", () => {
   assert.ok(matchesPrice("TogetherAI Qwen4", ...fields));
   assert.ok(matchesPrice("togetherai/Qwen/Qwen4-Max", ...fields));
   assert.equal(matchesPrice("Qwen 3.8", ...fields), false);
+});
+
+test("price history retains previous observations only for the same deployment", () => {
+  const before = { checked: "2026-12-01", rates: [first] };
+  const after = { checked: "2026-12-25", rates: [{ ...first, input: 2 }] };
+  const history = priceHistory({}, before, after);
+  assert.deepEqual(history, {"host/one": [{checked: before.checked, input: first.input, output: first.output}]});
+  assert.deepEqual(priceHistory(history, after, after), history);
+  assert.deepEqual(priceHistory(history, after, {rates: [{...first, canonical:"new"}]}), {});
+  assert.deepEqual(priceHistory(history, after, {rates: []}), {});
 });

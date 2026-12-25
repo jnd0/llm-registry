@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Menu, Search } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
@@ -48,6 +48,7 @@ export function Navbar() {
   const primary = [
     { href: "/", label: "Pricing calculator" },
     { href: "/compare", label: "Compare models" },
+    { href: "/benchmarks", label: "Benchmarks" },
   ];
   const isActive = (href: string) =>
     href === "/"
@@ -97,12 +98,6 @@ export function Navbar() {
               </kbd>
             </button>
             <ThemeToggle />
-            <Link
-              href="/partners"
-              className="hidden sm:inline-flex items-center h-9 gap-2 ml-2 rounded-lg border bg-card px-3 text-[13px] font-semibold shadow-xs hover:bg-muted"
-            >
-              <Heart size={15} className="text-primary" /> Sponsor
-            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Open navigation menu" className="md:hidden">
@@ -110,7 +105,7 @@ export function Navbar() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-52 rounded-xl p-1.5">
-                {[...primary, { href: "/partners", label: "Sponsorship" }].map(({ href, label }) => (
+                {primary.map(({ href, label }) => (
                   <DropdownMenuItem key={href} asChild>
                     <Link className="py-2" href={href}>
                       {label}

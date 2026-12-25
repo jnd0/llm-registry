@@ -79,7 +79,7 @@ export const providers: Record<string, { name: string; url: string; logo: string
     url: "https://platform.minimax.io/docs/pricing/overview",
     logo: "minimax-icon",
   },
-  moonshotai: { name: "Moonshot AI", url: "https://platform.kimi.ai/docs/pricing/chat", logo: "kimi-icon" },
+  moonshotai: { name: "Moonshot AI", url: "https://platform.kimi.ai/docs/pricing/chat", logo: "kimi-icon-clean" },
   togetherai: { name: "Together AI", url: "https://www.together.ai/pricing", logo: "togetherai-icon" },
   zai: { name: "Z.AI", url: "https://docs.z.ai/guides/overview/pricing", logo: "z-ai" },
   anthropic: {
@@ -198,7 +198,7 @@ export function pricingCsv(rows: CostRow[], input: string, output: string, check
 // Only bridge the two snapshots when the deployment, display name and catalog ID agree.
 export function matchesBenchmark(rate: Rate, model: { id: string; name: string; provider: string }) {
   return (
-    providers[rate.provider].name === model.provider &&
+    (providers[rate.provider].name === model.provider || (rate.provider === "google" && model.provider === "Google DeepMind")) &&
     rate.name === model.name &&
     rate.id.replaceAll(".", "-") === model.id
   );

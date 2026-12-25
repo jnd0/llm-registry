@@ -2,31 +2,14 @@
 
 import { useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { RankingPreview } from "./ranking-preview";
 import { DataTable } from "@/components/dashboard/leaderboard";
 import { parseLeaderboardQueryParams, queryLeaderboardModels } from "@/lib/leaderboard-query";
 import { Benchmark, Model } from "@/types";
-import { Skeleton } from "@/components/ui/skeleton";
 
 interface ClientLeaderboardProps {
   models: Model[];
   benchmarks: Benchmark[];
-}
-
-function LoadingShell() {
-  return (
-    <div className="space-y-4 rounded-xl border border-border/40 bg-card/30 p-4">
-      <div className="flex items-center justify-between">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-8 w-64" />
-      </div>
-      <div className="space-y-2">
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-16 w-full" />
-      </div>
-    </div>
-  );
 }
 
 function ClientLeaderboardInner({ models, benchmarks }: ClientLeaderboardProps) {
@@ -77,7 +60,7 @@ function ClientLeaderboardInner({ models, benchmarks }: ClientLeaderboardProps) 
 
 export function ClientLeaderboard({ models, benchmarks }: ClientLeaderboardProps) {
   return (
-    <Suspense fallback={<LoadingShell />}>
+    <Suspense fallback={<RankingPreview models={models} benchmarks={benchmarks} />}>
       <ClientLeaderboardInner models={models} benchmarks={benchmarks} />
     </Suspense>
   );

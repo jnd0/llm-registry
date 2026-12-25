@@ -44,3 +44,20 @@ export function reviewSummary(previous, next) {
     ].join("\n\n") + "\n"
   );
 }
+
+// Retain the previous observation only when the listing's rates change.
+// Discard history when a host reassigns an ID or removes the deployment.
+export function priceHistory(history, previous, next) {
+  const before = new Map(previous.rates.map((rate) => [rateKey(rate), rate]));
+  const result = {};
+  for (const rate of next.rates) {
+    const key = rateKey(rate);
+    const old = before.get(key);
+    if (!old || old.canonical !== rate.canonical || old.name !== rate.name) continue;
+    const points = history[key] ?? [];
+    if (old.input !== rate.input || old.output !== rate.output) {
+      result[key] = [...points, { checked: previous.checked, input: old.input, output: old.output }];
+    } else if (points.length) result[key] = points;
+  }
+  return result;
+}

@@ -1,3 +1,4 @@
+import { trackAction } from "@/lib/track-action";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ArrowDownUp, Rss, Check, ChevronDown, Download, Plus, Search } from "lucide-react";
@@ -88,6 +89,7 @@ export function RateDirectory({
     a.href = href;
     a.download = "llm-registry-pricing.csv";
     a.click();
+    trackAction("csv");
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   }
   return (

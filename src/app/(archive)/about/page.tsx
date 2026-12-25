@@ -254,7 +254,7 @@ export default function AboutPage() {
           <section className="space-y-4">
             <h2 className="text-3xl font-semibold tracking-tight">Prices and data freshness</h2>
             <p>The calculator uses a separate dated snapshot of standard text rates from <a className="text-primary underline" href="https://models.dev">models.dev</a>. It multiplies monthly input and output tokens in millions by the provider’s respective USD rates. Presets are sample volumes. Check the provider for caching, long-context tiers, tools, media, discounts and taxes.</p>
-            <p>A daily workflow checks for new models and price changes. Updates require review. Models with the same canonical ID in models.dev can be compared across providers. A price refresh does not refresh the historical benchmark dataset, model cards or score exports. Some older scores have incomplete dates or verification metadata.</p>
+            <p>A daily workflow checks for new models and price changes. Updates require review. Models with the same canonical ID in models.dev can be compared across providers. Benchmark results are curated separately. Scores can differ by agent, effort level, context length and date. Arena ratings are snapshots. The budget filter uses exact API matches and skips estimated and community results. Some older scores have incomplete dates or verification metadata.</p>
             <p>StartupPerks is a related directory. Any paid placement is labelled and excluded from pricing and benchmark calculations.</p>
           </section>
 

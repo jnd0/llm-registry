@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 
 import { providers, rateKey } from "../src/lib/pricing.ts";
-import { shouldRefresh, reviewSummary } from "./price-review.mjs";
+import { shouldRefresh, reviewSummary, priceHistory } from "./price-review.mjs";
 const file = "src/data/prices.json";
 const previous = JSON.parse(readFileSync(file, "utf8"));
 const rate = z.object({
@@ -71,8 +71,12 @@ const checked = new Date().toISOString().slice(0, 10);
 if (new Set(rates.map((r) => rateKey(r).toLowerCase())).size !== rates.length)
   throw Error("Case-insensitive model route collision");
 const next = { source, checked, rates };
-if (!process.argv.includes("--scheduled") || shouldRefresh(previous, next))
+if (!process.argv.includes("--scheduled") || shouldRefresh(previous, next)) {
+  const historyFile = "src/data/price-history.json";
+  const history = priceHistory(JSON.parse(readFileSync(historyFile, "utf8")), previous, next);
+  writeFileSync(historyFile, JSON.stringify(history, null, 2) + "\n");
   writeFileSync(file, JSON.stringify(next, null, 2) + "\n");
+}
 const summary = reviewSummary(previous, next);
 if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
 if (process.env.RUNNER_TEMP) writeFileSync(process.env.RUNNER_TEMP + "/price-review.md", summary);

@@ -1,0 +1,37 @@
+{
+  "deepinfra/RadixArk/DaisyRose-27B": [
+    {
+      "checked": "2026-12-13",
+      "input": 0.15,
+      "output": 1.875
+    }
+  ],
+  "deepinfra/thinkingmachines/Inkling-2-Small": [
+    {
+      "checked": "2026-12-13",
+      "input": 0.285,
+      "output": 0.95
+    }
+  ],
+  "google/gemini-3.6-flash": [
+    {
+      "checked": "2026-12-13",
+      "input": 0.75,
+      "output": 3.75
+    }
+  ],
+  "google/gemini-3.8-flash": [
+    {
+      "checked": "2026-12-13",
+      "input": 0.75,
+      "output": 3.75
+    }
+  ],
+  "google/gemini-flash-latest": [
+    {
+      "checked": "2026-12-13",
+      "input": 0.75,
+      "output": 3.75
+    }
+  ]
+}

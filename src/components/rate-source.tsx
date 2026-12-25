@@ -16,7 +16,7 @@ export function OffPeakNote() {
   );
 }
 
-export function RateSource() {
+export function RateSource({ flash = false }: { flash?: boolean }) {
   const [stale, setStale] = useState(false);
   useEffect(() => {
     const frame = requestAnimationFrame(() =>
@@ -36,6 +36,11 @@ export function RateSource() {
       >
         models.dev <ArrowUpRight size={12} />
       </a>
+      {flash && prices.checked < "2027-01-01" && (
+        <a className="basis-full text-amber-700 dark:text-amber-400 underline" href="https://aistudio.google.com/docs/pricing#gemini-3.8-flash">
+          Gemini 3.6 and 3.8 Flash estimates use Jan 1, 2027 rates. Google lists $0.75 input and $3.75 output per million through Dec 31.
+        </a>
+      )}
       {stale && (
         <span className="text-amber-700 dark:text-amber-400">
           Over two weeks old. Confirm rates with the provider.

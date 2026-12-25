@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency: calculator-prices
 jobs:
@@ -28,20 +27,37 @@ jobs:
       - run: npm run build
       - name: Check exported prices and links
         run: node scripts/verify-pricing-pages.mjs
-      - uses: peter-evans/create-pull-request@v7
-        id: proposal
-        with:
-          branch: chore/refresh-calculator-prices
-          add-paths: src/data/prices.json
-          title: Review model releases and API pricing changes
-          commit-message: Refresh calculator rates
-          body-path: ${{ runner.temp }}/price-review.md
-      - name: Save validated catalog if the proposal fails
-        if: failure() && steps.proposal.outcome == 'failure'
+      # This repository disallows PR creation by GITHUB_TOKEN.
+      - name: Publish validated data for review
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git add src/data/prices.json src/data/price-history.json
+          if git diff --cached --quiet; then exit 0; fi
+          branch=chore/price-snapshot
+          ref=refs/heads/$branch
+          previous=$(git ls-remote origin "$ref" | cut -f1)
+          if [ -n "$previous" ]; then
+            git fetch --depth=1 origin "$ref"
+            test "$(git log -1 --format=%ae FETCH_HEAD)" = "41898282+github-actions[bot]@users.noreply.github.com"
+            test "$(git log -1 --format=%s FETCH_HEAD)" = "Refresh registry price snapshot"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh registry price snapshot"
+          git push --force-with-lease="$ref:$previous" origin "HEAD:$ref"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$branch?expand=1"
+          echo "### [Review prices and open a pull request]($url)" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Validated price changes are ready for review at $url"
+      - name: Save review files
+        if: always() && hashFiles('src/data/price-history.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: price-review
           path: |
             src/data/prices.json
+            src/data/price-history.json
             ${{ runner.temp }}/price-review.md
           retention-days: 14

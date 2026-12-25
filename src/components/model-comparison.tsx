@@ -80,7 +80,7 @@ export function ModelComparison({ logos }: { logos: Record<string, string> }) {
         <h1 className="text-4xl sm:text-5xl tracking-[-.055em] font-semibold mb-3">
           Compare models<span className="text-primary">.</span>
         </h1>
-        <RateSource />
+        <RateSource flash={models.some(r => r.provider === "google" && r.id.includes("flash") && r.input === 1.5)} />
       </header>
       <div className="flex flex-wrap gap-3 items-center mb-4">
         <ModelPicker rows={rows} selected={selected} toggle={toggle} logo={logo} ready={ready} />

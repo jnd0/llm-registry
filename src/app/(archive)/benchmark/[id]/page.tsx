@@ -1,3 +1,6 @@
+import prices from "@/data/prices.json";
+import { matchesBenchmark, rateKey, isOffPeak } from "@/lib/pricing";
+import { BenchmarkBudget } from "@/components/benchmark/benchmark-budget";
 import { benchmarks, flattenedModels, variantIds } from "@/lib/registry-data";
 import { getDomainForBenchmark } from "@/lib/domains";
 import { categoryToSlug } from "@/lib/categories";
@@ -86,11 +89,20 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
       const score = model.scores[benchmark.id]?.score;
       return score !== null && score !== undefined;
     })
+    .map(model => ({ ...model, variants: undefined, scores: { [id]: model.scores[id] } }))
     .sort((a, b) => {
       const aScore = a.scores[benchmark.id]?.score ?? 0;
       const bScore = b.scores[benchmark.id]?.score ?? 0;
       return benchmark.higherIsBetter ? bScore - aScore : aScore - bScore;
     });
+
+  const candidates = modelsWithScores.flatMap(model => {
+    const entry = model.scores[id];
+    if (!entry.verified && entry.verificationLevel !== "provider") return [];
+    if (entry.verificationLevel === "estimated" || entry.verificationLevel === "community") return [];
+    const rate = prices.rates.find(rate => !isOffPeak(rate) && matchesBenchmark(rate, model));
+    return rate ? [{ key: rateKey(rate), score: String(entry.score) + (benchmark.unit ?? "%"), notes: entry.notes }] : [];
+  });
 
   const scores = modelsWithScores.map((m) => m.scores[benchmark.id]?.score ?? 0);
   const sotaScore = scores[0] ?? 0;
@@ -254,7 +266,7 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <div className="md:col-span-1 lg:col-span-2">
+        <div className="min-w-0 md:col-span-1 lg:col-span-2">
           {scores.length ? (
             <BenchmarkClientComponents
               benchmark={benchmark}
@@ -274,6 +286,7 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
         </div>
 
         <div className="space-y-3">
+          <BenchmarkBudget candidates={candidates} total={scores.length} />
           <div className="surface-card rounded-xl border border-border/40 p-3 sm:p-4">
             <h2 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">
               Benchmark Info

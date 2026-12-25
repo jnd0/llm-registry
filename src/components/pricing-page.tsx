@@ -47,7 +47,7 @@ export function PricingPage({ provider }: { provider?: string }) {
           )}
         </p>
         <div className="mt-2.5">
-          <RateSource />
+          <RateSource flash={!provider || provider === "google"} />
         </div>
       </header>
       <CostExplorer

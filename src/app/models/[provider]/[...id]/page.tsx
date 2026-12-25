@@ -1,3 +1,6 @@
+import { benchmarks, flattenedModels } from "@/lib/registry-data";
+import { matchesBenchmark } from "@/lib/pricing";
+import history from "@/data/price-history.json";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, Gift } from "lucide-react";
@@ -15,7 +18,7 @@ import {
 } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/site";
 import { RateSource, OffPeakNote } from "@/components/rate-source";
-import { ProviderOptions } from "@/components/provider-options";
+import { ProviderOptions, CheaperModels } from "@/components/provider-options";
 import { ModelEstimate } from "@/components/model-estimate";
 
 export const dynamicParams = false;
@@ -38,6 +41,12 @@ export async function generateMetadata(props: Props) {
 }
 export default async function ModelPricing(props: Props) {
   const rate = await getRate(props);
+  const model = flattenedModels.find(m => m.tier !== "discovered" && matchesBenchmark(rate, m));
+  const results = model ? benchmarks.flatMap(b => {
+    const result = model.scores[b.id];
+    return result?.score != null ? [{ b, result }] : [];
+  }) : [];
+  const previous = history[rateKey(rate) as keyof typeof history] ?? [];
   const company = providers[rate.provider];
   const source = "/pricing/" + rate.provider;
   const credit = creditLink(rate.provider, "model");
@@ -74,7 +83,7 @@ export default async function ModelPricing(props: Props) {
           <h1 className="min-w-0 [overflow-wrap:anywhere] font-semibold text-3xl sm:text-5xl tracking-[-.055em]">{rate.name} pricing</h1>
           {rate.beta && <span className="rounded-md bg-muted text-xs px-2 py-1">Beta</span>}
         </div>
-        <RateSource />
+        <RateSource flash={rate.provider === "google" && rate.id.includes("flash") && rate.input === 1.5} />
         {isOffPeak(rate) && (
           <div className="mt-2">
             <OffPeakNote />
@@ -109,6 +118,31 @@ export default async function ModelPricing(props: Props) {
         <ModelEstimate modelKey={rateKey(rate)} />
       </div>
       <ProviderOptions modelKey={rateKey(rate)} />
+      {previous.length > 0 && (
+        <section className="mt-8 space-y-2">
+          <h2 className="text-xl font-semibold tracking-tight">Price history</h2>
+          <p className="text-sm text-muted-foreground">Earlier models.dev observations, in USD per million tokens. Observation dates can differ from billing dates.</p>
+          {previous.slice().reverse().map(point => (
+            <p className="text-sm" key={point.checked}>{displayDate(point.checked)} · {formatRate(point.input)} input · {formatRate(point.output)} output</p>
+          ))}
+        </section>
+      )}
+      {model && results.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold tracking-tight">Recorded benchmarks</h2>
+          <p className="mt-1 mb-4 text-sm text-muted-foreground">Open a ranking for test settings, dates and sources.</p>
+          <div className="surface-card divide-y rounded-2xl px-5">
+            {results.map(({b, result}) => (
+              <Link key={b.id} className="flex items-center justify-between gap-4 py-3 text-sm hover:text-primary" href={"/benchmark/" + b.id}>
+                <span>{b.name}<span className="block text-xs text-muted-foreground">{result.asOfDate} {result.notes}</span></span>
+                <span className="shrink-0 font-mono">{result.score}{b.unit ?? "%"}{result.sourceId === "artificial-analysis" ? "*" : ""} →</span>
+              </Link>
+            ))}
+          </div>
+          {results.some(({result}) => result.sourceId === "artificial-analysis") && <a className="text-xs text-primary" href="https://artificialanalysis.ai/">* Artificial Analysis · 2026-02-16</a>}
+        </section>
+      )}
+      <CheaperModels modelKey={rateKey(rate)} />
       <div className="flex flex-wrap gap-4 justify-between mt-7 text-sm font-medium text-primary">
         <Link href={source}>All {company.name} models →</Link>
         {credit && (
