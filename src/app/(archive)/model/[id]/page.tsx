@@ -1,4 +1,4 @@
-import { researchPath, linkedRates } from "@/lib/model-links";
+import { researchPath, deploymentKeys } from "@/lib/model-links";
 import { flattenedModels, benchmarks, findModel, findParentModel, models, sources } from "@/lib/registry-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -40,7 +40,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return flattenedModels.filter((model) => model.tier !== "discovered" && !linkedRates.has(model.id)).map((model) => ({
+  return flattenedModels.filter((model) => model.tier !== "discovered" && !deploymentKeys.has(model.id)).map((model) => ({
     id: model.id,
   }));
 }

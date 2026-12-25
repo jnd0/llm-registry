@@ -29,7 +29,6 @@ function getVerificationLabel(level?: string, verified?: boolean) {
 
 export interface ModelComputedMetrics {
   coverage: number;
-  categoryAverages: Record<string, number | null>;
   categoryCounts: Record<string, number>;
 }
 
@@ -54,52 +53,31 @@ export function createColumns(
 ): ColumnDef<Model>[] {
   const categories = Array.from(new Set(benchmarks.map(b => b.category)));
 
-  const categoryAverageColumns: ColumnDef<Model>[] = categories.map(category => ({
-    id: `avg-${category.toLowerCase().replace(/\s+/g, '-')}`,
-    accessorFn: (row: Model) => {
-      const metrics = metricsByModel.get(row.id);
-      const value = metrics?.categoryAverages[category] ?? null;
-      return value ?? -1;
-    },
+  const testCountColumns: ColumnDef<Model>[] = categories.map(category => ({
+    id: `tests-${category.toLowerCase().replace(/\s+/g, '-')}`,
+    accessorFn: (row: Model) => metricsByModel.get(row.id)?.categoryCounts[category] ?? 0,
     header: ({ column }) => (
       <Tooltip delayDuration={200}>
         <TooltipTrigger asChild>
             <Button
               variant="ghost"
-              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+              onClick={() => column.toggleSorting(column.getIsSorted() !== "desc")}
               className="group/header h-11 min-h-11 w-full justify-start px-0 font-mono text-xs font-semibold tracking-[0.06em] text-primary/90 hover:bg-transparent hover:text-primary"
             >
               <span className="border-b border-primary/30 pb-0.5">
-                {category} AVG
+                {category} tests
             </span>
             <ArrowUpDown className="ml-1 h-3 w-3 opacity-0 group-hover/header:opacity-50 transition-opacity" />
           </Button>
         </TooltipTrigger>
         <TooltipContent className="border-border bg-popover p-2 text-popover-foreground shadow-lg">
-          <p className="text-xs font-mono tracking-wide">Average of at least three measured {category} scores.</p>
+          <p className="text-xs font-mono tracking-wide">Measured {category} tests, excluding estimates, proxies and composite indexes.</p>
         </TooltipContent>
       </Tooltip>
     ),
-    cell: ({ getValue, row }) => {
-      const val = getValue() as number;
-      if (val === -1) {
-        return <div className="pl-2 text-xs text-muted-foreground">Not enough data</div>;
-      }
-
-      return (
-        <div className="pl-2">
-          <span
-            className={cn(
-              "inline-flex min-w-[84px] items-center justify-center rounded-md border px-2.5 py-1 font-mono text-sm font-semibold tabular-nums",
-              getScorePillClass(val)
-            )}
-          >
-            {val.toFixed(1)}%
-          </span>
-          <span className="mt-1 block text-xs text-muted-foreground">{metricsByModel.get(row.original.id)?.categoryCounts[category]} tests</span>
-        </div>
-      );
-    },
+    cell: ({ getValue }) => (
+      <span className="font-mono text-sm tabular-nums">{getValue() as number}</span>
+    ),
     enableHiding: true,
   }));
 
@@ -193,7 +171,7 @@ export function createColumns(
           return (
             <Button
               variant="ghost"
-              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+              onClick={() => column.toggleSorting(column.getIsSorted() !== "desc")}
                className="group/header h-11 min-h-11 px-0 font-mono text-xs tracking-[0.1em] text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground"
             >
               Release
@@ -288,7 +266,7 @@ export function createColumns(
           <TooltipTrigger asChild>
             <Button
               variant="ghost"
-              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+              onClick={() => column.toggleSorting(column.getIsSorted() !== "desc")}
               className="group/header h-11 min-h-11 w-full justify-start px-0 font-mono text-xs font-semibold tracking-[0.1em] text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground"
             >
               Coverage
@@ -318,7 +296,7 @@ export function createColumns(
       enableHiding: true,
       size: 124,
     },
-    ...categoryAverageColumns,
+    ...testCountColumns,
     ...benchmarks.map((benchmark) => ({
       id: benchmark.id,
       accessorFn: (row: Model) => {
@@ -339,7 +317,7 @@ export function createColumns(
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+                onClick={() => column.toggleSorting(column.getIsSorted() !== "desc")}
                 className="group/header h-11 min-h-11 w-full justify-start px-0 font-mono text-xs font-semibold tracking-[0.1em] text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground"
               >
                 <span className="group-hover/header:text-foreground transition-colors border-b border-transparent group-hover/header:border-primary/50 pb-0.5">

@@ -391,14 +391,14 @@ export function LeaderboardToolbar({
                 .getAllColumns()
                 .filter((column) => {
                   if (!column.getCanHide()) return false;
-                  const isAvg = column.id.startsWith("avg-");
-                  if (summaryView) return isAvg || column.id === "releaseDate" || column.id === "context" || column.id === "coverage";
-                  return !isAvg;
+                  const isCount = column.id.startsWith("tests-");
+                  if (summaryView) return isCount || column.id === "releaseDate" || column.id === "context" || column.id === "coverage";
+                  return !isCount;
                 })
                 .map((column) => {
                   let label = column.id;
-                  if (column.id.startsWith("avg-")) {
-                    label = column.id.replace("avg-", "").replace(/-/g, " ").toUpperCase() + " AVG";
+                  if (column.id.startsWith("tests-")) {
+                    label = column.id.replace("tests-", "").replace(/-/g, " ").toUpperCase() + " TESTS";
                   } else {
                     label = column.id.replace(/-/g, " ").charAt(0).toUpperCase() + column.id.slice(1).replace(/-/g, " ");
                   }

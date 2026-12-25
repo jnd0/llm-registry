@@ -4,7 +4,8 @@ import type { Model, Benchmark } from "@/types";
  * Normalizes a raw score to a 0-100 scale based on the benchmark's max score and specific scaling rules.
  */
 export function normalizeScore(score: number, benchmark: Benchmark): number {
-  const minScore = benchmark.minScore ?? (benchmark.normalization === "elo" || benchmark.id === "lmarena-elo" ? 1000 : 0);
+  const minScore =
+    benchmark.minScore ?? (benchmark.normalization === "elo" || benchmark.id === "lmarena-elo" ? 1000 : 0);
   const normalization = benchmark.normalization ?? (benchmark.id === "lmarena-elo" ? "elo" : "max");
 
   let normalized = 0;
@@ -58,40 +59,46 @@ export const minCategoryScores = 3;
 
 export function measured(model: Model, id: string) {
   const entry = model.scores[id];
-  return entry?.verificationLevel === "estimated" || entry?.inheritedFrom ? null : entry?.score ?? null;
+  return entry?.verificationLevel === "estimated" || entry?.inheritedFrom ? null : (entry?.score ?? null);
 }
 
-export function categoryResult(model: Model, scoped: Benchmark[]) {
-  let total = 0;
-  let count = 0;
-  for (const benchmark of scoped) {
-    const score = measured(model, benchmark.id);
-    if (score === null) continue;
-    total += normalizeScore(score, benchmark);
-    count++;
-  }
-  return { model, count, average: count < minCategoryScores ? null : Number((total / count).toFixed(1)) };
-}
+// These indexes summarize other tests and cannot count as independent evidence.
+const compositeIds = new Set(["aa-math-index", "aa-coding-index", "aa-intelligence-index"]);
 
-export function calculateCategoryScore(model: Model, benchmarks: Benchmark[], category: Benchmark["category"]) {
-  return categoryResult(model, benchmarks.filter(b => b.category === category)).average;
+export function measuredCount(model: Model, scoped: Benchmark[]) {
+  return scoped.filter((b) => !compositeIds.has(b.id) && measured(model, b.id) !== null).length;
 }
 
 export function categoryStandings(models: Model[], scoped: Benchmark[]) {
-  const results = models.filter(m => m.tier !== "discovered").map(model => categoryResult(model, scoped));
-  const qualified = results.filter(r => r.average !== null)
-    .sort((a,b) => b.average! - a.average! || a.model.name.localeCompare(b.model.name));
-  const insufficient = results.filter(r => r.count > 0 && r.average === null)
-    .sort((a,b) => a.model.name.localeCompare(b.model.name));
-  const ranked = qualified.length >= 2 ? qualified : [];
-  const leaders = ranked.length ? [] : scoped.flatMap(benchmark => {
-    const rows = results.flatMap(({model}) => {
-      const score = measured(model, benchmark.id);
-      return score === null ? [] : [{ model, score }];
-    }).sort((a,b) => benchmark.higherIsBetter ? b.score - a.score : a.score - b.score);
-    return rows.filter(row => row.score === rows[0].score).map(row => ({ ...row, benchmark }));
-  });
-  return { ranked, insufficient, leaders };
+  const results = models
+    .filter((m) => m.tier !== "discovered")
+    .map((model) => ({ model, count: measuredCount(model, scoped) }));
+  const qualified = results
+    .filter((r) => r.count >= minCategoryScores)
+    .sort((a, b) => b.count - a.count || a.model.name.localeCompare(b.model.name));
+  const insufficient = results
+    .filter((r) => r.count < minCategoryScores && scoped.some((b) => measured(r.model, b.id) !== null))
+    .sort((a, b) => a.model.name.localeCompare(b.model.name));
+  const leaders = scoped
+    .flatMap((benchmark) => {
+      const rows = results
+        .flatMap(({ model }) => {
+          const score = measured(model, benchmark.id);
+          return score === null ? [] : [{ model, score }];
+        })
+        .sort((a, b) => (benchmark.higherIsBetter ? b.score - a.score : a.score - b.score));
+      // A single observation is not a competition.
+      if (rows.length < 2) return [];
+      return rows
+        .filter((row) => row.score === rows[0].score)
+        .map((row) => ({ ...row, benchmark, participants: rows.length }));
+    })
+    .sort((a, b) => b.participants - a.participants);
+  return { qualified, insufficient, leaders };
+}
+
+export function hasMeasuredResult(model: Model, id: string): boolean {
+  return measured(model, id) !== null || !!model.variants?.some((v) => hasMeasuredResult(v, id));
 }
 
 /**
@@ -111,6 +118,6 @@ export function getRank(modelId: string, benchmarkId: string, allModels: Model[]
 }
 
 export function formatCurrency(value: number): string {
-    if (value === 0) return "Free";
-    return `$${value.toFixed(2)}`;
+  if (value === 0) return "Free";
+  return `$${value.toFixed(2)}`;
 }

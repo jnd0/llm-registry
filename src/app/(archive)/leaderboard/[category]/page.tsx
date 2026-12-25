@@ -1,4 +1,5 @@
 import { researchPath } from "@/lib/model-links";
+import { BenchmarkLeaders } from "@/components/benchmark/benchmark-leaders";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     };
   }
 
-  const description = `Compare top ${activeCategory.toLowerCase()} AI models by normalized benchmark scores. Rankings for GPT, Claude, Gemini, DeepSeek and more — with provenance and pricing.`;
+  const description = `Compare ${activeCategory.toLowerCase()} models on individual benchmarks. See measured results, test coverage, sources and API pricing.`;
 
   return {
     title: `${activeCategory} Leaderboard — Compare AI Models`,
@@ -81,49 +82,21 @@ export default async function CategoryLeaderboardPage({ params }: CategoryPagePr
   if (!activeCategory) return notFound();
 
   const scoped = benchmarks.filter((b) => b.category === activeCategory);
-  const { ranked, insufficient, leaders } = categoryStandings(models, scoped);
-  const topModels = ranked.slice(0, 10);
+  const { qualified, insufficient, leaders } = categoryStandings(models, scoped);
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: `${activeCategory} LLM Leaderboard`,
-    description: `Normalized benchmark rankings for ${activeCategory} AI models with provenance tracking.`,
+    description: `Individual benchmark results for ${activeCategory} AI models with provenance tracking.`,
     url: `${siteUrl}/leaderboard/${categorySlug}`,
     creator: { "@type": "Organization", name: siteName },
     keywords: [activeCategory, "LLM", "benchmark", "leaderboard", "AI evaluation"],
-    ...(topModels.length > 0 && {
-      distribution: topModels.map((entry, i) => ({
-        "@type": "DataDownload",
-        name: entry.model.name,
-        contentUrl: `${siteUrl}${researchPath(entry.model.id)}`,
-        position: i + 1,
-      })),
-    }),
   };
-
-  const itemListData =
-    topModels.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: `Top ${activeCategory} AI Models`,
-          itemListElement: topModels.map((entry, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: entry.model.name,
-            url: `${siteUrl}${researchPath(entry.model.id)}`,
-          })),
-        }
-      : null;
 
   return (
     <div className="animate-in fade-in duration-500 space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(structuredData) }} />
-      {itemListData && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toSafeJsonLd(itemListData) }} />
-      )}
-
       <section className="surface-panel rounded-2xl px-5 py-6 sm:px-7 sm:py-7">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -132,8 +105,8 @@ export default async function CategoryLeaderboardPage({ params }: CategoryPagePr
               {activeCategory}
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Category averages require at least three measured scores. Estimates are excluded. Test coverage
-              varies by model.
+              Models cover different tests. Compare scores within each benchmark. Estimates and family proxies
+              are excluded from the leaders and test counts.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link
@@ -169,46 +142,22 @@ export default async function CategoryLeaderboardPage({ params }: CategoryPagePr
 
       {activeCategory === "Coding" && (
         <Link className="block font-medium text-primary" href="/best-coding-model-under-100">
-          Best coding model under $100/month →
+          Coding models up to $100/month →
         </Link>
       )}
-      {ranked.length ? (
-        <ClientCategoryLeaderboard
-          models={ranked.map((r) => r.model)}
-          benchmarks={benchmarks}
-          activeCategory={activeCategory}
-          activeCategorySlug={categorySlug}
-        />
-      ) : (
-        <section>
-          <h2 className="text-xl font-semibold">Leaders by benchmark</h2>
-          <p className="my-3 text-sm text-muted-foreground">
-            Fewer than two models have three measured scores in this category.
+      <BenchmarkLeaders leaders={leaders} />
+      {qualified.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold">Compare models with at least three measured tests</h2>
+          <p className="text-sm text-muted-foreground">
+            Sorted by test count by default. Choose a benchmark column to compare performance.
           </p>
-          {leaders.map(({ benchmark, model, score }) => (
-            <div
-              className="grid gap-1 border-t py-3 sm:grid-cols-[1fr_1fr_auto]"
-              key={benchmark.id + model.id}
-            >
-              <Link className="text-primary" href={"/benchmark/" + benchmark.id}>
-                {benchmark.name}
-              </Link>
-              <Link href={researchPath(model.id)}>{model.name}</Link>
-              <strong className="font-mono">
-                {score}
-                {benchmark.unit ?? "%"}
-                {model.scores[benchmark.id].sourceId === "artificial-analysis" ? "*" : ""}
-              </strong>
-            </div>
-          ))}
-          {leaders.some(
-            ({ model, benchmark }) => model.scores[benchmark.id].sourceId === "artificial-analysis",
-          ) && (
-            <a className="text-sm text-primary" href="https://artificialanalysis.ai/">
-              * Artificial Analysis · 2026-02-16
-            </a>
-          )}
-          {!leaders.length && <p>No measured scores yet.</p>}
+          <ClientCategoryLeaderboard
+            models={qualified.map((r) => r.model)}
+            benchmarks={benchmarks}
+            activeCategory={activeCategory}
+            activeCategorySlug={categorySlug}
+          />
         </section>
       )}
       {insufficient.length > 0 && (

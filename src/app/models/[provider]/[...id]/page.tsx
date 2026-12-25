@@ -1,5 +1,5 @@
-import { benchmarks, flattenedModels, sources } from "@/lib/registry-data";
-import { linkedRates } from "@/lib/model-links";
+import { benchmarks, flattenedModels, sources, findParentModel } from "@/lib/registry-data";
+import { archivedKeys, deploymentKeys, linkedRates, researchPath } from "@/lib/model-links";
 import { sameModel } from "@/lib/pricing";
 import { safeExternalHref } from "@/lib/security";
 import history from "@/data/price-history.json";
@@ -25,37 +25,58 @@ import { ModelEstimate } from "@/components/model-estimate";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
-  prices.rates.map((r) => ({ provider: r.provider, id: r.id.split("/") }));
+  [...prices.rates.map(rateKey), ...archivedKeys].map((key) => {
+    const [provider, ...id] = key.split("/");
+    return { provider, id };
+  });
 type Props = { params: Promise<{ provider: string; id: string[] }> };
-async function getRate({ params }: Props) {
+
+async function deployment({ params }: Props) {
   const { provider, id } = await params;
-  const rate = prices.rates.find((r) => r.provider === provider && r.id === id.join("/"));
-  if (!rate) notFound();
-  return rate;
+  const key = [provider, ...id].join("/");
+  const rate = prices.rates.find((r) => rateKey(r) === key);
+  const model =
+    flattenedModels.find((m) => deploymentKeys.get(m.id) === key) ??
+    (rate &&
+      flattenedModels.find((m) => {
+        const primary = linkedRates.get(m.id);
+        return primary && sameModel(primary, rate);
+      }));
+  if (!rate && !model) notFound();
+  return { rate, model, key };
 }
+
 export async function generateMetadata(props: Props) {
-  const r = await getRate(props);
+  const { rate: r, model, key } = await deployment(props);
+  const hasScores = model && Object.values(model.scores).some((result) => result.score != null);
+  if (!r)
+    return pageMetadata(
+      model!.name + (hasScores ? " archived benchmarks" : " archived deployment"),
+      "Archived deployment of " + model!.name + ". No current API price is available for this host.",
+      "/models/" + key,
+    );
   return pageMetadata(
-    r.name + " API pricing on " + providers[r.provider].name,
-    `Estimate ${r.name} ${isOffPeak(r) ? "off-peak " : ""}costs at ${formatRate(r.input)} per million input tokens and ${formatRate(r.output)} per million output tokens. Check limits and compare models.`,
+    r.name +
+      (hasScores ? " benchmarks and API pricing on " : " API pricing on ") +
+      providers[r.provider].name,
+    (hasScores ? "Explore benchmark scores and sources. " : "") +
+      `Estimate ${r.name} ${isOffPeak(r) ? "off-peak " : ""}costs at ${formatRate(r.input)} per million input tokens and ${formatRate(r.output)} per million output tokens. Check limits and compare models.`,
     modelPath(r),
   );
 }
 export default async function ModelPricing(props: Props) {
-  const rate = await getRate(props);
-  const model = flattenedModels.find((m) => {
-    const primary = linkedRates.get(m.id);
-    return primary && (rateKey(primary) === rateKey(rate) || sameModel(primary, rate));
-  });
-  const results = model
-    ? benchmarks.flatMap((b) => {
-        const result = model.scores[b.id];
-        if (result?.score == null) return [];
-        const source = sources.find((s) => s.id === result.sourceId);
-        const href = safeExternalHref(result.sourceUrl) ?? safeExternalHref(source?.url);
-        return [{ b, result, source, href }];
-      })
-    : [];
+  const { rate, model, key } = await deployment(props);
+  if (!rate)
+    return (
+      <article className="space-y-5">
+        <Link href="/#rates" className="text-primary">
+          ← Current API prices
+        </Link>
+        <h1 className="text-3xl font-semibold">{model!.name}</h1>
+        <p>Archived deployment · {key}. This listing no longer has a current API price.</p>
+        <ModelBenchmarks model={model!} />
+      </article>
+    );
   const previous = history[rateKey(rate) as keyof typeof history] ?? [];
   const company = providers[rate.provider];
   const source = "/pricing/" + rate.provider;
@@ -148,7 +169,48 @@ export default async function ModelPricing(props: Props) {
             ))}
         </section>
       )}
-      {model && results.length > 0 && (
+      {model && <ModelBenchmarks model={model} />}
+      <CheaperModels modelKey={rateKey(rate)} />
+      <div className="flex flex-wrap gap-4 justify-between mt-7 text-sm font-medium text-primary">
+        <Link href={source}>All {company.name} models →</Link>
+        {credit && (
+          <a className="flex gap-2 items-center" href={credit}>
+            <Gift size={16} />
+            {company.name} startup credits <ArrowUpRight size={15} />
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
+
+function ModelBenchmarks({ model }: { model: (typeof flattenedModels)[number] }) {
+  const parent = findParentModel(model.id);
+  const family = parent
+    ? [parent, ...(parent.variants ?? []).filter((v) => v.id !== model.id)]
+    : (model.variants ?? []);
+  const results = benchmarks.flatMap((b) => {
+    const result = model.scores[b.id];
+    if (result?.score == null) return [];
+    const source = sources.find((s) => s.id === result.sourceId);
+    const href = safeExternalHref(result.sourceUrl) ?? safeExternalHref(source?.url);
+    return [{ b, result, source, href }];
+  });
+  return (
+    <>
+      {family.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold">Related variants</h2>
+          <div className="mt-3 flex flex-wrap gap-4 text-sm text-primary">
+            {family.map((m) => (
+              <Link key={m.id} href={researchPath(m.id)}>
+                {m.name} →
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      {results.length > 0 && (
         <section className="mt-8">
           <h2 className="text-xl font-semibold tracking-tight">Recorded benchmarks</h2>
           <Link className="text-sm text-primary" href={"/archive/compare?models=" + model.id}>
@@ -194,16 +256,6 @@ export default async function ModelPricing(props: Props) {
           )}
         </section>
       )}
-      <CheaperModels modelKey={rateKey(rate)} />
-      <div className="flex flex-wrap gap-4 justify-between mt-7 text-sm font-medium text-primary">
-        <Link href={source}>All {company.name} models →</Link>
-        {credit && (
-          <a className="flex gap-2 items-center" href={credit}>
-            <Gift size={16} />
-            {company.name} startup credits <ArrowUpRight size={15} />
-          </a>
-        )}
-      </div>
     </>
   );
 }

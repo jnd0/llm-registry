@@ -1,4 +1,5 @@
 import "server-only";
+import { hasMeasuredResult } from "./stats";
 
 import { benchmarks as rawBenchmarks } from "@/data/benchmarks";
 import { models as rawModels } from "@/data/models";
@@ -60,7 +61,7 @@ export function findParentModel(variantId: string): Model | undefined {
 }
 
 export function benchmarkCount(id: string) {
-  return flattenedModels.filter(model => model.scores[id]?.score != null).length;
+  return models.filter(model => hasMeasuredResult(model, id)).length;
 }
 
 export const hasRanking = (id: string) => benchmarkCount(id) >= 3;

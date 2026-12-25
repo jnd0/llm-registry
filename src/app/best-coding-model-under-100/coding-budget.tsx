@@ -3,15 +3,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePricing } from "@/components/pricing-session";
 import { RateSource } from "@/components/rate-source";
-import { money, modelPath, providerLabel, validVolume } from "@/lib/pricing";
+import type { budgetCandidates } from "@/lib/benchmark-prices";
+import { displayDate, money, modelPath, providerLabel, validVolume } from "@/lib/pricing";
 
-type Candidate = {
-  key: string;
-  average: number;
-  tests: { id: string; name: string; result: string; aa: boolean }[];
-};
-
-export function CodingBudget({ candidates }: { candidates: Candidate[] }) {
+export function CodingBudget({ candidates }: { candidates: ReturnType<typeof budgetCandidates> }) {
   const { rows, input, output, ready, apply } = usePricing();
   const [cap, setCap] = useState("100");
   const valid = ready && +input + +output > 0 && validVolume(cap);
@@ -63,8 +58,12 @@ export function CodingBudget({ candidates }: { candidates: Candidate[] }) {
                 <strong className="font-mono text-xl">{money(best.rate.cost.total)}/mo</strong>
               </div>
               <p className="mt-2 text-sm">
-                {best.average}/100 across {best.tests.length} tests · {money(+cap - best.rate.cost.total)}{" "}
-                remaining
+                {best.score}
+                {best.aa ? "*" : ""} on SWE-bench Verified · {money(+cap - best.rate.cost.total)} remaining
+              </p>
+              <p className="mt-1 text-xs">
+                {providerLabel(best.rate)} · {best.date ? displayDate(best.date) : "Undated score"}
+                {best.notes && " · " + best.notes}
               </p>
             </>
           ) : (
@@ -72,7 +71,7 @@ export function CodingBudget({ candidates }: { candidates: Candidate[] }) {
           )}
         </div>
         <div className="mt-5 divide-y">
-          {priced.map(({ key, average, tests, rate }) => (
+          {priced.map(({ key, score, value, notes, date, aa, rate }) => (
             <details key={key} className="py-4">
               <summary className="cursor-pointer text-sm">
                 <span className="float-right text-right font-mono">
@@ -83,7 +82,8 @@ export function CodingBudget({ candidates }: { candidates: Candidate[] }) {
                 </span>
                 <span className="font-semibold">{rate.name}</span>
                 <span className="mt-1 block text-xs text-muted-foreground">
-                  {providerLabel(rate)} · {tests.length} tests · {average}/100
+                  {providerLabel(rate)} · {score}
+                  {aa ? "*" : ""} · {date ? displayDate(date) : "Undated score"}
                 </span>
                 <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted">
                   <span
@@ -91,24 +91,16 @@ export function CodingBudget({ candidates }: { candidates: Candidate[] }) {
                       "block h-full " +
                       (valid && rate.cost.total <= +cap ? "bg-primary" : "bg-muted-foreground/50")
                     }
-                    style={{ width: average + "%" }}
+                    style={{ width: value + "%" }}
                   />
                 </span>
               </summary>
               <div className="mt-3 rounded-xl bg-muted p-4 text-sm">
-                {tests.map((t) => (
-                  <Link
-                    className="flex justify-between gap-2 py-1 hover:underline"
-                    key={t.id}
-                    href={"/benchmark/" + t.id}
-                  >
-                    {t.name}
-                    <span>
-                      {t.result}
-                      {t.aa ? "*" : ""}
-                    </span>
-                  </Link>
-                ))}
+                {notes && <p>{notes}</p>}
+                <Link className="hover:underline" href="/benchmark/swe-bench-verified">
+                  SWE-bench Verified · {score}
+                  {aa ? "*" : ""} →
+                </Link>
                 <Link className="mt-2 block text-primary" href={modelPath(rate)}>
                   View rates and sources →
                 </Link>

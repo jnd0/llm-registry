@@ -1,5 +1,5 @@
 import { researchPath } from "@/lib/model-links";
-import { budgetCandidates } from "@/lib/benchmark-prices";
+import { benchmarkResults, budgetCandidates } from "@/lib/benchmark-prices";
 import { BenchmarkBudget } from "@/components/benchmark/benchmark-budget";
 import { benchmarks, flattenedModels, variantIds, hasRanking } from "@/lib/registry-data";
 import { getDomainForBenchmark } from "@/lib/domains";
@@ -85,17 +85,8 @@ export default async function BenchmarkPage({ params }: BenchmarkPageProps) {
   const safeBenchmarkLink = safeExternalHref(benchmark.link);
   const safePaperUrl = safeExternalHref(benchmark.paperUrl);
 
-  const modelsWithScores = flattenedModels
-    .filter((model) => {
-      const score = model.scores[benchmark.id]?.score;
-      return score !== null && score !== undefined;
-    })
-    .map(model => ({ ...model, variants: undefined, scores: { [id]: model.scores[id] } }))
-    .sort((a, b) => {
-      const aScore = a.scores[benchmark.id]?.score ?? 0;
-      const bScore = b.scores[benchmark.id]?.score ?? 0;
-      return benchmark.higherIsBetter ? bScore - aScore : aScore - bScore;
-    });
+  const modelsWithScores = benchmarkResults(flattenedModels, benchmark)
+    .map(model => ({ ...model, variants: undefined, scores: { [id]: model.scores[id] } }));
 
   const candidates = budgetCandidates(modelsWithScores, id, benchmark.unit);
   const scores = modelsWithScores.map((m) => m.scores[benchmark.id]?.score ?? 0);

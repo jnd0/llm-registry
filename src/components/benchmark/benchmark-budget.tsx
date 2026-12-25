@@ -61,7 +61,7 @@ export function BenchmarkBudget({ candidates, total }: { candidates: Candidate[]
         )}
       </div>
       <p className="text-xs text-muted-foreground">
-        {options.length} of {total} results have matching standard API prices and eligible scores. Excludes
+        {options.length} of {total} results have matching standard API prices and eligible scores. Costs use the listed host only. Excludes
         community runs and estimates. Test settings vary. Text tokens only.
       </p>
       <RateSource flash={pick?.row.provider === "google" && pick.row.id.includes("flash")} />

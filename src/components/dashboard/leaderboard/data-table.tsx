@@ -25,7 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { categoryResult } from "@/lib/stats";
+import { measuredCount } from "@/lib/stats";
 
 import type { LeaderboardSortDirection, LicenseFilter, CoverageMode } from "@/lib/leaderboard-query";
 import type { CapabilityDomain } from "@/lib/domains";
@@ -147,23 +147,23 @@ export function DataTable({
     return map;
   }, [benchmarks, categories]);
 
-  const avgColumnIds = React.useMemo(
-    () => categories.map((category) => `avg-${category.toLowerCase().replace(/\s+/g, "-")}`),
+  const testColumnIds = React.useMemo(
+    () => categories.map((category) => `tests-${category.toLowerCase().replace(/\s+/g, "-")}`),
     [categories]
   );
 
-  const summaryAvgColumnIds = React.useMemo(() => {
+  const summaryTestColumnIds = React.useMemo(() => {
     const preferred = [
-      "avg-agentic",
-      "avg-coding",
-      "avg-math",
-      "avg-science",
-      "avg-vision",
+      "tests-agentic",
+      "tests-coding",
+      "tests-math",
+      "tests-science",
+      "tests-vision",
     ];
-    const preferredAvailable = preferred.filter((columnId) => avgColumnIds.includes(columnId));
-    const fallback = avgColumnIds.filter((columnId) => !preferredAvailable.includes(columnId));
+    const preferredAvailable = preferred.filter((columnId) => testColumnIds.includes(columnId));
+    const fallback = testColumnIds.filter((columnId) => !preferredAvailable.includes(columnId));
     return [...preferredAvailable, ...fallback].slice(0, 5);
-  }, [avgColumnIds]);
+  }, [testColumnIds]);
 
   const groupedBenchmarkIds = React.useMemo(
     () => categories.flatMap((category) => (categoryBenchmarksMap.get(category) ?? []).map((benchmark) => benchmark.id)),
@@ -187,13 +187,13 @@ export function DataTable({
   const priceColumnIds = React.useMemo(() => ["inputPrice", "outputPrice"], []);
 
   const allColumnIds = React.useMemo(
-    () => [...coreColumnIds, ...priceColumnIds, ...avgColumnIds, ...groupedBenchmarkIds],
-    [coreColumnIds, priceColumnIds, avgColumnIds, groupedBenchmarkIds]
+    () => [...coreColumnIds, ...priceColumnIds, ...testColumnIds, ...groupedBenchmarkIds],
+    [coreColumnIds, priceColumnIds, testColumnIds, groupedBenchmarkIds]
   );
 
   const defaultColumnOrder = React.useMemo(
-    () => [...coreColumnIds, ...priceColumnIds, ...avgColumnIds, ...groupedBenchmarkIds],
-    [coreColumnIds, priceColumnIds, avgColumnIds, groupedBenchmarkIds]
+    () => [...coreColumnIds, ...priceColumnIds, ...testColumnIds, ...groupedBenchmarkIds],
+    [coreColumnIds, priceColumnIds, testColumnIds, groupedBenchmarkIds]
   );
 
   const mobileHighlightIds = React.useMemo(() => {
@@ -220,8 +220,8 @@ export function DataTable({
 
   const compareIds = React.useMemo(() => searchParams.get("compare")?.split(",").filter(Boolean).slice(0, 3) ?? [], [searchParams]);
   const firstColumns = activeCategory
-    ? [...coreColumnIds, "avg-" + activeCategory.toLowerCase().replace(/\s+/g, "-"), ...(categoryBenchmarksMap.get(activeCategory) ?? []).map(b => b.id)]
-    : [...coreColumnIds, ...summaryAvgColumnIds];
+    ? [...coreColumnIds, "tests-" + activeCategory.toLowerCase().replace(/\s+/g, "-"), ...(categoryBenchmarksMap.get(activeCategory) ?? []).map(b => b.id)]
+    : [...coreColumnIds, ...summaryTestColumnIds];
   const [columnOrder, setColumnOrder] = React.useState<string[]>(() => activeCategory ? firstColumns : defaultColumnOrder);
   const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>(() =>
     Object.fromEntries(allColumnIds.map(id => [id, firstColumns.includes(id)]))
@@ -245,19 +245,15 @@ export function DataTable({
     data.forEach((model) => {
       let coveredBenchmarks = 0;
       const categoryCounts: Record<string, number> = {};
-      const categoryAverages: Record<string, number | null> = {};
 
       categories.forEach((category) => {
         const categoryBenchmarks = categoryBenchmarksMap.get(category) ?? [];
         coveredBenchmarks += categoryBenchmarks.filter(b => model.scores[b.id]?.score != null).length;
-        const result = categoryResult(model, categoryBenchmarks);
-        categoryAverages[category] = result.average;
-        categoryCounts[category] = result.count;
+        categoryCounts[category] = measuredCount(model, categoryBenchmarks);
       });
 
       metrics.set(model.id, {
         coverage: Number(((coveredBenchmarks / totalBenchmarks) * 100).toFixed(1)),
-        categoryAverages,
         categoryCounts,
       });
     });
@@ -278,18 +274,18 @@ export function DataTable({
 
   const defaultSortId = React.useMemo(() => {
     if (activeCategory) {
-      const avgColumnId = `avg-${activeCategory.toLowerCase().replace(/\s+/g, "-")}`;
-      if (allColumnIds.includes(avgColumnId)) return avgColumnId;
+      const testColumnId = `tests-${activeCategory.toLowerCase().replace(/\s+/g, "-")}`;
+      if (allColumnIds.includes(testColumnId)) return testColumnId;
       const categoryBenchmarkIds = (categoryBenchmarksMap.get(activeCategory) ?? []).map((benchmark) => benchmark.id);
       return categoryBenchmarkIds[0] ?? "coverage";
     }
 
     if (summaryView) {
-      return summaryAvgColumnIds[0] ?? "coverage";
+      return summaryTestColumnIds[0] ?? "coverage";
     }
 
     return benchmarkWindowIds.includes("mmlu") ? "mmlu" : benchmarkWindowIds[0] ?? "coverage";
-  }, [activeCategory, allColumnIds, benchmarkWindowIds, categoryBenchmarksMap, summaryAvgColumnIds, summaryView]);
+  }, [activeCategory, allColumnIds, benchmarkWindowIds, categoryBenchmarksMap, summaryTestColumnIds, summaryView]);
 
   React.useEffect(() => {
     if (!sortBy) return;
@@ -441,7 +437,7 @@ export function DataTable({
     if (domain) return;
 
     if (summaryView) {
-      const essentialColumns = [...coreColumnIds, ...summaryAvgColumnIds];
+      const essentialColumns = [...coreColumnIds, ...summaryTestColumnIds];
       
       const newVisibility: VisibilityState = {};
       allColumnIds.forEach((columnId) => {
@@ -469,31 +465,27 @@ export function DataTable({
         setSortingSafely(defaultSortId, true);
       }
     }
-  }, [activeCategory, domain, allColumnIds, benchmarkWindowIds, canUseBenchmarkWindow, coreColumnIds, defaultSortId, groupedBenchmarkIds, setColumnVisibilitySafely, setSortingSafely, sorting, summaryAvgColumnIds, summaryView]);
+  }, [activeCategory, domain, allColumnIds, benchmarkWindowIds, canUseBenchmarkWindow, coreColumnIds, defaultSortId, groupedBenchmarkIds, setColumnVisibilitySafely, setSortingSafely, sorting, summaryTestColumnIds, summaryView]);
 
   React.useEffect(() => {
     if (!activeCategory) return;
 
     const categoryBenchmarks = categoryBenchmarksMap.get(activeCategory) ?? [];
     const categoryBenchmarkIds = categoryBenchmarks.map((benchmark) => benchmark.id);
-    const avgColumnId = `avg-${activeCategory.toLowerCase().replace(/\s+/g, "-")}`;
+    const testColumnId = `tests-${activeCategory.toLowerCase().replace(/\s+/g, "-")}`;
 
     setSummaryView(false);
 
-    const visible = new Set([...coreColumnIds, avgColumnId, ...categoryBenchmarkIds]);
+    const visible = new Set([...coreColumnIds, testColumnId, ...categoryBenchmarkIds]);
     const newVisibility: VisibilityState = {};
     allColumnIds.forEach((columnId) => {
       newVisibility[columnId] = visible.has(columnId);
     });
     setColumnVisibilitySafely(newVisibility);
 
-    const sortingId = allColumnIds.includes(avgColumnId)
-      ? avgColumnId
-      : categoryBenchmarkIds[0] ?? "mmlu";
-
-    setSortingSafely(sortingId, true);
-    setColumnOrderSafely([...coreColumnIds, avgColumnId, ...categoryBenchmarkIds]);
-  }, [activeCategory, allColumnIds, categoryBenchmarksMap, coreColumnIds, setColumnOrderSafely, setColumnVisibilitySafely, setSortingSafely]);
+    // The parsed query sets the default and preserves a user's benchmark sort.
+    setColumnOrderSafely([...coreColumnIds, testColumnId, ...categoryBenchmarkIds]);
+  }, [activeCategory, allColumnIds, categoryBenchmarksMap, coreColumnIds, setColumnOrderSafely, setColumnVisibilitySafely]);
 
   React.useEffect(() => {
     if (!domain) return;
@@ -501,23 +493,23 @@ export function DataTable({
 
     const domainBenchmarkIds = getBenchmarkIdsForDomain(domain);
     const domainDef = domainDefinitions.find((d) => d.id === domain);
-    const avgColumnIds = domainDef?.categories.map(
-      (cat) => `avg-${cat.toLowerCase().replace(/\s+/g, "-")}`
+    const testColumnIds = domainDef?.categories.map(
+      (cat) => `tests-${cat.toLowerCase().replace(/\s+/g, "-")}`
     ) ?? [];
 
     setSummaryView(false);
 
-    const visible = new Set([...coreColumnIds, ...avgColumnIds, ...domainBenchmarkIds]);
+    const visible = new Set([...coreColumnIds, ...testColumnIds, ...domainBenchmarkIds]);
     const newVisibility: VisibilityState = {};
     allColumnIds.forEach((columnId) => {
       newVisibility[columnId] = visible.has(columnId);
     });
     setColumnVisibilitySafely(newVisibility);
 
-    const sortingId = avgColumnIds.find((id) => allColumnIds.includes(id)) ?? 
+    const sortingId = testColumnIds.find((id) => allColumnIds.includes(id)) ??
       domainBenchmarkIds[0] ?? "coverage";
     setSortingSafely(sortingId, true);
-    setColumnOrderSafely([...coreColumnIds, ...avgColumnIds, ...domainBenchmarkIds]);
+    setColumnOrderSafely([...coreColumnIds, ...testColumnIds, ...domainBenchmarkIds]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [domain, activeCategory, allColumnIds, coreColumnIds]);
 
@@ -584,7 +576,7 @@ export function DataTable({
     (nextMode: CoverageMode) => {
       if (nextMode === coverageMode) return;
       enqueueSearchParamUpdates({
-        coverageMode: nextMode === "assisted" ? null : nextMode,
+        coverageMode: nextMode === "strict" ? null : nextMode,
         page: "1",
       });
     },
@@ -685,7 +677,7 @@ export function DataTable({
                     </button>
                   </div>
 
-                  {activeCategory && <p className="mt-2 text-sm">{metricsByModel.get(model.id)?.categoryAverages[activeCategory]}% · {metricsByModel.get(model.id)?.categoryCounts[activeCategory]} tests</p>}
+                  {activeCategory && <p className="mt-2 text-sm">{metricsByModel.get(model.id)?.categoryCounts[activeCategory]} tests</p>}
                   <div className="mt-4 grid grid-cols-2 gap-2">
                     {mobileHighlightIds.map((benchmarkId) => {
                       const benchmark = benchmarkById.get(benchmarkId);
