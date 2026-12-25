@@ -1,5 +1,5 @@
 import { categoryToSlug, slugToCategory } from "@/lib/categories";
-import { calculateCategoryScore, calculateCoverage, normalizeScore } from "@/lib/stats";
+import { measuredCount, minCategoryScores, calculateCoverage, normalizeScore } from "@/lib/stats";
 import { Benchmark, BenchmarkCategory, Model } from "@/types";
 import { slugToDomain, getBenchmarkIdsForDomain, type CapabilityDomain } from "./domains";
 
@@ -72,7 +72,7 @@ export function getValidSortIds(benchmarks: Benchmark[]): Set<string> {
 
   for (const benchmark of benchmarks) {
     sortIds.add(benchmark.id);
-    sortIds.add(`avg-${categoryToSlug(benchmark.category)}`);
+    sortIds.add(`tests-${categoryToSlug(benchmark.category)}`);
   }
 
   return sortIds;
@@ -80,7 +80,7 @@ export function getValidSortIds(benchmarks: Benchmark[]): Set<string> {
 
 export function getDefaultSortBy(activeCategory: BenchmarkCategory | null): string {
   if (activeCategory) {
-    return `avg-${categoryToSlug(activeCategory)}`;
+    return `tests-${categoryToSlug(activeCategory)}`;
   }
 
   return "coverage";
@@ -98,15 +98,17 @@ export function parseLeaderboardQueryParams(
   const requestedDomain = readParam(searchParams, "domain") ?? "";
   const requestedSources = readParam(searchParams, "source") ?? "";
   const requestedVerification = readParam(searchParams, "verification") ?? "";
-  const requestedCoverageMode = readParam(searchParams, "coverageMode") ?? "assisted";
+  const requestedCoverageMode = readParam(searchParams, "coverageMode");
 
-  const validSortIds = getValidSortIds(benchmarks);
+  const validSortIds = getValidSortIds(
+    options.activeCategory ? benchmarks.filter(b => b.category === options.activeCategory) : benchmarks
+  );
   const fallbackSort = getDefaultSortBy(options.activeCategory ?? null);
   const sortBy = validSortIds.has(requestedSort) ? requestedSort : fallbackSort;
 
   const sortDir: LeaderboardSortDirection = requestedDir === "asc" ? "asc" : "desc";
   const page = parseIntParam(readParam(searchParams, "page"), 1, 1, 10_000);
-  const pageSize = parseIntParam(readParam(searchParams, "pageSize"), 10, 5, 100);
+  const pageSize = parseIntParam(readParam(searchParams, "pageSize"), 20, 5, 100);
   
   const license: LicenseFilter = 
     requestedLicense === "open" || requestedLicense === "proprietary" 
@@ -123,7 +125,7 @@ export function parseLeaderboardQueryParams(
     ? requestedVerification.split(",").map((v) => v.trim()).filter(Boolean)
     : [];
 
-  const coverageMode: CoverageMode = requestedCoverageMode === "strict" ? "strict" : "assisted";
+  const coverageMode: CoverageMode = requestedCoverageMode === "assisted" ? "assisted" : "strict";
 
   return {
     query,
@@ -249,10 +251,10 @@ function getSortValue(
     return model.specs.contextWindow;
   }
 
-  if (sortBy.startsWith("avg-")) {
+  if (sortBy.startsWith("tests-")) {
     const category = context.categoryForSort;
     if (!category) return null;
-    return calculateCategoryScore(model, benchmarks, category);
+    return measuredCount(model, benchmarks.filter(b => b.category === category));
   }
 
   const benchmark = context.benchmarkById.get(sortBy);
@@ -288,13 +290,7 @@ function matchesDomain(model: Model, domain: CapabilityDomain | null): boolean {
 
 function matchesCategory(model: Model, category: BenchmarkCategory | null, benchmarks: Benchmark[]): boolean {
   if (!category) return true;
-  const categoryBenchmarkIds = benchmarks
-    .filter((b) => b.category === category)
-    .map((b) => b.id);
-  return categoryBenchmarkIds.some((id) => {
-    const score = model.scores[id]?.score;
-    return score !== null && score !== undefined;
-  });
+  return measuredCount(model, benchmarks.filter(b => b.category === category)) >= minCategoryScores;
 }
 
 function getScopedBenchmarkIds(
@@ -357,8 +353,8 @@ export function queryLeaderboardModels(
       matchesVerification(model, params.verification, scopedBenchmarkIds)
   );
   const benchmarkById = new Map(benchmarks.map((benchmark) => [benchmark.id, benchmark]));
-  const categoryForSort = params.sortBy.startsWith("avg-")
-    ? slugToCategory(params.sortBy.replace(/^avg-/, ""))
+  const categoryForSort = params.sortBy.startsWith("tests-")
+    ? slugToCategory(params.sortBy.replace(/^tests-/, ""))
     : null;
   const coverageByModelId = params.sortBy === "coverage" ? getCoverageMap(candidateModels, benchmarks) : undefined;
 

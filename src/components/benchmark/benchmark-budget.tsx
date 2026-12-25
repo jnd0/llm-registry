@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePricing } from "@/components/pricing-session";
-import { modelPath, money, validVolume } from "@/lib/pricing";
+import { modelPath, money, providerLabel, validVolume } from "@/lib/pricing";
 import { RateSource } from "@/components/rate-source";
 
 type Candidate = { key: string; score: string; notes?: string };
@@ -53,6 +53,7 @@ export function BenchmarkBudget({ candidates, total }: { candidates: Candidate[]
             <p className="mt-1 font-mono">
               {pick.score} · {money(pick.row.cost.total)}/mo
             </p>
+            <p className="text-xs text-muted-foreground">{providerLabel(pick.row)}</p>
             {pick.notes && <p className="mt-1 text-xs">{pick.notes}</p>}
           </>
         ) : (
@@ -60,7 +61,7 @@ export function BenchmarkBudget({ candidates, total }: { candidates: Candidate[]
         )}
       </div>
       <p className="text-xs text-muted-foreground">
-        {options.length} of {total} results have matching standard API prices and eligible scores. Excludes
+        {options.length} of {total} results have matching standard API prices and eligible scores. Costs use the listed host only. Excludes
         community runs and estimates. Test settings vary. Text tokens only.
       </p>
       <RateSource flash={pick?.row.provider === "google" && pick.row.id.includes("flash")} />

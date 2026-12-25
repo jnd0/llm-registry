@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  matchesBenchmark,
   displayDate,
   isOffPeak,
   providerLabel,
@@ -62,13 +61,14 @@ test("share links isolate deployments, deduplicate, and handle missing or malfor
   assert.equal(readComparison(comparisonParams("1", "1", rates.map(rateKey)), rates).selected.length, 6);
 });
 
-test("a similar name alone never links a price to a historical benchmark", () => {
-  const rate = { name: "GPT-5.5", id: "gpt-5.5", provider: "openai" };
-  const model = { name: rate.name, provider: "OpenAI", id: "gpt-5-5" };
-  assert.ok(matchesBenchmark(rate, model));
-  assert.equal(matchesBenchmark({ ...rate, provider: "groq" }, model), false);
-  assert.equal(matchesBenchmark({ ...rate, id: "gpt-5.5-pro" }, model), false);
-  assert.equal(matchesBenchmark({ ...rate, name: "GPT-5.5 (latest)" }, model), false);
+test("reviewed deployment aliases keep distinct variants and snapshots separate", () => {
+  const links = JSON.parse(readFileSync(new URL("../src/data/model-links.json", import.meta.url)));
+  assert.equal(new Set(Object.values(links)).size, Object.keys(links).length);
+  assert.equal(links["deepseek-v4-pro"], "deepinfra/deepseek-ai/DeepSeek-V4-Pro");
+  assert.equal(links["gemini-3.1-pro"], "google/gemini-3.1-pro-preview");
+  assert.equal(links["gemini-3-flash-high"], undefined);
+  assert.equal(links["gpt-5-2-high"], undefined);
+  assert.equal(links["cohere-command-a-plus"], undefined);
 });
 
 test("CSV preserves fractional costs and escapes upstream text", () => {

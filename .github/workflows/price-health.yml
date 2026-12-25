@@ -1,0 +1,32 @@
+name: Check price refresh health
+
+on:
+  workflow_run:
+    workflows: ["Refresh calculator rates"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "43 9 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+concurrency: price-refresh-health
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Always run trusted default-branch code, never the triggering run's artifacts.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - run: node scripts/price-health.mjs --notify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}

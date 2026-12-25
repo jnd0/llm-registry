@@ -179,22 +179,17 @@ const endpoints: Endpoint[] = [
   {
     method: "GET",
     path: "/api/v1/leaderboards/[category]",
-    description: "Get ranked leaderboard for a category (use 'all' for global)",
+    description: "Categories return per-test leaders, models with three measured tests and incomplete coverage. No overall category rank. Use 'all' for global ranks by coverage (average is null).",
     response: `{
   "category": "Coding",
   "categorySlug": "coding",
-  "benchmarkCount": 24,
-  "leaderboard": [
-    {
-      "rank": 1,
-      "modelId": "claude-3-5-sonnet",
-      "modelName": "Claude 3.5 Sonnet",
-      "provider": "Anthropic",
-      "average": 89.3,
-      "coverage": 95.8,
-      "scoreCount": 23
-    }
-  ]
+  "rankingBasis": "individual-benchmarks",
+  "benchmarkCount": <dynamic>,
+  "totalModelsRanked": 0,
+  "leaderboard": [],
+  "qualified": [{ "modelId": "...", "scoreCount": 4 }],
+  "insufficient": [{ "modelId": "...", "scoreCount": 1 }],
+  "leaders": [{ "benchmarkId": "...", "modelId": "...", "score": 85, "participants": 12 }]
 }`,
   },
   {

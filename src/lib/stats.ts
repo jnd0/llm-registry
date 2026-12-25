@@ -1,10 +1,11 @@
-import { Model, Benchmark } from "@/types";
+import type { Model, Benchmark } from "@/types";
 
 /**
  * Normalizes a raw score to a 0-100 scale based on the benchmark's max score and specific scaling rules.
  */
 export function normalizeScore(score: number, benchmark: Benchmark): number {
-  const minScore = benchmark.minScore ?? (benchmark.normalization === "elo" || benchmark.id === "lmarena-elo" ? 1000 : 0);
+  const minScore =
+    benchmark.minScore ?? (benchmark.normalization === "elo" || benchmark.id === "lmarena-elo" ? 1000 : 0);
   const normalization = benchmark.normalization ?? (benchmark.id === "lmarena-elo" ? "elo" : "max");
 
   let normalized = 0;
@@ -54,23 +55,65 @@ export function calculateCoverage(model: Model, benchmarks: Benchmark[]): number
   return Number(((definedScores / benchmarks.length) * 100).toFixed(1));
 }
 
-export function calculateCategoryScore(model: Model, benchmarks: Benchmark[], category: Benchmark["category"]): number | null {
-  const categoryBenchmarks = benchmarks.filter((benchmark) => benchmark.category === category);
-  if (categoryBenchmarks.length === 0) return null;
+export const minCategoryScores = 3;
 
-  let total = 0;
-  let count = 0;
+export function measured(model: Model, id: string) {
+  const entry = model.scores[id];
+  return entry?.verificationLevel === "estimated" || entry?.inheritedFrom ? null : (entry?.score ?? null);
+}
 
-  categoryBenchmarks.forEach((benchmark) => {
-    const scoreData = model.scores[benchmark.id];
-    if (scoreData && scoreData.score !== null) {
-      total += normalizeScore(scoreData.score, benchmark);
-      count++;
-    }
-  });
+// These indexes summarize other tests and cannot count as independent evidence.
+const compositeIds = new Set(["aa-math-index", "aa-coding-index", "aa-intelligence-index"]);
 
-  if (count === 0) return null;
-  return Number((total / count).toFixed(1));
+export function measuredCount(model: Model, scoped: Benchmark[]) {
+  return scoped.filter((b) => !compositeIds.has(b.id) && measured(model, b.id) !== null).length;
+}
+
+function configurations(model: Model): Model[] {
+  return [model, ...(model.variants ?? []).flatMap(configurations)];
+}
+
+export function categoryStandings(models: Model[], scoped: Benchmark[]) {
+  // A configuration must qualify on its own. Never pool its tests with a sibling's.
+  const families = models.filter((m) => m.tier !== "discovered").map(configurations);
+  const results = families.flat().map((model) => ({ model, count: measuredCount(model, scoped) }));
+  const qualified = results
+    .filter((r) => r.count >= minCategoryScores)
+    .sort((a, b) => b.count - a.count || a.model.name.localeCompare(b.model.name));
+  const insufficient = results
+    .filter((r) => r.count > 0 && r.count < minCategoryScores)
+    .sort((a, b) => a.model.name.localeCompare(b.model.name));
+  const leaders = scoped
+    .flatMap((benchmark) => {
+      // Each family has one entry per benchmark. Keep the actual configuration
+      // and use registry order for equal scores, as on the benchmark page.
+      const rows = families
+        .flatMap((family) => {
+          let best: { model: Model; score: number } | undefined;
+          for (const model of family) {
+            const score = measured(model, benchmark.id);
+            if (
+              score !== null &&
+              (!best || (benchmark.higherIsBetter ? score > best.score : score < best.score))
+            ) {
+              best = { model, score };
+            }
+          }
+          return best ? [best] : [];
+        })
+        .sort((a, b) => (benchmark.higherIsBetter ? b.score - a.score : a.score - b.score));
+      // A single observation is not a competition.
+      if (rows.length < 2) return [];
+      return rows
+        .filter((row) => row.score === rows[0].score)
+        .map((row) => ({ ...row, benchmark, participants: rows.length }));
+    })
+    .sort((a, b) => b.participants - a.participants);
+  return { qualified, insufficient, leaders };
+}
+
+export function hasMeasuredResult(model: Model, id: string): boolean {
+  return measured(model, id) !== null || !!model.variants?.some((v) => hasMeasuredResult(v, id));
 }
 
 /**
@@ -90,6 +133,6 @@ export function getRank(modelId: string, benchmarkId: string, allModels: Model[]
 }
 
 export function formatCurrency(value: number): string {
-    if (value === 0) return "Free";
-    return `$${value.toFixed(2)}`;
+  if (value === 0) return "Free";
+  return `$${value.toFixed(2)}`;
 }

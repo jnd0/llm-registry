@@ -1,5 +1,6 @@
 "use client";
 
+import { researchPath } from "@/lib/model-links";
 import { Benchmark, Model } from "@/types";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -192,7 +193,7 @@ export function BenchmarkInsights({
           <div className="text-right">
             {models[0] && (
               <Link
-                href={`/model/${models[0].id}`}
+                href={researchPath(models[0].id)}
                 className="block max-w-[120px] truncate text-sm font-medium text-foreground transition-colors hover:text-primary"
               >
                 {models[0].name}
@@ -210,7 +211,7 @@ export function BenchmarkInsights({
             <span className="text-sm text-muted-foreground">Best Open Source</span>
             <div className="text-right">
               <Link
-                href={`/model/${bestOpen.id}`}
+                href={researchPath(bestOpen.id)}
                 className="block max-w-[120px] truncate text-sm font-medium text-foreground transition-colors hover:text-primary"
               >
                 {bestOpen.name}

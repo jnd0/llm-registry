@@ -15,7 +15,8 @@ Estimate monthly API bills and compare language model prices, features and limit
 - The homepage highlights recent releases from four different providers. **View all** sorts the directory by release date. Subscribe at [releases.xml](https://llm-registry.com/releases.xml) for the latest 50 distinct dated releases. A partial date is treated as unknown.
 - The price workflow checks models.dev daily at 02:17 UTC after it reaches the default branch. It checks the providers in `src/lib/pricing.ts`, with Alibaba Cloud limited to Qwen. Only non-deprecated text APIs with positive input and output prices are eligible.
 - Changes produce a summary of additions, removals, price changes and other updates. A single review branch is updated. Unchanged data only needs a date refresh after seven days. To force a check locally, run `npm run sync:prices`.
-- The workflow pushes validated changes to the bot-owned `chore/price-snapshot` branch and provides a PR link in the job summary. The repository disallows Actions from opening PRs. Review and merge to publish. Never edit the bot branch directly. Rate changes retain earlier observations for the same deployment in `src/data/price-history.json`.
+- The workflow pushes validated changes to the bot-owned `chore/price-snapshot` branch and opens a GitHub issue with the diff summary and a PR link for material changes. Date-only updates skip the issue. Changed proposals update that issue and add a notification comment. Close it once published. The repository disallows Actions from opening PRs. Review and merge to publish. Never edit the bot branch directly. Rate changes retain earlier observations for the same deployment in `src/data/price-history.json`.
+- A separate health workflow checks after refresh runs, on pushes to main and daily at 09:43 UTC. It opens one issue for failed runs, a missing successful schedule for 48 hours or a snapshot at least 14 days old, and closes it on recovery. Both schedules rely on GitHub Actions. An independent monitor can run `node scripts/price-health.mjs` outside Actions without a token on this public repository. It exits nonzero on problems and never writes to GitHub without `--notify`.
 - Google lists introductory pricing through December 31 for [Gemini Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash). The calculator uses the January 2027 standard rates already supplied by models.dev and labels the transition.
 
 ## Deployment and actions
@@ -31,7 +32,15 @@ FROM registry_actions WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY blob1
 
 ## Benchmark research
 
-Benchmark, leaderboard, domain and dated model pages are indexed and included in the sitemap. Benchmark rankings ship as HTML with filters applied after hydration. The budget view considers exact price matches with recorded provider or verified scores. It excludes community runs and estimates. Ratings from different dates and test settings may not be comparable. Existing benchmark and model URLs remain available. Old score comparisons with `?models=` or `?category=` open `/archive/compare`. Links from research to current pricing require matching provider, name and normalized model ID. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
+Category and domain pages compare the best measured configuration in each model family on each test, with at least two families required. Ties between families share the lead. Ties within a family use the first configuration in registry order. Category comparison tables require three measured tests per configuration and sort by test count, excluding estimates, family proxies and composite indexes.
+
+**Leaderboard API migration (PR #9)**
+
+In the leaderboard API, categories expose `leaders`, `qualified` and `insufficient`. The mixed-test `leaderboard` array is empty for categories. Global ranks use coverage and the former `average` is null. See `rankingBasis` on each response. Each leader’s `modelId` identifies the exact configuration, `participants` counts distinct families, and `asOfDate` can be null.
+
+Benchmark pages with at least three distinct base models with measured results (including their variants) are indexed and included in the sitemap. Smaller samples remain accessible with noindex and follow. Linked historical URLs redirect permanently to the deployment in `src/data/model-links.json`. Check version, provider and test configuration before adding an alias. Keep aliases after delisting so their destinations still serve archived benchmarks without a current estimate.
+
+[Best coding model for up to $100/month](https://llm-registry.com/best-coding-model-under-100) compares SWE-bench Verified scores for an adjustable monthly workload. The budget view considers exact price matches on the listed host with recorded provider or verified scores. It excludes community runs and estimates. Ratings from different dates and test settings may not be comparable. Existing benchmark and model URLs remain available. Old score comparisons with `?models=` or `?category=` open `/archive/compare`. The public score data has its own attribution and permissions. Confirm redistribution rights with the sources before licensing it.
 
 ## Stack
 

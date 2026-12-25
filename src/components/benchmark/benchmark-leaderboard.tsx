@@ -1,33 +1,17 @@
 "use client";
 
+import { researchPath } from "@/lib/model-links";
 import { Benchmark, Model } from "@/types";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { getProviderTheme } from "@/lib/provider-identity";
 import { sources } from "@/data/sources";
-import { useState, useMemo, useSyncExternalStore } from "react";
+import { useState, useMemo } from "react";
 import { Input } from "@/components/ui/input";
 import { Search, ArrowUpDown, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// The exported HTML uses the default ranking. Shared filters apply after hydration.
-function subscribe(callback: () => void) {
-  window.addEventListener("popstate", callback);
-  window.addEventListener("rankingchange", callback);
-  return () => {
-    window.removeEventListener("popstate", callback);
-    window.removeEventListener("rankingchange", callback);
-  };
-}
-function updateFilters(changes: Record<string, string>) {
-  const url = new URL(location.href);
-  for (const [key, value] of Object.entries(changes)) {
-    if (value) url.searchParams.set(key, value);
-    else url.searchParams.delete(key);
-  }
-  window.history.replaceState(null, "", url);
-  window.dispatchEvent(new Event("rankingchange"));
-}
+import { useRankingQuery, updateFilters } from "@/hooks/use-ranking-query";
 
 const sourceMap = new Map(sources.map((s) => [s.id, s]));
 
@@ -64,8 +48,7 @@ export function BenchmarkLeaderboard({
   initialSort,
   initialDir,
 }: BenchmarkLeaderboardProps) {
-  const query = useSyncExternalStore(subscribe, () => location.search, () => "");
-  const params = new URLSearchParams(query);
+  const params = useRankingQuery();
   const search = params.get("q") || initialSearch;
   const licenseFilter = params.get("license") || initialLicense;
   const sortKey = params.get("sort") || initialSort || "score";
@@ -325,7 +308,7 @@ export function BenchmarkLeaderboard({
                   </td>
                   <td className="px-4 py-3">
                     <Link
-                      href={`/model/${model.id}`}
+                      href={researchPath(model.id)}
                       className="font-display font-bold text-foreground group-hover/row:text-primary transition-colors"
                     >
                       {model.name}

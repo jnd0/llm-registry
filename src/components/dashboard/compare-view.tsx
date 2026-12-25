@@ -1,5 +1,6 @@
 "use client";
 
+import { researchPath } from "@/lib/model-links";
 import { trackAction } from "@/lib/track-action";
 import { useQueryState, parseAsArrayOf, parseAsString } from "nuqs";
 import { Model, Benchmark } from "@/types";
@@ -604,7 +605,7 @@ export function CompareView({ modelOptions, initialSelectedModels, benchmarks }:
                   <p className="font-mono text-[10px] font-bold text-primary uppercase tracking-widest">Model 0{idx + 1}</p>
                   <h2 className="truncate text-2xl font-display font-bold tracking-tight text-foreground" title={model.name}>
                     <Link 
-                      href={`/model/${model.id}`}
+                      href={researchPath(model.id)}
                       className="hover:text-primary transition-colors"
                     >
                       {model.name}

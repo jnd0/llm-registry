@@ -1,5 +1,7 @@
-import { benchmarks, flattenedModels } from "@/lib/registry-data";
-import { matchesBenchmark } from "@/lib/pricing";
+import { benchmarks, flattenedModels, sources, findParentModel } from "@/lib/registry-data";
+import { archivedKeys, deploymentKeys, linkedRates, researchPath } from "@/lib/model-links";
+import { sameModel } from "@/lib/pricing";
+import { safeExternalHref } from "@/lib/security";
 import history from "@/data/price-history.json";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -23,29 +25,58 @@ import { ModelEstimate } from "@/components/model-estimate";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
-  prices.rates.map((r) => ({ provider: r.provider, id: r.id.split("/") }));
+  [...prices.rates.map(rateKey), ...archivedKeys].map((key) => {
+    const [provider, ...id] = key.split("/");
+    return { provider, id };
+  });
 type Props = { params: Promise<{ provider: string; id: string[] }> };
-async function getRate({ params }: Props) {
+
+async function deployment({ params }: Props) {
   const { provider, id } = await params;
-  const rate = prices.rates.find((r) => r.provider === provider && r.id === id.join("/"));
-  if (!rate) notFound();
-  return rate;
+  const key = [provider, ...id].join("/");
+  const rate = prices.rates.find((r) => rateKey(r) === key);
+  const model =
+    flattenedModels.find((m) => deploymentKeys.get(m.id) === key) ??
+    (rate &&
+      flattenedModels.find((m) => {
+        const primary = linkedRates.get(m.id);
+        return primary && sameModel(primary, rate);
+      }));
+  if (!rate && !model) notFound();
+  return { rate, model, key };
 }
+
 export async function generateMetadata(props: Props) {
-  const r = await getRate(props);
+  const { rate: r, model, key } = await deployment(props);
+  const hasScores = model && Object.values(model.scores).some((result) => result.score != null);
+  if (!r)
+    return pageMetadata(
+      model!.name + (hasScores ? " archived benchmarks" : " archived deployment"),
+      "Archived deployment of " + model!.name + ". No current API price is available for this host.",
+      "/models/" + key,
+    );
   return pageMetadata(
-    r.name + " API pricing on " + providers[r.provider].name,
-    `Estimate ${r.name} ${isOffPeak(r) ? "off-peak " : ""}costs at ${formatRate(r.input)} per million input tokens and ${formatRate(r.output)} per million output tokens. Check limits and compare models.`,
+    r.name +
+      (hasScores ? " benchmarks and API pricing on " : " API pricing on ") +
+      providers[r.provider].name,
+    (hasScores ? "Explore benchmark scores and sources. " : "") +
+      `Estimate ${r.name} ${isOffPeak(r) ? "off-peak " : ""}costs at ${formatRate(r.input)} per million input tokens and ${formatRate(r.output)} per million output tokens. Check limits and compare models.`,
     modelPath(r),
   );
 }
 export default async function ModelPricing(props: Props) {
-  const rate = await getRate(props);
-  const model = flattenedModels.find(m => m.tier !== "discovered" && matchesBenchmark(rate, m));
-  const results = model ? benchmarks.flatMap(b => {
-    const result = model.scores[b.id];
-    return result?.score != null ? [{ b, result }] : [];
-  }) : [];
+  const { rate, model, key } = await deployment(props);
+  if (!rate)
+    return (
+      <article className="space-y-5">
+        <Link href="/#rates" className="text-primary">
+          ← Current API prices
+        </Link>
+        <h1 className="text-3xl font-semibold">{model!.name}</h1>
+        <p>Archived deployment · {key}. This listing no longer has a current API price.</p>
+        <ModelBenchmarks model={model!} />
+      </article>
+    );
   const previous = history[rateKey(rate) as keyof typeof history] ?? [];
   const company = providers[rate.provider];
   const source = "/pricing/" + rate.provider;
@@ -80,7 +111,9 @@ export default async function ModelPricing(props: Props) {
             className="shrink-0 size-10 sm:size-12 bg-contain bg-center bg-no-repeat dark:bg-white dark:rounded-lg"
             style={{ backgroundImage: "url(" + JSON.stringify(logos[rate.provider]) + ")" }}
           />
-          <h1 className="min-w-0 [overflow-wrap:anywhere] font-semibold text-3xl sm:text-5xl tracking-[-.055em]">{rate.name} pricing</h1>
+          <h1 className="min-w-0 [overflow-wrap:anywhere] font-semibold text-3xl sm:text-5xl tracking-[-.055em]">
+            {rate.name} pricing
+          </h1>
           {rate.beta && <span className="rounded-md bg-muted text-xs px-2 py-1">Beta</span>}
         </div>
         <RateSource flash={rate.provider === "google" && rate.id.includes("flash") && rate.input === 1.5} />
@@ -121,27 +154,22 @@ export default async function ModelPricing(props: Props) {
       {previous.length > 0 && (
         <section className="mt-8 space-y-2">
           <h2 className="text-xl font-semibold tracking-tight">Price history</h2>
-          <p className="text-sm text-muted-foreground">Earlier models.dev observations, in USD per million tokens. Observation dates can differ from billing dates.</p>
-          {previous.slice().reverse().map(point => (
-            <p className="text-sm" key={point.checked}>{displayDate(point.checked)} · {formatRate(point.input)} input · {formatRate(point.output)} output</p>
-          ))}
-        </section>
-      )}
-      {model && results.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold tracking-tight">Recorded benchmarks</h2>
-          <p className="mt-1 mb-4 text-sm text-muted-foreground">Open a ranking for test settings, dates and sources.</p>
-          <div className="surface-card divide-y rounded-2xl px-5">
-            {results.map(({b, result}) => (
-              <Link key={b.id} className="flex items-center justify-between gap-4 py-3 text-sm hover:text-primary" href={"/benchmark/" + b.id}>
-                <span>{b.name}<span className="block text-xs text-muted-foreground">{result.asOfDate} {result.notes}</span></span>
-                <span className="shrink-0 font-mono">{result.score}{b.unit ?? "%"}{result.sourceId === "artificial-analysis" ? "*" : ""} →</span>
-              </Link>
+          <p className="text-sm text-muted-foreground">
+            Earlier models.dev observations, in USD per million tokens. Observation dates can differ from
+            billing dates.
+          </p>
+          {previous
+            .slice()
+            .reverse()
+            .map((point) => (
+              <p className="text-sm" key={point.checked}>
+                {displayDate(point.checked)} · {formatRate(point.input)} input · {formatRate(point.output)}{" "}
+                output
+              </p>
             ))}
-          </div>
-          {results.some(({result}) => result.sourceId === "artificial-analysis") && <a className="text-xs text-primary" href="https://artificialanalysis.ai/">* Artificial Analysis · 2026-02-16</a>}
         </section>
       )}
+      {model && <ModelBenchmarks model={model} />}
       <CheaperModels modelKey={rateKey(rate)} />
       <div className="flex flex-wrap gap-4 justify-between mt-7 text-sm font-medium text-primary">
         <Link href={source}>All {company.name} models →</Link>
@@ -152,6 +180,82 @@ export default async function ModelPricing(props: Props) {
           </a>
         )}
       </div>
+    </>
+  );
+}
+
+function ModelBenchmarks({ model }: { model: (typeof flattenedModels)[number] }) {
+  const parent = findParentModel(model.id);
+  const family = parent
+    ? [parent, ...(parent.variants ?? []).filter((v) => v.id !== model.id)]
+    : (model.variants ?? []);
+  const results = benchmarks.flatMap((b) => {
+    const result = model.scores[b.id];
+    if (result?.score == null) return [];
+    const source = sources.find((s) => s.id === result.sourceId);
+    const href = safeExternalHref(result.sourceUrl) ?? safeExternalHref(source?.url);
+    return [{ b, result, source, href }];
+  });
+  return (
+    <>
+      {family.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold">Related variants</h2>
+          <div className="mt-3 flex flex-wrap gap-4 text-sm text-primary">
+            {family.map((m) => (
+              <Link key={m.id} href={researchPath(m.id)}>
+                {m.name} →
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      {results.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold tracking-tight">Recorded benchmarks</h2>
+          <Link className="text-sm text-primary" href={"/archive/compare?models=" + model.id}>
+            Compare {model.name} scores →
+          </Link>
+          <p className="mt-1 mb-4 text-sm text-muted-foreground">
+            Open a ranking for test settings, dates and sources.
+          </p>
+          <div className="surface-card divide-y rounded-2xl px-5">
+            {results.map(({ b, result, source, href }) => (
+              <div key={b.id} className="py-3">
+                <Link
+                  className="flex items-center justify-between gap-4 text-sm hover:text-primary"
+                  href={"/benchmark/" + b.id}
+                >
+                  <span>
+                    {b.name}
+                    <span className="block text-xs text-muted-foreground">
+                      {result.asOfDate} {result.notes}
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-mono">
+                    {result.score}
+                    {b.unit ?? "%"}
+                    {result.sourceId === "artificial-analysis" ? "*" : ""} →
+                  </span>
+                </Link>
+                {href && (
+                  <a className="text-xs text-primary hover:underline" href={href}>
+                    {source?.name ?? "Source"} ·{" "}
+                    {result.verificationLevel?.replace("_", " ") ??
+                      (result.verified ? "verified" : "unverified")}{" "}
+                    ↗
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+          {results.some(({ result }) => result.sourceId === "artificial-analysis") && (
+            <a className="text-xs text-primary" href="https://artificialanalysis.ai/">
+              * Artificial Analysis · 2026-02-16
+            </a>
+          )}
+        </section>
+      )}
     </>
   );
 }

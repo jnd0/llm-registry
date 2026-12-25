@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { domainDefinitions, getBenchmarkIdsForDomain, domainToSlug, type CapabilityDomain } from "@/lib/domains";
-import { getTopModelForDomain, getAverageDomainScore } from "@/lib/frontier";
 import {
   Brain,
   Globe,
@@ -41,15 +40,11 @@ interface DomainCardsProps {
 
 export function DomainCards({ className }: DomainCardsProps) {
   const domains = domainDefinitions.map((domain) => {
-    const topModel = getTopModelForDomain(domain.id);
-    const avgScore = getAverageDomainScore(domain.id);
     const benchmarkCount = getBenchmarkIdsForDomain(domain.id).length;
     const Icon = domainIcons[domain.id];
 
     return {
       ...domain,
-      topModel,
-      avgScore,
       benchmarkCount,
       Icon,
       colorClass: domainColors[domain.id],
@@ -60,7 +55,7 @@ export function DomainCards({ className }: DomainCardsProps) {
     <section className={cn("space-y-3", className)}>
       <div className="flex items-center justify-between">
         <h2 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">
-          Performance by Domain
+          Benchmarks by domain
         </h2>
         <Link
           href="/about"
@@ -88,19 +83,7 @@ export function DomainCards({ className }: DomainCardsProps) {
               {domain.label}
             </h3>
 
-            {domain.topModel && (
-              <p className="mt-2 text-[10px] text-muted-foreground truncate" title={domain.topModel.modelName}>
-                Top: {domain.topModel.modelName}
-              </p>
-            )}
-
-            <div className="mt-2 flex items-baseline gap-1">
-              <span className="font-mono text-lg font-bold text-foreground">
-                {domain.topModel ? domain.topModel.average.toFixed(0) : domain.avgScore.toFixed(0)}
-              </span>
-              <span className="text-[10px] text-muted-foreground">pts</span>
-              <span className="text-[10px] text-muted-foreground/60 ml-1">· n={domain.benchmarkCount}</span>
-            </div>
+            <p className="mt-2 text-xs text-muted-foreground">{domain.benchmarkCount} benchmarks</p>
           </Link>
         ))}
       </div>

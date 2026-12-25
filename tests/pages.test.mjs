@@ -1,6 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { onRequest } from "../functions/_middleware.js";
+import { handleRequest } from "../src/lib/page-request.js";
+const onRequest = (context) =>
+  handleRequest(context, (id) => (id === "gpt-5-5" ? "/models/openai/gpt-5.5" : "/model/" + id));
+
+test("only linked old model paths redirect, preserving the workload", () => {
+  for (const suffix of ["", "/", ".html"]) {
+    const res = onRequest({
+      request: new Request("https://llm-registry.com/model/gpt-5-5" + suffix + "?input=3"),
+    });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), "https://llm-registry.com/models/openai/gpt-5.5?input=3");
+  }
+  assert.equal(
+    onRequest({ request: new Request("https://llm-registry.com/model/o1"), next: () => "asset" }),
+    "asset",
+  );
+});
 
 test("only production aliases redirect and preserve deep links", () => {
   for (const host of ["www.llm-registry.com", "llm-registry.pages.dev"]) {

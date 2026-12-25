@@ -1,9 +1,13 @@
 import { isDeepStrictEqual } from "node:util";
 import { rateKey } from "../src/lib/pricing.ts";
 
+export function hasCatalogChanges(previous, next) {
+  return !isDeepStrictEqual(previous.rates, next.rates);
+}
+
 export function shouldRefresh(previous, next) {
   return (
-    !isDeepStrictEqual(previous.rates, next.rates) ||
+    hasCatalogChanges(previous, next) ||
     Date.parse(next.checked) - Date.parse(previous.checked) >= 7 * 86400000
   );
 }

@@ -1,6 +1,4 @@
-import { RateSource } from "@/components/rate-source";
-import { matchesBenchmark, modelPath } from "@/lib/pricing";
-import prices from "@/data/prices.json";
+import { researchPath, deploymentKeys } from "@/lib/model-links";
 import { flattenedModels, benchmarks, findModel, findParentModel, models, sources } from "@/lib/registry-data";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -42,7 +40,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return flattenedModels.filter((model) => model.tier !== "discovered").map((model) => ({
+  return flattenedModels.filter((model) => model.tier !== "discovered" && !deploymentKeys.has(model.id)).map((model) => ({
     id: model.id,
   }));
 }
@@ -122,8 +120,6 @@ export default async function ModelPage({ params }: PageProps) {
     .sort()
     .at(-1);
 
-  const rate = prices.rates.find((rate) => matchesBenchmark(rate, model));
-  const calculator = rate ? modelPath(rate) : "/";
   const providerTheme = getProviderTheme(model.provider);
 
   const moduleSpecs = [
@@ -155,16 +151,16 @@ export default async function ModelPage({ params }: PageProps) {
       : []),
     {
       id: "input",
-      label: rate ? "API input cost" : "Snapshot input cost",
-      value: formatCurrency(rate?.input ?? model.specs.pricing.input),
+      label: "Snapshot input cost",
+      value: formatCurrency(model.specs.pricing.input),
       footnote: "per 1M tokens",
       icon: Zap,
       accent: "text-emerald-700 dark:text-emerald-300",
     },
     {
       id: "output",
-      label: rate ? "API output cost" : "Snapshot output cost",
-      value: formatCurrency(rate?.output ?? model.specs.pricing.output),
+      label: "Snapshot output cost",
+      value: formatCurrency(model.specs.pricing.output),
       footnote: "per 1M tokens",
       icon: Zap,
       accent: "text-emerald-700 dark:text-emerald-300",
@@ -313,8 +309,7 @@ export default async function ModelPage({ params }: PageProps) {
           Back
         </Link>
         <div className="flex flex-wrap gap-4 items-center text-sm text-primary font-medium">
-          {rate && <RateSource flash={rate.provider === "google" && rate.id.includes("flash") && rate.input === 1.5} />}
-          <Link href={calculator}>{rate ? "View current pricing" : "Browse current models"} →</Link>
+          <Link href="/">Browse current models →</Link>
         </div>
         <ShareButton />
       </div>
@@ -467,7 +462,7 @@ export default async function ModelPage({ params }: PageProps) {
                 </div>
               </div>
               <Link
-                href={`/model/${parentModel.id}`}
+                href={researchPath(parentModel.id)}
                 className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-border/50 bg-card/30 p-5 transition-all hover:border-primary/40 hover:bg-muted/30"
               >
                 <div className="space-y-1.5">
@@ -515,7 +510,7 @@ export default async function ModelPage({ params }: PageProps) {
                 {model.variants.map((variant) => (
                   <Link
                     key={variant.id}
-                    href={`/model/${variant.id}`}
+                    href={researchPath(variant.id)}
                     className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-border/50 bg-card/30 p-5 transition-all hover:border-primary/40 hover:bg-muted/30"
                   >
                     <div className="space-y-1.5">
@@ -563,7 +558,7 @@ export default async function ModelPage({ params }: PageProps) {
                 {siblings.map((sibling) => (
                   <Link
                     key={sibling.id}
-                    href={`/model/${sibling.id}`}
+                    href={researchPath(sibling.id)}
                     className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-border/50 bg-card/30 p-5 transition-all hover:border-primary/40 hover:bg-muted/30"
                   >
                     <div className="space-y-1.5">
@@ -690,12 +685,12 @@ export default async function ModelPage({ params }: PageProps) {
                 <p className="mt-1 font-medium text-foreground">{model.specs.contextWindow.toLocaleString()} tokens</p>
               </div>
               <div>
-                <p className="label-eyebrow">{rate ? "API input cost" : "Snapshot input cost"}</p>
-                <p className="mt-1 font-medium text-foreground">{formatCurrency(rate?.input ?? model.specs.pricing.input)} / 1M tokens</p>
+                <p className="label-eyebrow">Snapshot input cost</p>
+                <p className="mt-1 font-medium text-foreground">{formatCurrency(model.specs.pricing.input)} / 1M tokens</p>
               </div>
               <div>
-                <p className="label-eyebrow">{rate ? "API output cost" : "Snapshot output cost"}</p>
-                <p className="mt-1 font-medium text-foreground">{formatCurrency(rate?.output ?? model.specs.pricing.output)} / 1M tokens</p>
+                <p className="label-eyebrow">Snapshot output cost</p>
+                <p className="mt-1 font-medium text-foreground">{formatCurrency(model.specs.pricing.output)} / 1M tokens</p>
               </div>
               <div>
                 <p className="label-eyebrow">Modality</p>

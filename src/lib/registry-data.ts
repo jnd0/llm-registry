@@ -1,4 +1,5 @@
 import "server-only";
+import { hasMeasuredResult } from "./stats";
 
 import { benchmarks as rawBenchmarks } from "@/data/benchmarks";
 import { models as rawModels } from "@/data/models";
@@ -58,3 +59,9 @@ export function findModel(id: string): Model | undefined {
 export function findParentModel(variantId: string): Model | undefined {
   return models.find((m) => m.variants?.some((v) => v.id === variantId));
 }
+
+export function benchmarkCount(id: string) {
+  return models.filter(model => hasMeasuredResult(model, id)).length;
+}
+
+export const hasRanking = (id: string) => benchmarkCount(id) >= 3;

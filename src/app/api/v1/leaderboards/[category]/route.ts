@@ -1,5 +1,5 @@
 import { ALL_CATEGORY_SLUG, benchmarkCategories, categoryToSlug, slugToCategory } from "@/lib/categories";
-import { calculateCoverage, normalizeScore } from "@/lib/stats";
+import { calculateCoverage, categoryStandings } from "@/lib/stats";
 import { apiAttribution, getLatestScoreDate, jsonWithCache } from "@/lib/api";
 import { benchmarks, models } from "@/lib/registry-data";
 
@@ -28,7 +28,7 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
         error: "Unknown category",
         category: categorySlug,
       },
-      { status: 404, lastModified: getLatestScoreDate() }
+      { status: 404, lastModified: getLatestScoreDate() },
     );
   }
 
@@ -36,47 +36,25 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
     ? benchmarks.filter((benchmark) => benchmark.category === resolvedCategory)
     : benchmarks;
 
-  const entries = models
-    .map((model) => {
-      let scoreCount = 0;
-      let totalNormalized = 0;
-
-      for (const benchmark of scopedBenchmarks) {
-        const score = model.scores[benchmark.id]?.score;
-        if (score === null || score === undefined) continue;
-
-        scoreCount += 1;
-        totalNormalized += normalizeScore(score, benchmark);
-      }
-
-      const average = scoreCount > 0 ? Number((totalNormalized / scoreCount).toFixed(1)) : null;
-      const coverage = resolvedCategory
-        ? (scopedBenchmarks.length > 0 ? Number(((scoreCount / scopedBenchmarks.length) * 100).toFixed(1)) : 0)
-        : calculateCoverage(model, benchmarks);
-
-      return {
-        modelId: model.id,
-        modelName: model.name,
-        provider: model.provider,
-        releaseDate: model.releaseDate,
-        average,
-        coverage,
-        scoreCount,
-      };
-    })
-    .filter((entry) => entry.average !== null)
-    .sort((a, b) => {
-      const avgA = a.average ?? -1;
-      const avgB = b.average ?? -1;
-      if (avgB !== avgA) return avgB - avgA;
-      if (b.coverage !== a.coverage) return b.coverage - a.coverage;
-      return a.modelName.localeCompare(b.modelName);
-    })
-    .slice(0, limit)
-    .map((entry, index) => ({
-      rank: index + 1,
-      ...entry,
-    }));
+  const standings = resolvedCategory ? categoryStandings(models, scopedBenchmarks) : null;
+  // Keep the global directory ordered by coverage. A category has no overall winner.
+  const entries = standings
+    ? []
+    : models
+        .filter((model) => model.tier !== "discovered")
+        .map((model) => ({
+          modelId: model.id,
+          modelName: model.name,
+          provider: model.provider,
+          releaseDate: model.releaseDate,
+          average: null,
+          coverage: calculateCoverage(model, benchmarks),
+          scoreCount: benchmarks.filter((b) => model.scores[b.id]?.score != null).length,
+        }))
+        .filter((entry) => entry.scoreCount > 0)
+        .sort((a, b) => b.coverage - a.coverage || a.modelName.localeCompare(b.modelName))
+        .slice(0, limit)
+        .map((entry, index) => ({ rank: index + 1, ...entry }));
 
   return jsonWithCache(
     null,
@@ -85,11 +63,29 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
       categorySlug,
       benchmarkCount: scopedBenchmarks.length,
       totalModelsRanked: entries.length,
+      rankingBasis: standings ? "individual-benchmarks" : "coverage",
       leaderboard: entries,
+      ...(standings && {
+        qualified: standings.qualified.map(({ model, count }) => ({ modelId: model.id, scoreCount: count })),
+        insufficient: standings.insufficient.map(({ model, count }) => ({
+          modelId: model.id,
+          scoreCount: count,
+        })),
+        leaders: standings.leaders.map(({ model, benchmark, score, participants }) => ({
+          modelId: model.id,
+          benchmarkId: benchmark.id,
+          score,
+          participants,
+          asOfDate: model.scores[benchmark.id].asOfDate ?? null,
+          verificationLevel:
+            model.scores[benchmark.id].verificationLevel ??
+            (model.scores[benchmark.id].verified ? "verified" : "unverified"),
+        })),
+      }),
       attribution: apiAttribution,
     },
     {
       lastModified: getLatestScoreDate(),
-    }
+    },
   );
 }
