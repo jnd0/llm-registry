@@ -23,15 +23,17 @@ const exported = readdirSync("dist", { recursive: true }).filter(
 const pricingPaths = new Set(expected);
 const models = loadExportedArray("src/data/models.ts", "models");
 const scores = new Map();
-function collect(model) {
+const configurations = new Map();
+function collect(model, family) {
+  configurations.set(model.id, { model, family });
   for (const [id, entry] of Object.entries(model.scores)) {
     if (entry.score == null) continue;
     if (!scores.has(id)) scores.set(id, new Map());
     scores.get(id).set(model.id, entry.score.toFixed(1));
   }
-  model.variants?.forEach(collect);
+  model.variants?.forEach((variant) => collect(variant, family));
 }
-models.forEach(collect);
+models.forEach((model) => collect(model, model.id));
 for (const provider of Object.keys(providers)) {
   const icon = readFileSync("dist/providers/" + provider + ".svg");
   assert.ok(icon.length < 15000 && icon.toString().startsWith("<svg"), provider);
@@ -85,6 +87,62 @@ assert.equal(
   pick(readPage("/benchmark/swe-bench-verified")),
   "Both budget pages must select the same deployment",
 );
+// Use the actual benchmark table order as an independent reference. The API
+// and category HTML both use categoryStandings and could share the same bug.
+const benchmarks = loadExportedArray("src/data/benchmarks.ts", "benchmarks");
+const domains = loadExportedArray("src/lib/domains.ts", "domainDefinitions");
+const expectedLeaders = benchmarks.flatMap(({ id, category, higherIsBetter }) => {
+  const html = readPage("/benchmark/" + id);
+  const families = new Set();
+  const results = [];
+  for (const [, modelId] of html.matchAll(/<tr data-ranking="([^"]+)"/g)) {
+    const { model, family } = configurations.get(modelId);
+    const entry = model.scores[id];
+    if (entry.verificationLevel === "estimated" || entry.inheritedFrom || families.has(family)) continue;
+    families.add(family);
+    results.push({ category, benchmarkId: id, modelId, score: entry.score });
+  }
+  if (families.size < 2) return [];
+  const best = (higherIsBetter ? Math.max : Math.min)(...results.map((r) => r.score));
+  assert.equal(results[0].score, best, id);
+  return results.filter((r) => r.score === best).map((r) => ({ ...r, participants: families.size }));
+});
+function checkLeaders(html, categories, apiLeaders) {
+  const expected = expectedLeaders.filter((r) => categories.includes(r.category));
+  const rendered = [...html.matchAll(/data-leader="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g)];
+  assert.equal(rendered.length, expected.length, categories.join(", "));
+  if (apiLeaders) assert.equal(apiLeaders.length, expected.length);
+  for (const { benchmarkId, modelId, score, participants } of expected) {
+    const label = benchmarkId + " " + modelId;
+    const row = rendered.find(
+      ([, id, body]) => id === benchmarkId && body.includes('href="' + target(modelId) + '"'),
+    )?.[2];
+    assert.ok(row, label);
+    assert.ok(row.includes('href="/benchmark/' + benchmarkId + '"'), label);
+    assert.equal(
+      row.match(/<span[^>]*>(\d+)(?:<!-- -->)? model families<\/span>/)?.[1],
+      String(participants),
+      label,
+    );
+    assert.equal(row.match(/<strong[^>]*>([^<]+)/)?.[1], String(score), label);
+    if (apiLeaders)
+      assert.ok(
+        apiLeaders.some(
+          (r) =>
+            r.benchmarkId === benchmarkId &&
+            r.modelId === modelId &&
+            r.score === score &&
+            r.participants === participants,
+        ),
+        label,
+      );
+  }
+}
+console.log(
+  "Verified benchmark results for",
+  new Set(expectedLeaders.map((r) => r.benchmarkId)).size,
+  "competitions",
+);
 const pages = new Map();
 for (const path of paths) {
   const html = readPage(path);
@@ -112,11 +170,11 @@ for (const path of paths) {
       assert.deepEqual(api.leaderboard, []);
       assert.equal(api.totalModelsRanked, 0);
       assert.doesNotMatch(html, /"@type":"ItemList"/);
-      for (const leader of api.leaders) {
-        assert.ok(leader.participants >= 2);
-        assert.ok(html.includes('href="/benchmark/' + leader.benchmarkId + '"'));
-        assert.ok(html.includes('href="' + target(leader.modelId) + '"'));
-      }
+      checkLeaders(html, [api.category], api.leaders);
+      assert.ok(
+        api.insufficient.every((row) => row.scoreCount > 0 && row.scoreCount < 3),
+        path,
+      );
       if (api.qualified.length) {
         const table = html.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/)?.[1];
         assert.ok(table, path);
@@ -134,6 +192,14 @@ for (const path of paths) {
   if (path.startsWith("/domain/")) {
     assert.match(html, /Leaders by benchmark/);
     assert.doesNotMatch(html, /Top Models/);
+    const domain = domains.find(
+      (d) =>
+        d.id
+          .toLowerCase()
+          .replace(/\s*&\s*/g, "-")
+          .replace(/\s+/g, "-") === path.split("/")[2],
+    );
+    checkLeaders(html, domain.categories);
   }
   if (path.startsWith("/benchmark/")) {
     const entries = scores.get(path.slice("/benchmark/".length)) ?? new Map();

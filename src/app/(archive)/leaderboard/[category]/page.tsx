@@ -150,7 +150,7 @@ export default async function CategoryLeaderboardPage({ params }: CategoryPagePr
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">Compare models with at least three measured tests</h2>
           <p className="text-sm text-muted-foreground">
-            Sorted by test count by default. Choose a benchmark column to compare performance.
+            Each configuration qualifies separately. Sorted by test count by default. Choose a benchmark column to compare performance.
           </p>
           <ClientCategoryLeaderboard
             models={qualified.map((r) => r.model)}

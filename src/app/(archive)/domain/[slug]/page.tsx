@@ -152,7 +152,7 @@ export default async function DomainPage({ params }: DomainPageProps) {
                 <dd className="font-mono text-foreground">{benchmarks.length}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-muted-foreground">Models with measured tests</dt>
+                <dt className="text-muted-foreground">Configurations with measured tests</dt>
                 <dd className="font-mono text-foreground">{qualified.length + insufficient.length}</dd>
               </div>
               <div className="flex justify-between">

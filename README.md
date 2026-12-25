@@ -32,7 +32,11 @@ FROM registry_actions WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY blob1
 
 ## Benchmark research
 
-Category and domain pages show leaders per test where at least two base models have measured scores. Category comparison tables require three measured tests and sort by test count, excluding estimates, family proxies and composite indexes. In the leaderboard API, categories expose `leaders`, `qualified` and `insufficient`. The mixed-test `leaderboard` array is empty for categories. Global ranks use coverage and the former `average` is null. See `rankingBasis` on each response.
+Category and domain pages compare the best measured configuration in each model family on each test, with at least two families required. Ties between families share the lead. Ties within a family use the first configuration in registry order. Category comparison tables require three measured tests per configuration and sort by test count, excluding estimates, family proxies and composite indexes.
+
+**Leaderboard API migration (PR #9)**
+
+In the leaderboard API, categories expose `leaders`, `qualified` and `insufficient`. The mixed-test `leaderboard` array is empty for categories. Global ranks use coverage and the former `average` is null. See `rankingBasis` on each response. Each leader’s `modelId` identifies the exact configuration, `participants` counts distinct families, and `asOfDate` can be null.
 
 Benchmark pages with at least three distinct base models with measured results (including their variants) are indexed and included in the sitemap. Smaller samples remain accessible with noindex and follow. Linked historical URLs redirect permanently to the deployment in `src/data/model-links.json`. Check version, provider and test configuration before adding an alias. Keep aliases after delisting so their destinations still serve archived benchmarks without a current estimate.
 

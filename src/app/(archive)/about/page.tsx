@@ -198,7 +198,7 @@ export default function AboutPage() {
               <article className="rounded-2xl border border-border bg-card p-5">
                 <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary">Coverage-Assisted Mode (Leaderboard)</p>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Category tables show models with three or more measured tests. Counts exclude composite indexes, estimates and family proxies. Models cover different tests, so we show leaders separately for each benchmark with at least two measured base models. The global table defaults to coverage. The leaderboard can optionally fill sparse base-model gaps with family-proxy scores from the same model line. These scores are marked as estimated and shown with a ~ suffix. Observed Only is the default.
+                  Category tables show models with three or more measured tests. Counts exclude composite indexes, estimates and family proxies. Models cover different tests, so we show leaders separately for each benchmark with at least two measured model families. Each family contributes its best measured configuration per test. Each configuration must qualify separately for category tables. The global table defaults to coverage. The leaderboard can optionally fill sparse base-model gaps with family-proxy scores from the same model line. These scores are marked as estimated and shown with a ~ suffix. Observed Only is the default.
                 </p>
               </article>
             </div>

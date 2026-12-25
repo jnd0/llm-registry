@@ -69,22 +69,37 @@ export function measuredCount(model: Model, scoped: Benchmark[]) {
   return scoped.filter((b) => !compositeIds.has(b.id) && measured(model, b.id) !== null).length;
 }
 
+function configurations(model: Model): Model[] {
+  return [model, ...(model.variants ?? []).flatMap(configurations)];
+}
+
 export function categoryStandings(models: Model[], scoped: Benchmark[]) {
-  const results = models
-    .filter((m) => m.tier !== "discovered")
-    .map((model) => ({ model, count: measuredCount(model, scoped) }));
+  // A configuration must qualify on its own. Never pool its tests with a sibling's.
+  const families = models.filter((m) => m.tier !== "discovered").map(configurations);
+  const results = families.flat().map((model) => ({ model, count: measuredCount(model, scoped) }));
   const qualified = results
     .filter((r) => r.count >= minCategoryScores)
     .sort((a, b) => b.count - a.count || a.model.name.localeCompare(b.model.name));
   const insufficient = results
-    .filter((r) => r.count < minCategoryScores && scoped.some((b) => measured(r.model, b.id) !== null))
+    .filter((r) => r.count > 0 && r.count < minCategoryScores)
     .sort((a, b) => a.model.name.localeCompare(b.model.name));
   const leaders = scoped
     .flatMap((benchmark) => {
-      const rows = results
-        .flatMap(({ model }) => {
-          const score = measured(model, benchmark.id);
-          return score === null ? [] : [{ model, score }];
+      // Each family has one entry per benchmark. Keep the actual configuration
+      // and use registry order for equal scores, as on the benchmark page.
+      const rows = families
+        .flatMap((family) => {
+          let best: { model: Model; score: number } | undefined;
+          for (const model of family) {
+            const score = measured(model, benchmark.id);
+            if (
+              score !== null &&
+              (!best || (benchmark.higherIsBetter ? score > best.score : score < best.score))
+            ) {
+              best = { model, score };
+            }
+          }
+          return best ? [best] : [];
         })
         .sort((a, b) => (benchmark.higherIsBetter ? b.score - a.score : a.score - b.score));
       // A single observation is not a competition.

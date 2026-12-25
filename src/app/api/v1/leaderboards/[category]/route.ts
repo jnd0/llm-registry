@@ -76,6 +76,10 @@ export async function GET(_request: Request, context: { params: Promise<{ catego
           benchmarkId: benchmark.id,
           score,
           participants,
+          asOfDate: model.scores[benchmark.id].asOfDate ?? null,
+          verificationLevel:
+            model.scores[benchmark.id].verificationLevel ??
+            (model.scores[benchmark.id].verified ? "verified" : "unverified"),
         })),
       }),
       attribution: apiAttribution,
