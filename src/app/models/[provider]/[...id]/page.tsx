@@ -19,6 +19,9 @@ import {
   creditLink,
 } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/site";
+import { picksForModel } from "@/lib/best-for";
+import { guidePath } from "@/lib/use-cases";
+import { pickLabels } from "@/lib/picks";
 import { RateSource, OffPeakNote } from "@/components/rate-source";
 import { ProviderOptions, CheaperModels } from "@/components/provider-options";
 import { ModelEstimate } from "@/components/model-estimate";
@@ -77,6 +80,7 @@ export default async function ModelPricing(props: Props) {
         <ModelBenchmarks model={model!} />
       </article>
     );
+  const bestFor = picksForModel(rateKey(rate));
   const previous = history[rateKey(rate) as keyof typeof history] ?? [];
   const company = providers[rate.provider];
   const source = "/pricing/" + rate.provider;
@@ -121,6 +125,22 @@ export default async function ModelPricing(props: Props) {
           <div className="mt-2">
             <OffPeakNote />
           </div>
+        )}
+        {bestFor.length > 0 && (
+          <nav aria-label="Use cases where this model is a pick" className="mt-4 flex flex-wrap gap-2 text-sm">
+            {bestFor.map(({ guide, kinds }) => (
+              <Link
+                key={guide.slug}
+                href={guidePath(guide.slug)}
+                className="rounded-lg border bg-card px-3 py-1.5 hover:border-primary"
+              >
+                <span className="font-medium">{guide.name}</span>{" "}
+                <span className="text-muted-foreground">
+                  {kinds.map((kind) => pickLabels[kind].name.toLowerCase()).join(", ")}
+                </span>
+              </Link>
+            ))}
+          </nav>
         )}
       </header>
       <div className="grid lg:grid-cols-[1.35fr_1fr] items-start gap-6">

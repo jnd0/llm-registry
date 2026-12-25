@@ -41,6 +41,11 @@ export default function Page() {
           SWE-bench Verified
         </Link>
         . The default workload is 10 million input and 2 million output tokens per month.
+        For newer models rated on real agent sessions, see{" "}
+        <Link className="text-primary underline underline-offset-2" href="/best-for/coding-agents">
+          coding agents
+        </Link>
+        .
       </p>
       <p className="mt-3 text-sm font-medium">
         {candidates.length} of {results.length} results have eligible prices and scores.{" "}

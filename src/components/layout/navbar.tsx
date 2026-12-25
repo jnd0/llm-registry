@@ -47,13 +47,14 @@ export function Navbar() {
   }, [openCommandPalette]);
   const primary = [
     { href: "/", label: "Pricing calculator" },
+    { href: "/best-for", label: "Best for" },
     { href: "/compare", label: "Compare models" },
     { href: "/benchmarks", label: "Benchmarks" },
   ];
   const isActive = (href: string) =>
     href === "/"
       ? pathname === "/" || pathname.startsWith("/pricing/") || pathname.startsWith("/models/")
-      : pathname === href;
+      : pathname === href || (href === "/best-for" && pathname.startsWith("/best-for/"));
 
   return (
     <>

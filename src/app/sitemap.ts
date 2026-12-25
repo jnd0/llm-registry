@@ -6,6 +6,7 @@ import { domainDefinitions, domainToSlug } from "@/lib/domains";
 import prices from "@/data/prices.json";
 import { modelPath, providers } from "@/lib/pricing";
 import { siteUrl } from "@/lib/site";
+import { guidePath, useCases } from "@/lib/use-cases";
 
 export const dynamic = "force-static";
 
@@ -13,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/compare",
+    "/best-for",
+    ...useCases.map((useCase) => guidePath(useCase.slug)),
     ...Object.keys(providers).map((id) => "/pricing/" + id),
     ...prices.rates.map(modelPath),
   ];
