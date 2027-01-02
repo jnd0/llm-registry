@@ -1,6 +1,6 @@
 {
   "source": "https://models.dev/api.json",
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "rates": [
     {
       "id": "qwen-flash-character",
@@ -1091,22 +1091,6 @@
       "tools": true
     },
     {
-      "id": "google/gemma-4-31B-it-Ultra",
-      "name": "Gemma 4 31B IT Ultra",
-      "input": 0.27,
-      "output": 0.76,
-      "context": 131072,
-      "provider": "deepinfra",
-      "released": "2026-04-02",
-      "canonical": "google/gemma-4-31b-it",
-      "maxOutput": 8192,
-      "reasoning": true,
-      "beta": false,
-      "open": true,
-      "vision": true,
-      "tools": true
-    },
-    {
       "id": "inclusionAI/Ling-3.2-flash",
       "name": "Ling 3.2 Flash",
       "input": 0.3,
@@ -1116,6 +1100,22 @@
       "released": "2026-11-05",
       "canonical": "inclusionai/ling-3.2-flash",
       "maxOutput": 32768,
+      "reasoning": true,
+      "beta": false,
+      "open": true,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "id": "inclusionAI/Ling-3.3-flash",
+      "name": "Ling 3.3 Flash",
+      "input": 0.3,
+      "output": 0.9,
+      "context": 262144,
+      "provider": "deepinfra",
+      "released": "2026-12-26",
+      "canonical": "inclusionai/ling-3.3-flash",
+      "maxOutput": 262144,
       "reasoning": true,
       "beta": false,
       "open": true,
@@ -1233,22 +1233,6 @@
       "open": true,
       "vision": true,
       "tools": true
-    },
-    {
-      "id": "microsoft/phi-4",
-      "name": "Phi-4",
-      "input": 0.07,
-      "output": 0.14,
-      "context": 16384,
-      "provider": "deepinfra",
-      "released": "2024-12-12",
-      "canonical": "microsoft/phi-4",
-      "maxOutput": 16384,
-      "reasoning": false,
-      "beta": false,
-      "open": true,
-      "vision": false,
-      "tools": false
     },
     {
       "id": "MiniMaxAI/MiniMax-M3",
@@ -1431,22 +1415,6 @@
       "name": "GPT OSS 120B",
       "input": 0.037,
       "output": 0.17,
-      "context": 131072,
-      "provider": "deepinfra",
-      "released": "2025-08-05",
-      "canonical": "openai/gpt-oss-120b",
-      "maxOutput": 131072,
-      "reasoning": true,
-      "beta": false,
-      "open": true,
-      "vision": false,
-      "tools": true
-    },
-    {
-      "id": "openai/gpt-oss-120b-Ultra",
-      "name": "GPT OSS 120B Ultra",
-      "input": 0.2,
-      "output": 0.95,
       "context": 131072,
       "provider": "deepinfra",
       "released": "2025-08-05",
@@ -1781,8 +1749,8 @@
     {
       "id": "Qwen/Qwen4-35B-A3B",
       "name": "Qwen4 35B-A3B",
-      "input": 0.06,
-      "output": 0.36,
+      "input": 0.048,
+      "output": 0.288,
       "context": 1048576,
       "provider": "deepinfra",
       "released": "2026-12-04",
@@ -1824,6 +1792,22 @@
       "beta": false,
       "open": true,
       "vision": true,
+      "tools": true
+    },
+    {
+      "id": "salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "name": "SOV-Omni-1-Mini",
+      "input": 0.2,
+      "output": 0.4,
+      "context": 32768,
+      "provider": "deepinfra",
+      "released": "2026-12-03",
+      "canonical": "salesforce/sov-omni-1-mini",
+      "maxOutput": 32768,
+      "reasoning": true,
+      "beta": false,
+      "open": true,
+      "vision": false,
       "tools": true
     },
     {
@@ -2915,6 +2899,22 @@
       "tools": true
     },
     {
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "input": 0.3,
+      "output": 1.2,
+      "context": 1048576,
+      "provider": "moonshotai",
+      "released": "2026-12-22",
+      "canonical": "moonshotai/kimi-k3.2-flash",
+      "maxOutput": 1048576,
+      "reasoning": true,
+      "beta": false,
+      "open": false,
+      "vision": true,
+      "tools": true
+    },
+    {
       "id": "gpt-5.2",
       "name": "GPT-5.2",
       "input": 1.75,
@@ -3429,8 +3429,8 @@
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
       "name": "DeepSeek V4.1 Flash 1214 Spot",
-      "input": 0.06,
-      "output": 0.24,
+      "input": 0.09,
+      "output": 0.36,
       "context": 1048576,
       "provider": "togetherai",
       "released": "2026-12-14",
